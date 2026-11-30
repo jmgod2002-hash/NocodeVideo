@@ -1,9 +1,9 @@
 ---
 name: analyse-video
-description: "Analyseur et extracteur vidéo automatisé. À utiliser dès que l'utilisateur envoie un lien vidéo (YouTube, TikTok, Instagram, Facebook, X, Vimeo…) ou demande d'analyser / transcrire / décortiquer une vidéo : téléchargement yt-dlp, audio MP3 via ffmpeg, transcription via riverside.fm (Playwright), extraction d'images clés, prompts Midjourney/Stable Diffusion détaillés et rapport Markdown final."
+description: "Analyseur et extracteur vidéo automatisé. À utiliser dès que l'utilisateur envoie un lien vidéo (YouTube, TikTok, Instagram, Facebook, X, Vimeo…) ou demande d'analyser / transcrire / décortiquer une vidéo : téléchargement yt-dlp, audio MP3 via ffmpeg, transcription locale via Whisper (faster-whisper), extraction d'images clés, prompts Midjourney/Stable Diffusion détaillés et rapport Markdown final."
 ---
 
-# Analyse vidéo : lien → transcription Riverside → prompts visuels → rapport
+# Analyse vidéo : lien → transcription Whisper → prompts visuels → rapport
 
 Déclencheur : l'utilisateur envoie un lien vidéo. Exécute tout le workflow sans redemander, en réponse en français.
 
@@ -19,7 +19,7 @@ Scripts du skill : `${CLAUDE_SKILL_DIR}/scripts` (dossier `scripts/` à côté d
     - Mac : `brew install ffmpeg` (Homebrew requis : https://brew.sh)
     - Linux / session cloud : `sudo apt-get update && sudo apt-get install -y ffmpeg` (sans `sudo` si on est déjà root)
     - Sans droits d'administrateur : le signaler à l'utilisateur plutôt que de bricoler une installation
-  - `python -c "import playwright"` sinon `python -m pip install playwright` puis `python -m playwright install chromium` (en session cloud, seul le Playwright de Node est préinstallé : installer le paquet Python, puis essayer d'abord sans télécharger de navigateur avec `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers` ; ne lancer `playwright install chromium` que si le navigateur n'est pas trouvé)
+  - `python -c "import faster_whisper"` sinon `python -m pip install faster-whisper` (le modèle, ~500 Mo pour `small`, se télécharge depuis huggingface.co au premier lancement puis reste en cache)
 - Sur Mac et Linux, `python` peut ne pas exister : utiliser `python3` à la place dans toutes les commandes.
 
 ## 1. Téléchargement et audio
@@ -31,22 +31,20 @@ ffmpeg -y -i video.mp4 -vn -ac 1 -ar 22050 -b:a 64k audio.mp3
 ```
 
 - Si yt-dlp échoue (vidéo privée, connexion requise, géoblocage) : le dire et proposer `--cookies-from-browser chrome` ou que l'utilisateur fournisse le fichier. Ne jamais saisir d'identifiants soi-même.
-- Si l'audio dépasse ~2 h, prévenir que Riverside peut être lent ou refuser.
+- Si l'audio dépasse ~30 min, prévenir que la transcription sur processeur (sans carte graphique) prend du temps.
 
-## 2. Transcription OBLIGATOIRE via Riverside
+## 2. Transcription via Whisper (en local)
 
 ```bash
-PYTHONIOENCODING=utf-8 python "$SK/riverside_transcribe.py" audio.mp3 . --lang <code>
+PYTHONIOENCODING=utf-8 python "$SK/whisper_transcribe.py" audio.mp3 . --lang <code>
 ```
 
-- `--lang` : code langue ISO (`fr`, `en`, `es`, `zh`, `ar`, `mg` si proposé…). Le déduire du titre / de la description dans info.json. Sans `--lang`, Riverside utilise l’anglais (`en`).
-- Lancer en arrière-plan si la vidéo dépasse ~10 min (timeout par défaut 30 min).
-- Sorties : `transcription.txt` (texte brut) et `transcription_horodatee.md` (`[mm:ss]` par segment).
-- Codes retour :
-  - `0` OK.
-  - `2` blocage (captcha, vérification, connexion demandée) → montrer la capture `riverside_blocage.png` et proposer : (a) relancer avec `--headful` pour que l'utilisateur fasse lui-même la vérification dans la fenêtre (le script attend), ou (b) corriger le script. **Ne jamais résoudre un captcha ni créer de compte soi-même.**
-  - `3` timeout, `1` erreur (page modifiée…) → lire la capture `riverside_*.png`, corriger les sélecteurs du script si la page a changé (repères actuels : `input[type=file]`, `button.ts-button`, texte « Your transcripts are ready », segments `#transcribed-content .transcribed-content` avec `.tr-copy-time` / `.tr-copy-text`), puis relancer.
-- Ne pas remplacer Riverside par un autre moteur (Whisper…) sans l'accord explicite de l'utilisateur.
+- `--lang` : code langue ISO (`fr`, `en`, `es`, `zh`, `ar`…). Le déduire du titre / de la description dans info.json. Sans `--lang`, Whisper détecte la langue tout seul (moins fiable sur les premières secondes ou les vidéos multilingues). Le malgache (`mg`) est géré mais mal reconnu (peu de données d'entraînement) : utiliser au moins `--model medium` et prévenir l'utilisateur que la transcription sera approximative.
+- `--model` : `small` par défaut (bon compromis). `medium` ou `large-v3-turbo` si la qualité est insuffisante (accent fort, bruit, jargon), au prix d'un temps plus long. `tiny`/`base` pour un test rapide.
+- Lancer en arrière-plan si la vidéo dépasse ~10 min.
+- Sorties : `transcription.txt` (texte brut) et `transcription_horodatee.md` (`**[mm:ss]**` par segment).
+- Codes retour : `0` OK ; `4` faster-whisper absent → l'installer (étape 0) puis relancer ; `1` erreur → lire le message (fichier introuvable, FFmpeg absent ou audio illisible, téléchargement du modèle bloqué par le réseau, aucune parole détectée).
+- Whisper peut se tromper sur les noms propres, marques et chiffres : relire et signaler les passages douteux dans le rapport au lieu de les corriger en silence.
 
 ## 3. Analyse visuelle et prompts
 
@@ -72,7 +70,7 @@ python "$SK/keyframes.py" video.mp4 frames --every 15 --max 40
 # 1. Informations de la vidéo
 Titre, auteur/chaîne, plateforme, URL, date de publication, durée, vues/likes si dispo, langue, résolution.
 
-# 2. Transcription textuelle complète (générée par Riverside)
+# 2. Transcription textuelle complète (générée par Whisper)
 Contenu de transcription_horodatee.md, sans modification.
 
 # 3. Résumé des idées clés de la transcription
