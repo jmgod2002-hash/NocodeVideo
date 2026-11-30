@@ -14,8 +14,13 @@ Scripts du skill : `${CLAUDE_SKILL_DIR}/scripts` (dossier `scripts/` à côté d
 - Dossier de travail : `./analyses-video/<AAAA-MM-JJ>_<slug-du-titre>/` dans le répertoire courant (créé après avoir lu le titre).
 - Vérifier les outils, installer seulement ce qui manque :
   - `python -m yt_dlp --version` sinon `python -m pip install -U yt-dlp`
-  - `ffmpeg -version` sinon `winget install Gyan.FFmpeg`
-  - `python -c "import playwright"` sinon `python -m pip install playwright` puis `python -m playwright install chromium`
+  - `ffmpeg -version` sinon, selon le système :
+    - Windows : `winget install Gyan.FFmpeg` (puis rouvrir le terminal pour que `ffmpeg` soit trouvé)
+    - Mac : `brew install ffmpeg` (Homebrew requis : https://brew.sh)
+    - Linux / session cloud : `sudo apt-get update && sudo apt-get install -y ffmpeg` (sans `sudo` si on est déjà root)
+    - Sans droits d'administrateur : le signaler à l'utilisateur plutôt que de bricoler une installation
+  - `python -c "import playwright"` sinon `python -m pip install playwright` puis `python -m playwright install chromium` (en session cloud, Playwright et Chromium sont déjà installés : ne pas les réinstaller)
+- Sur Mac et Linux, `python` peut ne pas exister : utiliser `python3` à la place dans toutes les commandes.
 
 ## 1. Téléchargement et audio
 
