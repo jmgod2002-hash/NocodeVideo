@@ -19,7 +19,7 @@ Scripts du skill : `${CLAUDE_SKILL_DIR}/scripts` (dossier `scripts/` à côté d
     - Mac : `brew install ffmpeg` (Homebrew requis : https://brew.sh)
     - Linux / session cloud : `sudo apt-get update && sudo apt-get install -y ffmpeg` (sans `sudo` si on est déjà root)
     - Sans droits d'administrateur : le signaler à l'utilisateur plutôt que de bricoler une installation
-  - `python -c "import playwright"` sinon `python -m pip install playwright` puis `python -m playwright install chromium` (en session cloud, Playwright et Chromium sont déjà installés : ne pas les réinstaller)
+  - `python -c "import playwright"` sinon `python -m pip install playwright` puis `python -m playwright install chromium` (en session cloud, seul le Playwright de Node est préinstallé : installer le paquet Python, puis essayer d'abord sans télécharger de navigateur avec `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers` ; ne lancer `playwright install chromium` que si le navigateur n'est pas trouvé)
 - Sur Mac et Linux, `python` peut ne pas exister : utiliser `python3` à la place dans toutes les commandes.
 
 ## 1. Téléchargement et audio
