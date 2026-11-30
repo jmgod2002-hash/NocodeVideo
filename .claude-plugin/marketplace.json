@@ -7,7 +7,7 @@
     {
       "name": "nocodevideo",
       "source": "./",
-      "description": "Skills vidéo de NocodeVideo (explicatives Nuit bleue, showreel en code, analyse de vidéo, UI/UX)."
+      "description": "Skills vidéo de NocodeVideo (explicatives Nuit bleue, showreel en code, analyse de vidéo)."
     }
   ],
   "description": "Skills vidéo de NocodeVideo pour Claude Code."
