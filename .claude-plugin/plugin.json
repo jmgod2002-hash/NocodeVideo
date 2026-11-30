@@ -1,6 +1,9 @@
 {
   "name": "nocodevideo",
-  "description": "Skills vidéo de NocodeVideo : vidéo explicative en motion design (DA Nuit bleue), showreel en code, analyse de vidéo, conseils UI/UX.",
-  "version": "1.0.0",
-  "author": { "name": "NocodeVideo" }
+  "description": "Skills vidéo de NocodeVideo : vidéo explicative en motion design (DA Nuit bleue), showreel en code, analyse de vidéo (transcription Whisper locale), conseils UI/UX.",
+  "version": "1.1.0",
+  "author": {
+    "name": "NocodeVideo"
+  },
+  "skills": "./.claude/skills/"
 }
