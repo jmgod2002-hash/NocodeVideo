@@ -6,7 +6,7 @@ description: Fabriquer une vidéo explicative verticale (TikTok, Reels, Shorts) 
 
 # Vidéo explicative en motion design (DA Nuit bleue)
 
-> **Fichiers fournis avec ce skill** : `assets/` (fond de la série, référence, polices Inter et Instrument Serif, GSAP), `templates/` (`test-style.html` = personnages en code + bokeh ; `test-anim.html` = intro 3D, rond, schémas), `scripts/` (rendu `render.js` + `mix.py`, effets sonores `make-sfx.py`, calage de la voix `align.py`, recoloration du fond `make-fond.py`), `docs/` (fiche DA, template DA, prompts de poses). Pour une nouvelle vidéo : copier un template et `assets/` dans un dossier, y mettre la voix (`assets/audio/voix-final.mp3`), puis suivre les étapes ci-dessous. Le rendu demande Node + Puppeteer (ou Playwright) + FFmpeg + Python.
+> **Fichiers fournis avec ce skill** : `assets/` (fond de la série, référence, polices Inter et Instrument Serif, GSAP), `templates/` (`test-style.html` = personnages en code + bokeh ; `test-anim.html` = intro 3D, rond, schémas), `scripts/` (rendu `render.js` + `mix.py`, effets sonores `make-sfx.py`, calage de la voix `align.py`, recoloration du fond `make-fond.py`), `docs/` (fiche DA, template DA, prompts de poses). Ces fichiers sont dans `${CLAUDE_SKILL_DIR}` (le dossier de ce skill). Pour une nouvelle vidéo : copier un template (renommé `index.html`), `assets/` et `scripts/` depuis `${CLAUDE_SKILL_DIR}` dans un dossier `video-XXX/`, y mettre la voix (`assets/audio/voix-final.mp3`), puis suivre les étapes ci-dessous. Le rendu demande Node + Puppeteer (ou Playwright) + FFmpeg + Python.
 
 
 Une méthode unique pour que chaque vidéo de la série se ressemble : même personnage, même fond, même barre, même façon de bouger. Ne pas réinventer le style à chaque vidéo.
@@ -92,7 +92,7 @@ Les poses sont réutilisables d'une vidéo à l'autre : les ranger dans `assets/
 
 ## 6. Montage technique
 
-- Une page HTML par vidéo (`video-XXX/index.html`), GSAP, 1080×1920, filmée image par image : `node scripts/render.js --w 1080 --h 1920 --fps 60 --workers 4 --out <fichier>.mp4` (`NODE_PATH=/home/user/NocodeVideo/video-foi-business/tools/node_modules`, chemin absolu du script).
+- Une page HTML par vidéo (`video-XXX/index.html`), GSAP, 1080×1920, filmée image par image : `node scripts/render.js --w 1080 --h 1920 --fps 60 --workers 4 --out <fichier>.mp4`, lancé depuis `video-XXX/` (`render.js` prend comme racine le dossier parent de `scripts/`). Dépendance : `npm install puppeteer-core` dans `video-XXX/` (ou `NODE_PATH` vers un `node_modules` qui le contient). Navigateur : Chromium/Chrome installé.
 - Voix : faster-whisper (medium) puis `python3 scripts/align.py final` → `words-final.js` (window.WORDS, VOICE_END). Repérer les mots avec `at(mot, depuis)` en se méfiant des homonymes (« enregistré » / « Enregistre »).
 - Pièges connus :
   - `window.__seek = (t) => { tl.seek(t, false); };` ne doit rien renvoyer ;

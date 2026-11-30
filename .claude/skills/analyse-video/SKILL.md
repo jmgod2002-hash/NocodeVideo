@@ -7,7 +7,7 @@ description: "Analyseur et extracteur vidéo automatisé. À utiliser dès que l
 
 Déclencheur : l'utilisateur envoie un lien vidéo. Exécute tout le workflow sans redemander, en réponse en français.
 
-Scripts du skill : `~/.claude/skills/analyse-video/scripts/` (noté `$SK` ci-dessous ; sous Windows : `C:\Users\2em Entreprise\.claude\skills\analyse-video\scripts`).
+Scripts du skill : `${CLAUDE_SKILL_DIR}/scripts` (dossier `scripts/` à côté de ce SKILL.md, quel que soit l'endroit où le skill est installé). Avant les commandes : `SK="${CLAUDE_SKILL_DIR}/scripts"`.
 
 ## 0. Préparation
 

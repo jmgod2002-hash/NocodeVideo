@@ -11,7 +11,14 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const CHROME = process.env.CHROME || (process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : "/opt/pw-browsers/chromium");
+const CHROME = process.env.CHROME || [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/opt/pw-browsers/chromium",
+  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+].find((p) => fs.existsSync(p));
+if (!CHROME) { console.error("Chrome introuvable : définir la variable CHROME avec le chemin du navigateur."); process.exit(1); }
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i >= 0 ? process.argv[i + 1] : d; };
 const FPS = Number(arg("fps", 30));
 const WORKERS = Number(arg("workers", 4));

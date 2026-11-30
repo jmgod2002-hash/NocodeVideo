@@ -4,6 +4,8 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 
+const FONT_FILE = [process.env.FONT_FILE, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"].find((p) => p && fs.existsSync(p));
+const FONT = FONT_FILE ? `fontfile='${FONT_FILE.replace(/:/g, "\\:")}':` : "";
 const ROOT = __dirname, OUT = path.join(ROOT, "renders"), DUR = 15, FPS = 60, SUB = 3, WORKERS = 4;
 const STILLS = process.argv.includes("--stills");
 
@@ -25,7 +27,7 @@ const shot = async (page, t, file) => { await page.evaluate((tt) => window.seek(
     for (const [i, t] of times.entries()) await shot(page, t, path.join(dir, `s${String(i).padStart(2, "0")}.jpg`));
     await browser.close();
     const cols = 6;
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(dir, "s%02d.jpg"), "-vf", `scale=480:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{n}':x=8:y=8:fontsize=22:fontcolor=yellow:box=1:boxcolor=black,tile=${cols}x${Math.ceil(times.length / cols)}`, "-frames:v", "1", path.join(dir, "planche.jpg")]);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(dir, "s%02d.jpg"), "-vf", `scale=480:-2,drawtext=${FONT}text='%{n}':x=8:y=8:fontsize=22:fontcolor=yellow:box=1:boxcolor=black,tile=${cols}x${Math.ceil(times.length / cols)}`, "-frames:v", "1", path.join(dir, "planche.jpg")]);
     console.log("planche →", path.join(dir, "planche.jpg"));
     return;
   }

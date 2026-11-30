@@ -1,6 +1,6 @@
 # DA « Nuit bleue · Motion » (série dropshipping)
 
-Référence : test 10 s v2 (`video-drop-02/test-style.html`) + test 30 s (`video-drop-01/test-anim.html`). Méthode complète : `.claude/skills/video-explicative/SKILL.md`.
+Référence : test 10 s v2 (`video-drop-02/test-style.html`) + test 30 s (`video-drop-01/test-anim.html`). Méthode complète : `../SKILL.md` (le SKILL.md de ce skill).
 
 ## 1. Voix off
 
