@@ -104,6 +104,34 @@ Super 🙌 Pour réserver ta place :
 Dès réception, je t'ajoute au groupe privé de la session.
 ```
 
+### 2 bis. Réponse à « PLACE », version 2 (Madagascar + étranger)
+
+Nom et numéros réels gardés hors du dépôt : remplacer les crochets avant l'envoi.
+
+```
+Super, merci 🙌
+Voici comment réserver ta place pour *lundi 7 décembre à 19 h* (heure de Madagascar) :
+
+🇲🇬 *Depuis Madagascar : 20 000 Ar*
+• Orange Money : *[numéro Orange]*
+• MVola : *[numéro MVola]*
+Nom : *[nom complet]*
+
+🌍 *Depuis l'étranger (France, Afrique…) : 5 €* (environ 3 300 FCFA)
+• *Western Union* : au nom de *[nom complet]*, Madagascar
+• ou une appli de transfert vers Orange Money ou MVola :
+  [numéro Orange au format +261] (Orange) · [numéro MVola au format +261] (MVola)
+
+Les frais d'envoi sont à ta charge.
+
+📸 Après le paiement, envoie-moi ici :
+• la capture du paiement
+• pour Western Union : le code MTCN (10 chiffres) et le nom de l'expéditeur
+
+Dès que c'est vérifié, je t'ajoute au groupe privé de la session ✅
+⏰ Inscriptions jusqu'à lundi 18 h.
+```
+
 ### 3. Confirmation après paiement
 
 ```
