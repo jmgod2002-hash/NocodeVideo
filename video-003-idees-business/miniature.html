@@ -46,6 +46,15 @@
   #yt .titre { font-size:140px; }
   #yt .sous { margin-top:36px; font-size:31px; border-width:5px; box-shadow:7px 7px 0 rgba(20,20,20,.2); }
   #yt .perso { right:-24px; bottom:-60px; width:550px; }
+  /* ---------- Couverture de l'événement WhatsApp 1600×900 (16:9, l'essentiel au centre car l'appli rogne un peu) ---------- */
+  #ev { width:1600px; height:900px; background:#F7CFA0; }
+  #ev .bg { top:-640px; left:260px; width:1400px; }
+  #ev .voile { position:absolute; inset:0; background:linear-gradient(90deg, rgba(250,240,230,.97) 0, rgba(250,240,230,.93) 50%, rgba(250,240,230,0) 70%); }
+  #ev .bloc { position:absolute; left:120px; top:150px; }
+  #ev .tag { font-size:32px; margin-bottom:30px; }
+  #ev .titre { font-size:170px; }
+  #ev .sous { margin-top:44px; font-size:42px; }
+  #ev .perso { right:40px; bottom:-80px; width:660px; }
 </style>
 </head>
 <body>
@@ -68,6 +77,16 @@
     <div class="tag">// session privée</div>
     <div class="titre"><span>N'attends</span><span>pas <span class="k">2027</span></span></div>
     <div class="sous"><span class="pt"></span>Lundi 19 h <span class="sep">·</span> 20 places</div>
+  </div>
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+<div class="mini" id="ev">
+  <img class="bg" src="renders/miniature/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// en direct sur WhatsApp</div>
+    <div class="titre"><span>Session</span><span><span class="k">privée</span></span></div>
+    <div class="sous"><span class="pt"></span>Lundi 7 déc. <span class="sep">·</span> 19 h (Madagascar)</div>
   </div>
   <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
 </div>

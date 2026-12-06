@@ -9,7 +9,8 @@ const suf = process.argv[2] ? "-" + process.argv[2] : "";
   await p.setViewport({ width: 1400, height: 2800, deviceScaleFactor: 1 });
   await p.goto("file://" + path.join(__dirname, "../miniature.html"), { waitUntil: "load" });
   await p.evaluate(() => document.fonts.ready);
-  for (const [id, nom] of [["tk", "tiktok-1080x1920"], ["yt", "youtube-1280x720"]]) {
+  for (const [id, nom] of [["tk", "tiktok-1080x1920"], ["yt", "youtube-1280x720"], ["ev", "evenement-1600x900"]]) {
+    if (!(await p.$("#" + id))) continue;
     const out = path.join(__dirname, `../renders/miniature-${nom}${suf}.png`);
     await (await p.$("#" + id)).screenshot({ path: out });
     console.log("ok", out);
