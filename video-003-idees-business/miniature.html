@@ -55,6 +55,17 @@
   #ev .titre { font-size:170px; }
   #ev .sous { margin-top:44px; font-size:42px; }
   #ev .perso { right:40px; bottom:-80px; width:660px; }
+
+  /* ---------- TikTok v2 1080×1920 : accroche « gagner ta vie », ticket de la session ---------- */
+  #tk2 { width:1080px; height:1920px; background:#F7CFA0; }
+  #tk2 .bg { top:300px; width:1080px; -webkit-mask-image:linear-gradient(transparent, #000 220px); mask-image:linear-gradient(transparent, #000 220px); }
+  #tk2 .voile { position:absolute; left:0; right:0; top:0; height:1150px; background:radial-gradient(ellipse 800px 600px at 50% 540px, rgba(255,250,244,.88), rgba(255,250,244,0) 72%); }
+  #tk2 .bloc { position:absolute; left:0; right:0; top:262px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #tk2 .tag { margin-bottom:30px; }
+  #tk2 .titre { font-size:168px; line-height:1.05; }
+  #tk2 .sous { margin-top:34px; font-size:48px; }
+  #tk2 .ticket { position:absolute; left:18px; top:1010px; width:600px; transform:rotate(-6deg); filter:drop-shadow(12px 12px 0 rgba(20,20,20,.16)); }
+  #tk2 .perso { left:400px; bottom:-34px; width:780px; }
 </style>
 </head>
 <body>
@@ -89,6 +100,18 @@
     <div class="sous"><span class="pt"></span>Lundi 7 déc. <span class="sep">·</span> 19 h (Madagascar)</div>
   </div>
   <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+
+<div class="mini" id="tk2">
+  <img class="bg" src="renders/miniature/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// en direct sur WhatsApp</div>
+    <div class="titre"><span>Gagner</span><span>ta vie en</span><span><span class="k">2027</span> ?</span></div>
+    <div class="sous"><span class="pt"></span>Commence maintenant</div>
+  </div>
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+  <img class="ticket" src="renders/miniature/ticket-crop.png" alt="" />
 </div>
 </body>
 </html>

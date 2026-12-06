@@ -2,7 +2,7 @@
 
 Fichiers (non versionnés, dans `renders/`) :
 - vidéo : `video-003-session-v2.mp4` (1080×1920, 60 i/s, 44 s, en boucle, -14 LUFS) et aperçu `video-003-session-v2-apercu-720p.mp4`
-- miniatures : `miniature-tiktok-1080x1920.png`, `miniature-youtube-1280x720.png` (source : `miniature.html`, rendu `node scripts/miniature.js`)
+- miniatures : `miniature-tiktok-1080x1920.png` (v1 « N'attends pas 2027 »), `miniature-tiktok-v2-1080x1920.png` (v2 « Gagner ta vie en 2027 ? » + ticket), `miniature-youtube-1280x720.png`, couverture événement WhatsApp `miniature-evenement-1600x900.png` (source : `miniature.html`, rendu `node scripts/miniature.js`)
 
 Valable jusqu'au live : lundi 7 décembre 2026, 19 h (heure de Madagascar).
 
