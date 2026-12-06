@@ -66,12 +66,39 @@ Pas de magie : il faut apprendre la méthode, puis l'appliquer.
 Pour réserver, réponds simplement *PLACE* à ce message : je t'envoie les infos de paiement.
 ```
 
+### 1 bis. Message principal, version 2 (« gagner ta vie en 2027 », ouverte à l'étranger)
+
+Heures à l'étranger à adapter aux pays visés (19 h à Madagascar = 17 h en France en décembre = 20 h à La Réunion).
+
+```
+Salut 👋
+
+Tu veux gagner ta vie en ligne en 2027 ? 💪
+Alors n'attends pas 2027 pour commencer : ceux qui y arriveront l'an prochain se préparent *maintenant*.
+
+*Demain, lundi 7 décembre à 19 h* (heure de Madagascar), je fais une *session privée en direct sur WhatsApp*.
+🕐 17 h en France · 20 h à La Réunion
+
+Je t'y montre :
+✅ les business en ligne que tu peux lancer depuis ton pays, avec juste un téléphone et quelques outils
+✅ comment commencer, étape par étape
+✅ et je réponds à tes questions en direct
+
+Pas de magie : il faut apprendre la méthode, puis l'appliquer.
+
+🎟️ Accès : *20 000 Ar* à Madagascar · *5 €* depuis l'étranger
+👥 *20 places maximum*
+
+Pour réserver, réponds simplement *PLACE* à ce message : je t'envoie les infos de paiement.
+```
+
 ### 2. Réponse à « PLACE » (infos de paiement)
 
 ```
 Super 🙌 Pour réserver ta place :
 
 1️⃣ Envoie *20 000 Ar* par [MVola / Orange Money / Airtel Money] au *[ton numéro]*, nom : [ton nom]
+   Depuis l'étranger : *5 €* par [moyen de paiement] à [ton identifiant]
 2️⃣ Envoie-moi ici la capture du paiement
 
 Dès réception, je t'ajoute au groupe privé de la session.
