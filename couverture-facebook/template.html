@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Couverture Facebook · Série dropshipping</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --papier:#F1EEE8; --motif:#CFC9BE; --encre:#141414; --gris:#6B675F;
+    --rouge:#E0402A; --rouge-fort:#C9361F; --jaune:#F6C21C; --bleu:#7CC8F2; --carte:#fff;
+    --sans:"Inter", system-ui, sans-serif; --serif:"Instrument Serif", Georgia, serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --bord:6px; --ombre:16px;
+    --trame: radial-gradient(var(--encre) 2.6px, transparent 3.3px) 0 0 / 11px 11px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#ccc; }
+  /* 1640 × 924 : format conseillé par Facebook (ordinateur + mobile) */
+  #cover { position:relative; width:1640px; height:924px; overflow:hidden; color:var(--encre); font-family:var(--sans);
+    background-color:var(--papier); background-image:radial-gradient(var(--motif) 2.6px, transparent 3.4px); background-size:40px 40px; background-position:10px 10px;
+    -webkit-font-smoothing:antialiased; }
+  /* zone sûre ordinateur (Facebook coupe le haut et le bas) : y 150 → 774 */
+  #safe { position:absolute; left:0; right:0; top:150px; height:624px; outline:3px dashed rgba(224,64,42,.6); pointer-events:none; z-index:99; display:none; }
+  .show-safe #safe { display:block; }
+
+  /* ---------- Texte ---------- */
+  .texte { position:absolute; left:110px; top:232px; width:900px; display:grid; gap:20px; z-index:5; }
+  .label { font-family:var(--mono); font-weight:600; font-size:30px; letter-spacing:.04em; text-transform:uppercase; color:var(--gris); }
+  .titre { font-weight:800; font-size:94px; line-height:1.02; letter-spacing:-0.03em; }
+  .titre .k { display:inline-block; margin-top:.1em; padding:.02em .14em .07em; background:var(--rouge); color:#fff; border-radius:.08em; }
+  .titre em { font-family:var(--serif); font-style:italic; font-weight:400; font-size:1.12em; color:var(--rouge); letter-spacing:-0.01em; }
+  .themes { display:flex; flex-wrap:wrap; gap:16px; list-style:none; margin-top:10px; }
+  .theme { padding:12px 24px; border:var(--bord) solid var(--encre); border-radius:999px; background:var(--carte); font-weight:800; font-size:29px; line-height:1.1; }
+  .theme--jaune { background:var(--jaune); } .theme--bleu { background:var(--bleu); }
+  .theme--encre { background:var(--encre); color:#fff; } .theme--rouge { background:var(--rouge-fort); color:#fff; }
+
+  /* ---------- Bandeau rouge (comme la bannière du site) ---------- */
+  .bandeau { position:absolute; left:120px; top:640px; display:inline-flex; align-items:center; gap:16px; padding:14px 26px 14px 16px;
+    border:var(--bord) solid var(--encre); border-radius:22px; background:var(--rouge-fort); color:#fff; box-shadow:9px 9px 0 var(--encre);
+    font-weight:700; font-size:29px; z-index:5; white-space:nowrap; }
+  .bandeau strong { color:var(--jaune); font-weight:800; }
+  .badge { padding:8px 12px; border:3px solid var(--encre); border-radius:12px; background:var(--jaune); color:var(--encre); font:800 21px/1.1 var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* ---------- Personnage dans le rond jaune ---------- */
+  .avatar { --w:520px; position:absolute; left:1040px; top:96px; width:var(--w); height:calc(var(--w) * 1.3); isolation:isolate; z-index:4; }
+  .avatar::before, .avatar::after { content:""; position:absolute; left:0; bottom:0; width:var(--w); height:var(--w); border-radius:50%; }
+  .avatar::before { z-index:-1; background:var(--jaune); border:var(--bord) solid var(--encre); }
+  .avatar::after { z-index:-2; background:var(--trame); transform:translate(var(--ombre), var(--ombre)); }
+  .avatar__decoupe { position:absolute; top:-12%; left:var(--bord); right:var(--bord); bottom:var(--bord); overflow:hidden;
+    border-radius:0 0 calc(var(--w) / 2 - var(--bord)) calc(var(--w) / 2 - var(--bord)); }
+  .avatar__decoupe svg { position:absolute; left:0; bottom:0; width:100%; height:auto; }
+
+  /* ---------- Décor ---------- */
+  .etoile { position:absolute; z-index:6; }
+  .carte { position:absolute; z-index:3; border:var(--bord) solid var(--encre); border-radius:22px; background:var(--carte); }
+  .carte::after { content:""; position:absolute; inset:calc(var(--bord) * -1); z-index:-1; border-radius:22px; background:var(--trame); transform:translate(var(--ombre), var(--ombre)); }
+  .note { position:absolute; z-index:6; font-family:var(--mono); font-weight:600; font-size:24px; color:var(--gris); letter-spacing:.03em; }
+</style>
+</head>
+<body>
+<div id="cover">
+  <div id="safe"></div>
+
+  <div class="texte">
+    <p class="label">// Série dropshipping</p>
+    <h1 class="titre">Le dropshipping,<br /><span class="k">expliqué</span>&nbsp;<em>simplement.</em></h1>
+    <ul class="themes">
+      <li class="theme theme--jaune">E-commerce</li>
+      <li class="theme theme--encre">LLC américaine</li>
+      <li class="theme theme--bleu">Stripe &amp; PayPal</li>
+    </ul>
+  </div>
+
+  <!-- petit colis en papier (dropshipping) -->
+  <svg class="etoile" style="left:1470px; top:556px; width:140px; transform:rotate(8deg)" viewBox="0 0 120 110">
+    <path d="M10 34 L60 14 L110 34 L110 88 L60 106 L10 88 Z" fill="#D9A866" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M10 34 L60 52 L110 34 M60 52 L60 106" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 52 L60 106 L110 88 L110 34 Z" fill="#B9844A" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M35 24 L85 44 L85 62" fill="none" stroke="#E0402A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- étoiles comme sur le site -->
+  <svg class="etoile" style="left:1000px; top:196px; width:52px" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#E0402A" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
+  <svg class="etoile" style="left:1560px; top:150px; width:40px" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#7CC8F2" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
+  <svg class="etoile" style="left:950px; top:640px; width:34px" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#F6C21C" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
+
+  <div class="avatar">
+    <div class="avatar__decoupe">
+      <!--PERSO-->
+    </div>
+  </div>
+</div>
+</body>
+</html>
