@@ -1,8 +1,12 @@
 # Vidéo 003 : idées de business en ligne à lancer en 2027 — notes
 
 - Style : même personnage (Studio présentateur v2, `personnage-v2.svg.html`) et même DA « Papier » que la vidéo 002.
-- Prix annoncé : inscription à la formation (idées + formation) = 20 000 Ar par personne (donné par l'utilisateur le 2026-12-06).
-  - À afficher à l'écran : « 20 000 Ar / personne ».
-  - Dans le texte ElevenLabs, écrit en lettres (« vingt mille ariary ») pour la prononciation.
-- À trancher : la vidéo 002 (déjà validée) dit « ma formation gratuite » (voix, miniature « // formation gratuite », textes de publication). Contradiction avec ce prix si c'est la même formation.
+- But de la vidéo : 5 idées gratuites, puis invitation au **live privé** (offre distincte de la formation gratuite de la vidéo 002).
+  - Date : lundi 7 décembre 2026, 19 h, heure de Madagascar (donné par l'utilisateur le dimanche 6 décembre : « demain soir à 19 h »).
+  - Accès : 20 000 Ar, 20 places seulement.
+  - Réservation : WhatsApp, lien dans la bio.
+  - Message : ne pas attendre 2027, se préparer dès maintenant.
+- La voix dit « lundi soir » (et pas « demain ») pour rester juste si la vidéo sort dimanche ou lundi matin. Date complète et heure de Madagascar à l'écran.
+- Après le live, la fin de la vidéo est périmée.
+- Dans le texte ElevenLabs, nombres écrits en lettres (2027, 19 h, 20 000 ariary, 20 places) pour la prononciation.
 - Faits à vérifier (pas de chiffre ni de source dans la vidéo) : demande d'assistants à distance francophones (France, Canada).
