@@ -4,7 +4,9 @@
 <meta charset="utf-8" />
 <title>Compte TikTok : photo de couverture (niche)</title>
 <link rel="stylesheet" href="../video-003-idees-business/assets/fonts/fonts.css" />
-<!-- Photo de couverture du compte (pas liée à une vidéo), 1080×1920, même DA « Papier » que les vidéos 002 et 003.
+<!-- Photos de couverture du compte (pas liées à une vidéo), 1080×1920.
+     v1 #niche : DA « Papier » des vidéos 002 et 003 (baobabs, téléphone).
+     v2 #niche2 : charte de la page « link in bio » (papier à pois, nom sur bloc rouge, pastilles des 4 domaines, rond jaune en trame).
      Calques copiés dans renders/calques/ (non versionnés) :
        baobabs.png et perso-crop.png  ← video-003-idees-business/renders/miniature/
        telephone-crop.png             ← video-002-niche/renders/miniature/
@@ -33,6 +35,23 @@
   #niche .k::before { bottom:-.14em; }
   #niche .tel { left:40px; top:1060px; width:330px; transform:rotate(-9deg); filter:drop-shadow(14px 14px 0 rgba(20,20,20,.18)); }
   #niche .perso { left:400px; bottom:-34px; width:780px; }
+
+  /* ---------- v2 : charte de la page « link in bio » (papier à pois, nom sur bloc rouge, pastilles, ombres en trame) ---------- */
+  #niche2 { width:1080px; height:1920px; background-color:#F1EEE8; background-image:radial-gradient(#CFC9BE 3.6px, transparent 4.8px); background-size:55px 55px; background-position:14px 14px; }
+  #niche2 .bloc { position:absolute; left:0; right:0; top:236px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #niche2 .tag { color:#6B675F; margin-bottom:28px; }
+  #niche2 .nom { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:156px; }
+  #niche2 .nom > span { display:block; }
+  #niche2 .nom .k { margin-top:10px; padding:0 .1em .06em; }
+  #niche2 .nom .k::before { top:.04em; bottom:-.12em; border-radius:.06em; box-shadow:none; background:#E0402A; }
+  #niche2 .accroche { margin-top:46px; font-weight:800; font-size:54px; letter-spacing:-0.03em; line-height:1.08; }
+  #niche2 .accroche em { font-family:"Instrument Serif", serif; font-style:italic; font-weight:400; color:#E0402A; font-size:1.3em; letter-spacing:-0.01em; }
+  #niche2 .pastilles { margin-top:34px; display:flex; flex-wrap:wrap; justify-content:center; gap:18px 18px; width:960px; }
+  #niche2 .pastilles span { padding:.3em .75em .34em; border:5px solid #141414; border-radius:999px; font-weight:800; font-size:40px; letter-spacing:-0.02em; background:#fff; }
+  #niche2 .pastilles .j { background:#F6C21C; } #niche2 .pastilles .n { background:#141414; color:#fff; } #niche2 .pastilles .b { background:#7CC8F2; }
+  #niche2 .rond { position:absolute; left:110px; top:1310px; width:860px; height:860px; border-radius:50%; background:#F6C21C; border:8px solid #141414; box-sizing:border-box; }
+  #niche2 .trame { position:absolute; left:134px; top:1334px; width:860px; height:860px; border-radius:50%; background:radial-gradient(#141414 4px, transparent 4.8px) 0 0 / 15px 15px; }
+  #niche2 .perso { left:205px; bottom:-34px; width:690px; }
 </style>
 </head>
 <body>
@@ -45,6 +64,18 @@
     <div class="sous"><span class="pt"></span>Depuis Madagascar, avec ton téléphone</div>
   </div>
   <img class="tel" src="renders/calques/telephone-crop.png" alt="" />
+  <img class="perso" src="renders/calques/perso-crop.png" alt="" />
+</div>
+
+<div class="mini" id="niche2">
+  <div class="bloc">
+    <div class="tag">// @claudiomarcelly</div>
+    <div class="nom"><span>Claudio</span><span><span class="k">Marcelly</span></span></div>
+    <div class="accroche">Je t'aide à lancer ton<br>business <em>en ligne.</em></div>
+    <div class="pastilles"><span class="j">E-commerce</span><span class="n">Tech &amp; IA</span><span class="b">Création Vidéo</span><span>Marketing Digital</span></div>
+  </div>
+  <div class="trame"></div>
+  <div class="rond"></div>
   <img class="perso" src="renders/calques/perso-crop.png" alt="" />
 </div>
 </body>
