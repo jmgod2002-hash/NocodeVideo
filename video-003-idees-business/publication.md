@@ -39,3 +39,62 @@ Description :
 > Pour réserver ta place, écris-moi sur WhatsApp : le lien est sur ma chaîne.
 >
 > #shorts #madagascar #businessenligne #entrepreneur
+
+## WhatsApp : campagne de messages
+
+Les `*mots*` s'affichent en gras dans WhatsApp. Remplacer tout ce qui est entre crochets avant l'envoi.
+
+### 1. Message principal (dimanche 6 décembre, avec l'aperçu 720p de la vidéo)
+
+```
+Salut 👋
+
+Toi aussi, tu te dis « je commencerai en 2027 » ? 😅
+
+*Demain, lundi 7 décembre à 19 h* (heure de Madagascar), je fais une *session privée en direct sur WhatsApp*.
+
+Je t'y montre :
+✅ les business en ligne que tu peux lancer depuis Madagascar, avec juste un téléphone
+✅ comment commencer, étape par étape
+✅ et je réponds à tes questions en direct
+
+Pas de magie : il faut apprendre la méthode, puis l'appliquer.
+
+🎟️ Accès : *20 000 Ar*
+👥 *20 places maximum*
+
+Pour réserver, réponds simplement *PLACE* à ce message : je t'envoie les infos de paiement.
+```
+
+### 2. Réponse à « PLACE » (infos de paiement)
+
+```
+Super 🙌 Pour réserver ta place :
+
+1️⃣ Envoie *20 000 Ar* par [MVola / Orange Money / Airtel Money] au *[ton numéro]*, nom : [ton nom]
+2️⃣ Envoie-moi ici la capture du paiement
+
+Dès réception, je t'ajoute au groupe privé de la session.
+```
+
+### 3. Confirmation après paiement
+
+```
+Paiement bien reçu, merci ✅
+
+Ta place est réservée pour *lundi 7 décembre à 19 h* (heure de Madagascar).
+Je t'ajoute au groupe privé : le lien de l'appel sera dans l'événement du groupe.
+
+Connecte-toi 5 minutes avant, avec une bonne connexion et de quoi noter. À demain !
+```
+
+### 4. Relance (lundi vers midi)
+
+```
+C'est *ce soir à 19 h* ⏰
+
+Session privée : les business en ligne à lancer depuis Madagascar, et comment commencer étape par étape.
+
+Il reste *[X] places* sur 20.
+Inscriptions jusqu'à 18 h : réponds *PLACE* pour réserver.
+```
