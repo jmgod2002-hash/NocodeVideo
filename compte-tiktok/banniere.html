@@ -9,6 +9,7 @@
        barre d'état y 0-118 ; icônes du haut : retour x 79-197, cloche x 1540-1640, partage x 1736-1835, y 168-296 ;
        nom x 79-…, y 404-533 ; pseudo y 582-641 ; compteurs x 79-947, y 700-868 ; photo de profil x 1397-1845, y 395-839 ; boutons dès y 943.
      → le message tient dans la bande y 120-390, au centre ; le bas reste sombre et calme sous le texte de TikTok.
+     #ban2 / #apercu2 = version claire pour l'appli en mode clair (simulation avec la photo de profil renders/photo-profil-1080.png).
      #apercu = simulation du profil (non à publier), pour vérifier la mise en place. Rendu : node compte-tiktok/rendu-banniere.js -->
 <style>
   :root { --encre:#141414; --rouge:#E0402A; --jaune:#F6C21C; --bleu:#7CC8F2; }
@@ -40,6 +41,28 @@
   #apercu .avatar img { position:absolute; left:-12px; top:18px; width:250px; }
   #apercu .btn { position:absolute; top:478px; height:92px; border-radius:46px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:34px; }
   #apercu .note { position:absolute; left:0; right:0; bottom:24px; text-align:center; font:600 24px/1 monospace; color:#777; }
+
+  /* ---------- version claire (appli en mode clair : nom et compteurs écrits en noir, fond blanc) ---------- */
+  #ban2 { position:relative; overflow:hidden; width:1920px; height:1080px; font-family:"Inter", sans-serif; -webkit-font-smoothing:antialiased; margin-top:40px;
+    background-color:#F1EEE8; background-image:radial-gradient(#CFC9BE 4px, transparent 5px); background-size:60px 60px; background-position:18px 18px; }
+  #ban2 .fondu { position:absolute; left:0; right:0; bottom:0; height:640px; background:linear-gradient(rgba(255,255,255,0), #fff 92%); }
+  #ban2 .lueur { position:absolute; inset:0; background:radial-gradient(ellipse 760px 300px at 50% 250px, rgba(246,194,28,.45), rgba(246,194,28,0) 75%); }
+  #ban2 .titre { position:absolute; left:0; right:0; top:116px; text-align:center; color:var(--encre); font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:110px; white-space:nowrap; }
+  #ban2 .titre > span { display:block; }
+  #ban2 .k { position:relative; display:inline-block; margin-top:14px; padding:0 .12em .04em; isolation:isolate; color:#fff; }
+  #ban2 .k::before { content:""; position:absolute; left:0; right:0; top:.06em; bottom:-.1em; z-index:-1; border-radius:.08em; background:var(--rouge); box-shadow:.06em .06em 0 var(--encre); }
+  #ban2 .etoile { position:absolute; display:block; }
+  #apercu2 { position:relative; overflow:hidden; width:973px; height:1180px; background:#fff; font-family:"Inter", sans-serif; color:#161823; margin-top:40px; }
+  #apercu2 .img { position:absolute; left:0; top:0; width:973px; }
+  #apercu2 .ic { position:absolute; top:88px; font-size:52px; line-height:1; color:#161823; }
+  #apercu2 .nom { position:absolute; left:40px; top:200px; font-weight:800; font-size:66px; letter-spacing:-0.02em; }
+  #apercu2 .pseudo { position:absolute; left:40px; top:292px; font-size:31px; color:#6E6E73; }
+  #apercu2 .stats { position:absolute; left:40px; top:358px; display:flex; gap:80px; }
+  #apercu2 .stats b { display:block; font-size:40px; } #apercu2 .stats span { font-size:28px; color:#6E6E73; }
+  #apercu2 .avatar { position:absolute; left:708px; top:200px; width:227px; height:227px; border-radius:50%; overflow:hidden; border:3px solid #E3E3E3; box-sizing:border-box; }
+  #apercu2 .avatar img { width:100%; height:100%; display:block; }
+  #apercu2 .btn { position:absolute; top:478px; height:92px; border-radius:46px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:34px; }
+  #apercu2 .note { position:absolute; left:0; right:0; bottom:24px; text-align:center; font:600 24px/1 monospace; color:#999; }
 </style>
 </head>
 <body>
@@ -60,6 +83,26 @@
   <div class="avatar"><img src="renders/calques/perso-crop.png" alt="" /></div>
   <div class="btn" style="left:38px;width:382px;background:#FE2C55">Suivre</div>
   <div class="btn" style="left:440px;width:382px;background:#2B2B2B">Message</div>
+  <div class="note">// simulation : la vraie mise en page dépend de ton téléphone</div>
+</div>
+
+<div id="ban2">
+  <div class="lueur"></div>
+  <div class="fondu"></div>
+  <svg class="etoile" style="left:350px;top:96px;width:86px;transform:rotate(-12deg)" viewBox="-50 -50 100 100"><path d="M0-46 C6-10 10-6 46 0 C10 6 6 10 0 46 C-6 10 -10 6 -46 0 C-10-6 -6-10 0-46Z" fill="#F6C21C" stroke="#141414" stroke-width="6"/></svg>
+  <svg class="etoile" style="left:1468px;top:300px;width:62px;transform:rotate(10deg)" viewBox="-50 -50 100 100"><path d="M0-46 C6-10 10-6 46 0 C10 6 6 10 0 46 C-6 10 -10 6 -46 0 C-10-6 -6-10 0-46Z" fill="#7CC8F2" stroke="#141414" stroke-width="6"/></svg>
+  <div class="titre"><span>Lance ton business</span><span><span class="k">en ligne.</span></span></div>
+</div>
+
+<div id="apercu2">
+  <img class="img" id="imgban2" alt="" />
+  <div class="ic" style="left:46px">←</div><div class="ic" style="left:780px">🔔</div><div class="ic" style="left:878px">↗</div>
+  <div class="nom">Claudio Marcelly</div>
+  <div class="pseudo">@claudiomarcelly</div>
+  <div class="stats"><div><b>—</b><span>Suivis</span></div><div><b>—</b><span>Followers</span></div><div><b>—</b><span>J'aime</span></div></div>
+  <div class="avatar"><img src="renders/photo-profil-1080.png" alt="" /></div>
+  <div class="btn" style="left:38px;width:382px;background:#FE2C55;color:#fff">Suivre</div>
+  <div class="btn" style="left:440px;width:382px;background:#F1F1F2">Message</div>
   <div class="note">// simulation : la vraie mise en page dépend de ton téléphone</div>
 </div>
 </body>
