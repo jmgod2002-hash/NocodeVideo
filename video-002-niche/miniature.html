@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Vidéo 002 : miniatures</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<!-- Miniatures TikTok (1080×1920) et YouTube (1280×720).
+     Calques tirés de la vidéo par scripts/capture-calque.js (dans renders/miniature/, non versionnés) :
+       node scripts/capture-calque.js 14.3 "#pw" renders/miniature/perso.png polo
+       node scripts/capture-calque.js 18 "#bgs" renders/miniature/marche.png
+       node scripts/capture-calque.js 4.6 "#ph1" renders/miniature/telephone.png
+     puis recadrage au contenu (-crop.png). Rendu : node scripts/miniature.js -->
+<style>
+  :root { --papier:#F1EEE8; --encre:#141414; --gris:#6B675F; --rouge:#E0402A; --jaune:#F6C21C;
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+  html, body { margin:0; background:#888; }
+  .mini { position:relative; overflow:hidden; font-family:"Inter", sans-serif; color:var(--encre); -webkit-font-smoothing:antialiased; margin:0 0 40px; }
+  .bg { position:absolute; left:0; }
+  .perso, .tel { position:absolute; display:block; }
+  .tel { filter:drop-shadow(14px 14px 0 rgba(20,20,20,.18)); }
+  .tag { font:600 34px/1 var(--mono); letter-spacing:.04em; color:var(--gris); }
+  .titre { font-weight:800; letter-spacing:-0.05em; line-height:.98; white-space:nowrap; }
+  .titre > span { display:block; }
+  .k { position:relative; display:inline-block; padding:0 .09em .02em; color:#fff; isolation:isolate; }
+  .k::before { content:""; position:absolute; left:0; right:0; top:.1em; bottom:.02em; z-index:-1; border-radius:.09em; background:var(--rouge); box-shadow:.05em .05em 0 var(--encre); }
+  .it { font-family:"Instrument Serif", serif; font-style:italic; font-weight:400; color:var(--rouge); letter-spacing:-0.01em; }
+  .sous { display:inline-flex; align-items:center; gap:.35em; padding:.32em .7em; border-radius:999px; background:#fff; border:6px solid var(--encre); box-shadow:10px 10px 0 rgba(20,20,20,.2); font-weight:800; letter-spacing:-0.03em; white-space:nowrap; }
+  .nums { display:inline-flex; gap:.18em; }
+  .nums b { width:1.2em; height:1.2em; border-radius:50%; border:.1em solid var(--encre); box-sizing:border-box; display:flex; align-items:center; justify-content:center; font-size:.78em; font-weight:800; background:#fff; }
+  .nums b:first-child { background:var(--rouge); color:#fff; }
+  .qm { position:absolute; border-radius:50%; background:var(--jaune); border:7px solid var(--encre); box-sizing:border-box; display:flex; align-items:center; justify-content:center; font-weight:900; color:var(--encre); box-shadow:8px 8px 0 rgba(20,20,20,.2); }
+
+  /* ---------- TikTok 1080×1920 : tout l'essentiel entre y 260 et 1660 (zone gardée dans la grille du profil) ---------- */
+  #tk { width:1080px; height:1920px; background:linear-gradient(#C3E1F3, #CFE6F2 360px); }
+  #tk .bg { top:330px; width:1080px; -webkit-mask-image:linear-gradient(transparent, #000 240px); mask-image:linear-gradient(transparent, #000 240px); }
+  #tk .voile { position:absolute; left:0; right:0; top:0; height:1080px; background:radial-gradient(ellipse 760px 560px at 50% 520px, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); }
+  #tk .bloc { position:absolute; left:0; right:0; top:285px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #tk .tag { margin-bottom:34px; }
+  #tk .titre { font-size:205px; }
+  #tk .sous { margin-top:46px; font-size:47px; }
+  #tk .tel { left:34px; top:1010px; width:360px; transform:rotate(-9deg); }
+  #tk .perso { left:332px; bottom:0; width:790px; }
+
+  /* ---------- YouTube 1280×720 ---------- */
+  #yt { width:1280px; height:720px; background:#C3E1F3; }
+  #yt .bg { top:-470px; left:120px; width:1160px; }
+  #yt .voile { position:absolute; inset:0; background:linear-gradient(90deg, rgba(241,238,232,.97) 0, rgba(241,238,232,.93) 46%, rgba(241,238,232,0) 66%); }
+  #yt .bloc { position:absolute; left:64px; top:128px; }
+  #yt .tag { font-size:26px; margin-bottom:26px; }
+  #yt .titre { font-size:150px; }
+  #yt .sous { margin-top:34px; font-size:30px; border-width:5px; box-shadow:7px 7px 0 rgba(20,20,20,.2); }
+  #yt .perso { right:-24px; bottom:-60px; width:550px; }
+</style>
+</head>
+<body>
+<div class="mini" id="tk">
+  <img class="bg" src="renders/miniature/marche.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// formation gratuite</div>
+    <div class="titre"><span>Quoi</span><span><span class="k">vendre</span> ?</span></div>
+    <div class="sous"><span class="nums"><b>1</b><b>2</b><b>3</b></span>questions pour trouver <span class="it" style="font-size:1.3em;line-height:.8">ta niche</span></div>
+  </div>
+  <img class="tel" src="renders/miniature/telephone-crop.png" alt="" />
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+
+<div class="mini" id="yt">
+  <img class="bg" src="renders/miniature/marche.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// formation gratuite</div>
+    <div class="titre"><span>Quoi</span><span><span class="k">vendre</span> ?</span></div>
+    <div class="sous"><span class="nums"><b>1</b><b>2</b><b>3</b></span>questions pour trouver <span class="it" style="font-size:1.3em;line-height:.8">ta niche</span></div>
+  </div>
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+</body>
+</html>

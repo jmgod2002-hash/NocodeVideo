@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Session privée du 7 décembre 2026 : les business en ligne rentables en 2027</title>
+<link rel="stylesheet" href="../video-003-idees-business/assets/fonts/fonts.css" />
+<!-- Support de la session privée WhatsApp (lundi 7 décembre 2026, 19 h heure de Madagascar).
+     Format portrait 1080×1350 (4:5) : lisible en plein écran sur téléphone (partage d'écran ou images envoyées dans le groupe).
+     Charte de la page « link in bio » : papier à pois, encre, rouge, jaune, bleu, Inter + Instrument Serif italique.
+     Calque du personnage (non versionné) : ../compte-tiktok/renders/calques/perso-crop.png
+     Rendu : node session-privee/rendu.js → renders/slide-01.png … et renders/session-privee-2027.pdf -->
+<style>
+  :root { --papier:#F1EEE8; --pois:#CFC9BE; --encre:#141414; --rouge:#E0402A; --jaune:#F6C21C; --bleu:#7CC8F2; --gris:#6B675F; --tiret:#D9D3C8;
+          --mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace; }
+  html, body { margin:0; background:#888; }
+  .slide { position:relative; isolation:isolate; width:1080px; height:1350px; overflow:hidden; box-sizing:border-box; margin:0 auto 40px;
+           padding:92px 72px 130px; display:flex; flex-direction:column; gap:34px;
+           background-color:var(--papier); background-image:radial-gradient(var(--pois) 3px, transparent 4px); background-size:46px 46px; background-position:12px 12px;
+           font-family:"Inter", sans-serif; color:var(--encre); -webkit-font-smoothing:antialiased; }
+  @page { size:1080px 1350px; margin:0; }
+  @media print { html, body { background:none; } .slide { margin:0; break-after:page; } }
+
+  p { margin:0; }
+  h1, h2 { margin:0; font-weight:800; letter-spacing:-0.045em; line-height:1.0; }
+  h2 { font-size:92px; }
+  em { font-family:"Instrument Serif", serif; font-style:italic; font-weight:400; color:var(--rouge); letter-spacing:-0.01em; font-size:1.16em; line-height:.8; }
+  b { font-weight:800; }
+  .tag { font:600 30px/1 var(--mono); letter-spacing:.02em; color:var(--gris); }
+  .lead { font-size:40px; font-weight:600; line-height:1.28; letter-spacing:-0.02em; }
+  .petit { font-size:32px; font-weight:500; line-height:1.3; color:#3A3833; }
+  .k { position:relative; display:inline-block; padding:0 .1em .04em; color:#fff; z-index:0; }
+  .k::before { content:""; position:absolute; left:0; right:0; top:.06em; bottom:-.1em; z-index:-1; border-radius:.07em; background:var(--rouge); }
+
+  /* carte blanche à ombre en trame */
+  .carte { position:relative; background:#fff; border:5px solid var(--encre); border-radius:30px; padding:30px 36px; }
+  .carte::before { content:""; position:absolute; inset:-5px; border-radius:30px; transform:translate(16px,16px); z-index:-1;
+                   background:radial-gradient(var(--encre) 2.4px, transparent 3px) 0 0 / 10px 10px; }
+  .carte.j { background:var(--jaune); } .carte.b { background:var(--bleu); }
+
+  .chip { display:inline-flex; align-items:center; padding:.2em .64em .24em; border:4px solid var(--encre); border-radius:999px; background:#fff;
+          font-weight:700; font-size:30px; letter-spacing:-0.01em; line-height:1.15; white-space:nowrap; }
+  .chip.j { background:var(--jaune); } .chip.b { background:var(--bleu); } .chip.n { background:var(--encre); color:#fff; } .chip.r { background:var(--rouge); color:#fff; border-color:var(--rouge); }
+  .chip small { font-weight:500; font-size:.82em; margin-left:.3em; opacity:.75; }
+  .chips { display:flex; flex-wrap:wrap; gap:12px; }
+
+  .action { background:var(--encre); color:#fff; border-radius:30px; padding:24px 34px 28px; font-size:33px; font-weight:700; line-height:1.27; letter-spacing:-0.015em; }
+  .action .lab, .attention .lab { display:inline-block; margin-right:14px; vertical-align:4px; padding:.38em .6em .34em; border-radius:10px; background:var(--jaune); color:var(--encre); font:800 23px/1 var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+  .attention { border:5px solid var(--rouge); border-radius:30px; padding:20px 32px 24px; background:#FFF6F3; font-size:30px; font-weight:600; line-height:1.3; letter-spacing:-0.01em; }
+  .attention .lab { background:var(--rouge); color:#fff; }
+
+  footer { position:absolute; left:72px; right:72px; bottom:46px; display:flex; justify-content:space-between; align-items:center; font:600 24px/1 var(--mono); color:var(--gris); }
+  footer .barre { flex:1; height:8px; margin:0 28px; border-radius:8px; background:#DDD7CC; overflow:hidden; }
+  footer .barre i { display:block; height:100%; background:var(--rouge); border-radius:8px; }
+
+  .num { flex:none; display:inline-flex; align-items:center; justify-content:center; width:76px; height:76px; border-radius:50%; border:5px solid var(--encre); background:var(--jaune);
+         font-weight:800; font-size:38px; letter-spacing:-0.03em; box-sizing:border-box; }
+  .num.n { background:var(--encre); color:#fff; } .num.r { background:var(--rouge); color:#fff; } .num.b { background:var(--bleu); }
+
+  /* ---------- couverture ---------- */
+  #s01 { gap:0; }
+  #s01 .tag { margin-bottom:34px; }
+  #s01 h1 { font-size:128px; line-height:.98; }
+  #s01 h1 em { font-size:1.2em; }
+  #s01 .pilule { align-self:flex-start; margin-top:44px; display:inline-flex; align-items:center; gap:.45em; padding:.34em .8em; border-radius:999px; background:#fff; border:5px solid var(--encre);
+                 box-shadow:10px 10px 0 rgba(20,20,20,.18); font-weight:800; font-size:38px; letter-spacing:-0.03em; }
+  #s01 .pilule .pt { width:.5em; height:.5em; border-radius:50%; background:var(--rouge); box-shadow:0 0 0 .12em rgba(224,64,42,.25); }
+  .rond { position:absolute; border-radius:50%; background:var(--jaune); border:7px solid var(--encre); box-sizing:border-box; z-index:-1; }
+  .rond-trame { position:absolute; border-radius:50%; z-index:-2; background:radial-gradient(var(--encre) 3.4px, transparent 4.2px) 0 0 / 13px 13px; }
+  .perso { position:absolute; display:block; }
+  #s01 .rond { left:560px; top:900px; width:620px; height:620px; }
+  #s01 .rond-trame { left:580px; top:920px; width:620px; height:620px; }
+  #s01 .perso { left:600px; bottom:-30px; width:470px; }
+  #s01 .infos { position:absolute; left:72px; bottom:150px; display:flex; flex-direction:column; gap:16px; }
+  #s01 .infos .chip { font-size:32px; align-self:flex-start; }
+
+  /* ---------- listes numérotées ---------- */
+  .liste { display:flex; flex-direction:column; gap:22px; }
+  .liste .el { display:flex; align-items:center; gap:28px; font-size:42px; font-weight:700; letter-spacing:-0.025em; line-height:1.15; }
+  .liste .el span small { display:block; font-size:30px; font-weight:500; color:var(--gris); letter-spacing:-0.01em; margin-top:6px; }
+
+  /* ---------- deux colonnes ---------- */
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  .duo .carte h3 { margin:0 0 20px; font-size:36px; font-weight:800; letter-spacing:-0.025em; line-height:1.1; }
+  .puces { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .puces li { position:relative; padding-left:46px; font-size:33px; font-weight:600; line-height:1.22; letter-spacing:-0.015em; }
+  .puces li::before { content:""; position:absolute; left:0; top:.2em; width:28px; height:28px; border-radius:50%; background:var(--encre); }
+  .puces.oui li::before { background:#2E9E5B; }
+  .puces.non li::before { background:var(--rouge); }
+  .puces.oui li::after, .puces.non li::after { position:absolute; left:0; top:.2em; width:28px; height:28px; line-height:28px; text-align:center; color:#fff; font-size:20px; font-weight:800; }
+  .puces.oui li::after { content:"✓"; } .puces.non li::after { content:"✕"; }
+
+  /* ---------- critères ---------- */
+  .criteres { display:flex; flex-direction:column; gap:28px; }
+  .criteres .carte { padding:24px 32px; }
+  .criteres .carte { display:flex; gap:30px; align-items:flex-start; }
+  .criteres h3 { margin:0 0 8px; font-size:44px; font-weight:800; letter-spacing:-0.03em; line-height:1.08; }
+
+  /* ---------- tableau des 6 business ---------- */
+  .tableau { display:flex; flex-direction:column; gap:0; padding:12px 34px; }
+  .tableau .rang { display:grid; grid-template-columns:76px 1fr 210px 236px; gap:24px; align-items:center; padding:20px 0; border-top:3px dashed var(--tiret); }
+  .tableau .rang:first-child { border-top:none; }
+  .tableau .rang.ent { padding:14px 0 8px; font:600 24px/1 var(--mono); color:var(--gris); }
+  .tableau .nom { font-size:36px; font-weight:800; letter-spacing:-0.025em; line-height:1.1; }
+  .tableau .chip { font-size:26px; justify-self:start; }
+
+  /* ---------- fiche business ---------- */
+  .biz { gap:24px; }
+  .haut { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  .haut .chips { gap:10px; } .haut .chip { font-size:25px; }
+  .biz h2 { font-size:86px; }
+  .biz .lead { font-size:35px; }
+  .biz .qui { font-size:30px; font-weight:500; line-height:1.3; color:#3A3833; }
+  .biz .qui b { color:var(--encre); }
+  .outils { padding:10px 34px; }
+  .outils .ligne { display:grid; grid-template-columns:200px 1fr; gap:18px; align-items:center; padding:16px 0; border-top:3px dashed var(--tiret); }
+  .outils .ligne:first-child { border-top:none; }
+  .outils .lab { font:700 24px/1.15 var(--mono); color:var(--gris); text-transform:uppercase; letter-spacing:.02em; }
+  .outils .chip { font-size:27px; }
+
+  /* ---------- boîte à outils ---------- */
+  .grille { display:grid; grid-template-columns:1fr 1fr; gap:26px 28px; }
+  .grille .carte { padding:24px 28px; }
+  .grille h3 { margin:0 0 6px; font-size:38px; font-weight:800; letter-spacing:-0.03em; line-height:1.05; }
+  .grille p { font-size:28px; font-weight:500; line-height:1.25; color:#3A3833; }
+
+  /* ---------- encaisser / choisir ---------- */
+  .tab2 { padding:8px 34px; }
+  .tab2 .rang { display:grid; grid-template-columns:300px 1fr; gap:24px; align-items:center; padding:24px 0; border-top:3px dashed var(--tiret); }
+  .tab2 .rang:first-child { border-top:none; }
+  .tab2 .qui2 { font-size:34px; font-weight:800; letter-spacing:-0.025em; line-height:1.12; }
+  .tab2 .qui2 small { display:block; font-size:26px; font-weight:500; color:var(--gris); letter-spacing:0; margin-top:4px; }
+  .tab2 .chip { font-size:27px; }
+  .choix .rang { grid-template-columns:1fr 200px; }
+  .choix .qui2 { font-weight:700; }
+  .choix .vers { justify-self:end; display:flex; gap:10px; }
+  .choix .vers .num { width:70px; height:70px; font-size:34px; }
+
+  /* ---------- plan 30 jours ---------- */
+  .semaines { display:flex; flex-direction:column; gap:26px; }
+  .semaines .carte { display:grid; grid-template-columns:150px 1fr; gap:26px; align-items:center; padding:26px 32px; }
+  .semaines .s { font:800 30px/1.05 var(--mono); text-transform:uppercase; }
+  .semaines .s big { display:block; font:800 64px/1 "Inter", sans-serif; letter-spacing:-0.04em; }
+  .semaines p { font-size:33px; font-weight:600; line-height:1.27; letter-spacing:-0.015em; }
+
+  /* ---------- fin ---------- */
+  #s17 .rond { left:600px; top:920px; width:580px; height:580px; }
+  #s17 footer .barre, #s17 footer span:last-child { display:none; }
+  #s17 .rond-trame { left:620px; top:940px; width:580px; height:580px; }
+  #s17 .perso { left:650px; bottom:-30px; width:450px; }
+  #s17 .questions { position:absolute; left:72px; bottom:150px; font-size:104px; font-weight:800; letter-spacing:-0.05em; line-height:.95; }
+</style>
+</head>
+<body>
+
+<!-- 01 : couverture -->
+<section class="slide" id="s01">
+  <div class="tag">// session privée · lundi 7 décembre 2026</div>
+  <h1>Les business<br>en ligne <em>rentables</em><br>en <span class="k">2027</span></h1>
+  <div class="pilule"><span class="pt"></span>Depuis ton pays, avec ton téléphone</div>
+  <div class="infos">
+    <span class="chip n">Les idées</span>
+    <span class="chip j">Les outils</span>
+    <span class="chip b">Par où commencer</span>
+  </div>
+  <div class="rond-trame"></div><div class="rond"></div>
+  <img class="perso" src="../compte-tiktok/renders/calques/perso-crop.png" alt="" />
+  <footer><span>Claudio Marcelly · @claudiomarcelly</span></footer>
+</section>
+
+<!-- 02 : programme -->
+<section class="slide" id="s02">
+  <div class="tag">// ce soir</div>
+  <h2>Le <em>programme</em></h2>
+  <div class="carte liste" style="padding:34px 38px;">
+    <div class="el"><span class="num">1</span><span>La vérité avant tout</span></div>
+    <div class="el"><span class="num">2</span><span>Les 3 règles d'un business rentable</span></div>
+    <div class="el"><span class="num">3</span><span>6 business en ligne + leurs outils</span></div>
+    <div class="el"><span class="num">4</span><span>Comment encaisser ton argent</span></div>
+    <div class="el"><span class="num">5</span><span>Lequel choisir + ton plan 30 jours</span></div>
+    <div class="el"><span class="num r">6</span><span>Tes questions</span></div>
+  </div>
+  <div class="action"><span class="lab">Pendant la session</span>Note tes questions dans le groupe au fur et à mesure. Je réponds à toutes à la fin.</div>
+  <footer></footer>
+</section>
+
+<!-- 03 : pas de magie -->
+<section class="slide" id="s03">
+  <div class="tag">// 1. la vérité avant tout</div>
+  <h2>Pas de <em>magie.</em></h2>
+  <p class="lead">Un business en ligne, c'est un vrai travail. La bonne nouvelle : tu peux le commencer avec presque rien.</p>
+  <div class="duo">
+    <div class="carte">
+      <h3>Ce qu'il te faut</h3>
+      <ul class="puces oui">
+        <li>Un téléphone et internet</li>
+        <li>1 à 2 heures par jour</li>
+        <li>Une compétence que tu apprends</li>
+        <li>Au moins 3 mois de régularité</li>
+      </ul>
+    </div>
+    <div class="carte">
+      <h3>Ce que personne ne peut te promettre</h3>
+      <ul class="puces non">
+        <li>Un revenu garanti</li>
+        <li>De l'argent en 7 jours</li>
+        <li>Un business sans travail</li>
+      </ul>
+    </div>
+  </div>
+  <div class="carte j" style="font-size:38px; font-weight:800; letter-spacing:-0.025em; line-height:1.2;">Ceux qui gagneront leur vie en ligne en 2027 sont ceux qui commencent <span style="text-decoration:underline; text-decoration-thickness:5px; text-underline-offset:6px;">maintenant</span>.</div>
+  <footer></footer>
+</section>
+
+<!-- 04 : les 3 règles -->
+<section class="slide" id="s04">
+  <div class="tag">// 2. les règles</div>
+  <h2>Un business <em>rentable,</em><br>c'est 3 règles</h2>
+  <div class="criteres">
+    <div class="carte"><span class="num">1</span><div><h3>Quelqu'un paie déjà pour ça</h3><p class="petit">Si personne n'achète, ce n'est pas un business : c'est un loisir.</p></div></div>
+    <div class="carte"><span class="num b">2</span><div><h3>Tu démarres avec peu d'argent</h3><p class="petit">Ton téléphone, des outils gratuits et ton temps suffisent pour commencer.</p></div></div>
+    <div class="carte"><span class="num r">3</span><div><h3>Tu encaisses depuis ton pays</h3><p class="petit">MVola, Orange Money, Payoneer… Sinon, tu travailles pour rien.</p></div></div>
+  </div>
+  <div class="action"><span class="lab">En 2027</span>L'IA te fait gagner du temps. Elle ne fait pas le travail à ta place.</div>
+  <footer></footer>
+</section>
+
+<!-- 05 : vue d'ensemble -->
+<section class="slide" id="s05">
+  <div class="tag">// 3. les business</div>
+  <h2>6 business,<br>du plus <em>simple</em><br>au plus <em>exigeant</em></h2>
+  <div class="carte tableau">
+    <div class="rang ent"><span>#</span><span>business</span><span>budget</span><span>niveau</span></div>
+    <div class="rang"><span class="num">1</span><span class="nom">Vente en ligne locale</span><span class="chip j">Faible</span><span class="chip">Débutant</span></div>
+    <div class="rang"><span class="num">2</span><span class="nom">Community manager</span><span class="chip b">0 Ar</span><span class="chip">Débutant</span></div>
+    <div class="rang"><span class="num">3</span><span class="nom">Montage vidéo</span><span class="chip b">0 Ar</span><span class="chip">Débutant</span></div>
+    <div class="rang"><span class="num">4</span><span class="nom">Freelance + IA</span><span class="chip b">0 Ar</span><span class="chip">Débutant</span></div>
+    <div class="rang"><span class="num">5</span><span class="nom">Produits digitaux</span><span class="chip b">0 Ar</span><span class="chip n">Savoir-faire</span></div>
+    <div class="rang"><span class="num r">6</span><span class="nom">Boutique internationale</span><span class="chip r">Élevé</span><span class="chip n">Avancé</span></div>
+  </div>
+  <footer></footer>
+</section>
+
+<!-- 06 : business 1 -->
+<section class="slide biz" id="s06">
+  <div class="haut"><span class="tag">// business 1 sur 6</span><span class="chips"><span class="chip j">Budget : faible</span><span class="chip">Débutant</span></span></div>
+  <h2>Vente en ligne <em>locale</em></h2>
+  <p class="lead">Tu vends des produits aux gens de ta ville avec des vidéos TikTok et Facebook. Les commandes arrivent sur WhatsApp.</p>
+  <p class="qui"><b>Qui paie :</b> les particuliers près de chez toi.</p>
+  <div class="carte outils">
+    <div class="ligne"><span class="lab">Produits</span><span class="chips"><span class="chip">Grossistes locaux</span><span class="chip">Alibaba / 1688 <small>plus tard</small></span></span></div>
+    <div class="ligne"><span class="lab">Montrer</span><span class="chips"><span class="chip j">CapCut</span><span class="chip j">Canva</span><span class="chip n">TikTok</span><span class="chip b">Facebook Marketplace</span></span></div>
+    <div class="ligne"><span class="lab">Vendre</span><span class="chips"><span class="chip">WhatsApp Business <small>catalogue</small></span></span></div>
+    <div class="ligne"><span class="lab">Encaisser<br>et livrer</span><span class="chips"><span class="chip">MVola</span><span class="chip">Orange Money</span><span class="chip">Paiement à la livraison</span><span class="chip">Livreur</span></span></div>
+  </div>
+  <div class="action"><span class="lab">Ta 1re action</span>Choisis 1 produit que les gens achètent déjà. Filme 3 vidéos. Publie-les cette semaine.</div>
+  <footer></footer>
+</section>
+
+<!-- 07 : business 2 -->
+<section class="slide biz" id="s07">
+  <div class="haut"><span class="tag">// business 2 sur 6</span><span class="chips"><span class="chip b">Budget : 0 Ar</span><span class="chip">Débutant</span></span></div>
+  <h2>Community <em>manager</em></h2>
+  <p class="lead">Tu gères les réseaux sociaux d'un restaurant, d'une boutique ou d'un salon : photos, vidéos, publications, réponses aux messages.</p>
+  <p class="qui"><b>Qui paie :</b> les commerçants qui n'ont pas le temps. Ils paient chaque mois.</p>
+  <div class="carte outils">
+    <div class="ligne"><span class="lab">Créer</span><span class="chips"><span class="chip j">Canva</span><span class="chip j">CapCut</span><span class="chip">ChatGPT / Claude <small>textes</small></span></span></div>
+    <div class="ligne"><span class="lab">Publier</span><span class="chips"><span class="chip b">Meta Business Suite <small>programmer</small></span><span class="chip">Fiche Google Maps</span></span></div>
+    <div class="ligne"><span class="lab">Encaisser</span><span class="chips"><span class="chip">MVola</span><span class="chip">Orange Money</span><span class="chip n">Forfait mensuel</span></span></div>
+  </div>
+  <div class="action"><span class="lab">Ta 1re action</span>Refais 3 visuels pour un commerce près de chez toi. Montre-les au patron et propose un 1er mois à petit prix.</div>
+  <footer></footer>
+</section>
+
+<!-- 08 : business 3 -->
+<section class="slide biz" id="s08">
+  <div class="haut"><span class="tag">// business 3 sur 6</span><span class="chips"><span class="chip b">Budget : 0 Ar</span><span class="chip">Débutant</span></span></div>
+  <h2>Montage <em>vidéo</em></h2>
+  <p class="lead">Tu montes des vidéos courtes (TikTok, Reels, Shorts) pour des créateurs et des marques, ici et à l'étranger.</p>
+  <p class="qui"><b>Qui paie :</b> ceux qui publient tous les jours et n'ont pas le temps de monter.</p>
+  <div class="carte outils">
+    <div class="ligne"><span class="lab">Monter</span><span class="chips"><span class="chip j">CapCut</span><span class="chip">DaVinci Resolve <small>sur ordi</small></span></span></div>
+    <div class="ligne"><span class="lab">Voix et<br>visuels</span><span class="chips"><span class="chip">ElevenLabs <small>voix</small></span><span class="chip j">Canva</span></span></div>
+    <div class="ligne"><span class="lab">Clients</span><span class="chips"><span class="chip">Fiverr</span><span class="chip b">LinkedIn</span><span class="chip n">Messages TikTok / Instagram</span></span></div>
+    <div class="ligne"><span class="lab">Encaisser</span><span class="chips"><span class="chip">Payoneer <small>Fiverr</small></span><span class="chip">Taptap Send → mobile money</span></span></div>
+  </div>
+  <div class="action"><span class="lab">Ta 1re action</span>Monte 3 vidéos d'exemple et publie-les. C'est ton portfolio : on t'achète sur preuve.</div>
+  <footer></footer>
+</section>
+
+<!-- 09 : business 4 -->
+<section class="slide biz" id="s09">
+  <div class="haut"><span class="tag">// business 4 sur 6</span><span class="chips"><span class="chip b">Budget : 0 Ar</span><span class="chip">Débutant</span></span></div>
+  <h2>Freelance <em>avec l'IA</em></h2>
+  <p class="lead">Tu vends un service à des clients francophones : rédaction, traduction (français, anglais, malgache), assistance, saisie.</p>
+  <p class="qui"><b>Qui paie :</b> des entrepreneurs en France, au Canada, en Afrique, qui manquent de temps.</p>
+  <div class="carte outils">
+    <div class="ligne"><span class="lab">Travailler</span><span class="chips"><span class="chip j">ChatGPT</span><span class="chip j">Claude</span><span class="chip b">DeepL</span><span class="chip">Google Docs / Sheets</span></span></div>
+    <div class="ligne"><span class="lab">Clients</span><span class="chips"><span class="chip">Fiverr</span><span class="chip b">LinkedIn</span><span class="chip">Groupes Facebook</span></span></div>
+    <div class="ligne"><span class="lab">Encaisser</span><span class="chips"><span class="chip">Payoneer</span><span class="chip">Taptap Send → mobile money</span></span></div>
+  </div>
+  <div class="attention"><span class="lab">Règle d'or</span>L'IA prépare, toi tu relis. Un texte d'IA envoyé sans vérifier, c'est un client perdu.</div>
+  <div class="action"><span class="lab">Ta 1re action</span>Choisis 1 service. Crée ton profil Fiverr ou LinkedIn avec 2 exemples de travail.</div>
+  <footer></footer>
+</section>
+
+<!-- 10 : business 5 -->
+<section class="slide biz" id="s10">
+  <div class="haut"><span class="tag">// business 5 sur 6</span><span class="chips"><span class="chip b">Budget : 0 Ar</span><span class="chip n">Savoir-faire</span></span></div>
+  <h2>Produits <em>digitaux</em></h2>
+  <p class="lead">Tu vends ce que tu sais faire : guide PDF, modèles, mini-formation ou session en direct. <b>Comme ce soir.</b></p>
+  <p class="qui"><b>Qui paie :</b> les gens qui veulent apprendre ce que tu maîtrises déjà.</p>
+  <div class="carte outils">
+    <div class="ligne"><span class="lab">Créer</span><span class="chips"><span class="chip j">Canva <small>PDF, modèles</small></span><span class="chip j">CapCut</span></span></div>
+    <div class="ligne"><span class="lab">Attirer</span><span class="chips"><span class="chip n">TikTok</span><span class="chip b">Facebook</span></span></div>
+    <div class="ligne"><span class="lab">Vendre et<br>livrer</span><span class="chips"><span class="chip">WhatsApp Business</span><span class="chip">Google Drive</span><span class="chip">Chariow <small>à vérifier</small></span></span></div>
+    <div class="ligne"><span class="lab">Encaisser</span><span class="chips"><span class="chip">MVola</span><span class="chip">Orange Money</span><span class="chip">Taptap Send <small>étranger</small></span></span></div>
+  </div>
+  <div class="attention"><span class="lab">Règle d'or</span>Vends seulement ce que tu as déjà réussi <span style="white-space:nowrap">toi-même</span>.</div>
+  <footer></footer>
+</section>
+
+<!-- 11 : business 6 -->
+<section class="slide biz" id="s11">
+  <div class="haut"><span class="tag">// business 6 sur 6</span><span class="chips"><span class="chip r">Budget : élevé</span><span class="chip n">Avancé</span></span></div>
+  <h2>Boutique <em>internationale</em></h2>
+  <p class="lead">Tu vends en ligne à des clients en Europe ou aux États-Unis. Le fournisseur expédie directement chez le client.</p>
+  <p class="qui"><b>Qui paie :</b> des acheteurs à l'étranger, attirés par ta publicité.</p>
+  <div class="carte outils">
+    <div class="ligne"><span class="lab">Boutique</span><span class="chips"><span class="chip">Shopify</span><span class="chip">DSers / AutoDS <small>fournisseurs</small></span></span></div>
+    <div class="ligne"><span class="lab">Publicité</span><span class="chips"><span class="chip n">TikTok Ads</span><span class="chip b">Meta Ads</span><span class="chip j">CapCut</span></span></div>
+    <div class="ligne"><span class="lab">Encaisser</span><span class="chips"><span class="chip">Société LLC aux USA</span><span class="chip">Stripe</span><span class="chip">Payoneer</span></span></div>
+  </div>
+  <div class="attention"><span class="lab">Attention</span>Stripe n'accepte pas Madagascar : il faut une société à l'étranger. Et un budget pub que tu acceptes de perdre au début.</div>
+  <div class="action"><span class="lab">Mon conseil</span>Ne commence pas par celui-là. Fais d'abord tes premières ventes en local (business 1).</div>
+  <footer></footer>
+</section>
+
+<!-- 12 : boîte à outils -->
+<section class="slide" id="s12">
+  <div class="tag">// la boîte à outils</div>
+  <h2>8 outils <em>gratuits</em><br>pour commencer</h2>
+  <div class="grille">
+    <div class="carte"><h3>CapCut</h3><p>Monter tes vidéos sur téléphone</p></div>
+    <div class="carte"><h3>Canva</h3><p>Visuels, PDF, présentations</p></div>
+    <div class="carte j"><h3>ChatGPT / Claude</h3><p>Textes, idées, réponses aux clients</p></div>
+    <div class="carte"><h3>WhatsApp Business</h3><p>Catalogue, réponses rapides, étiquettes</p></div>
+    <div class="carte"><h3>Meta Business Suite</h3><p>Programmer tes posts Facebook et Instagram</p></div>
+    <div class="carte"><h3>Google Drive</h3><p>Ranger et livrer tes fichiers</p></div>
+    <div class="carte"><h3>DeepL</h3><p>Traduire en français et en anglais</p></div>
+    <div class="carte b"><h3>Payoneer</h3><p>Recevoir l'argent des plateformes étrangères</p></div>
+  </div>
+  <p class="petit" style="text-align:center;">Les versions gratuites suffisent pour démarrer. Tu paieras quand tu gagneras.</p>
+  <footer></footer>
+</section>
+
+<!-- 13 : encaisser -->
+<section class="slide" id="s13">
+  <div class="tag">// 4. encaisser</div>
+  <h2>Comment l'argent<br><em>arrive jusqu'à toi</em></h2>
+  <div class="carte tab2">
+    <div class="rang"><span class="qui2">Client à Madagascar</span><span class="chips"><span class="chip j">MVola</span><span class="chip j">Orange Money</span><span class="chip j">Airtel Money</span></span></div>
+    <div class="rang"><span class="qui2">Client à l'étranger<small>paiement direct</small></span><span class="chips"><span class="chip">Taptap Send</span><span class="chip">Xoom</span><span class="chip">Western Union</span><span class="chip n">→ ton mobile money</span></span></div>
+    <div class="rang"><span class="qui2">Plateforme<small>Fiverr…</small></span><span class="chips"><span class="chip b">Payoneer</span></span></div>
+    <div class="rang"><span class="qui2">Boutique internationale</span><span class="chips"><span class="chip">Société LLC</span><span class="chip">Stripe</span></span></div>
+  </div>
+  <div class="attention"><span class="lab">PayPal</span>À Madagascar, PayPal sert surtout à payer, pas à recevoir. Ne construis pas ton business dessus.</div>
+  <footer></footer>
+</section>
+
+<!-- 14 : lequel choisir -->
+<section class="slide" id="s14">
+  <div class="tag">// 5. choisir</div>
+  <h2>Lequel est <em>pour toi ?</em></h2>
+  <div class="carte tab2 choix">
+    <div class="rang"><span class="qui2">Tu aimes vendre et parler aux gens</span><span class="vers"><span class="num">1</span></span></div>
+    <div class="rang"><span class="qui2">Tu aimes créer des visuels et des vidéos</span><span class="vers"><span class="num">2</span><span class="num">3</span></span></div>
+    <div class="rang"><span class="qui2">Tu écris bien ou tu parles plusieurs langues</span><span class="vers"><span class="num">4</span></span></div>
+    <div class="rang"><span class="qui2">Tu as déjà un résultat à montrer</span><span class="vers"><span class="num">5</span></span></div>
+    <div class="rang"><span class="qui2">Tu as un budget et tu as déjà vendu en ligne</span><span class="vers"><span class="num r">6</span></span></div>
+  </div>
+  <div class="action"><span class="lab">La règle</span>Choisis-en UN. Pas trois. Et tiens-le 90 jours avant de juger.</div>
+  <footer></footer>
+</section>
+
+<!-- 15 : plan 30 jours -->
+<section class="slide" id="s15">
+  <div class="tag">// 5. ton plan</div>
+  <h2>Tes <em>30 premiers jours</em></h2>
+  <div class="semaines">
+    <div class="carte"><span class="s">Sem.<big>1</big></span><p>Choisis ton business. Installe les outils. Apprends les bases avec des tutos gratuits sur YouTube.</p></div>
+    <div class="carte"><span class="s">Sem.<big>2</big></span><p>Crée 3 exemples : vidéos, visuels ou textes. C'est ta vitrine.</p></div>
+    <div class="carte"><span class="s">Sem.<big>3</big></span><p>Montre-toi : publie chaque jour et contacte 20 clients possibles.</p></div>
+    <div class="carte j"><span class="s">Sem.<big>4</big></span><p>Décroche ton 1er client payant, même petit. Demande-lui un avis. Améliore.</p></div>
+  </div>
+  <footer></footer>
+</section>
+
+<!-- 16 : erreurs -->
+<section class="slide" id="s16">
+  <div class="tag">// à éviter</div>
+  <h2>Les 5 erreurs qui<br>font <em>abandonner</em></h2>
+  <div class="carte liste" style="padding:34px 38px; gap:26px;">
+    <div class="el"><span class="num r">1</span><span>Changer de business chaque semaine</span></div>
+    <div class="el"><span class="num r">2</span><span>Acheter formation sur formation sans appliquer</span></div>
+    <div class="el"><span class="num r">3</span><span>Attendre d'être « prêt » pour commencer</span></div>
+    <div class="el"><span class="num r">4</span><span>Promettre ce que tu ne sais pas encore faire</span></div>
+    <div class="el"><span class="num r">5</span><span>Croire aux « revenus garantis »<small>« Investis 50 000 Ar, reçois le double » = arnaque.</small></span></div>
+  </div>
+  <footer></footer>
+</section>
+
+<!-- 17 : à toi de jouer + questions -->
+<section class="slide" id="s17">
+  <div class="tag">// à toi de jouer</div>
+  <h2>Ta 1re action,<br><em>ce soir</em></h2>
+  <div class="carte" style="padding:32px 38px;">
+    <p style="font-size:36px; font-weight:800; letter-spacing:-0.025em; margin-bottom:22px;">Écris maintenant dans le groupe :</p>
+    <div class="liste">
+      <div class="el"><span class="num">1</span><span>Le business que tu choisis (de 1 à 6)</span></div>
+      <div class="el"><span class="num b">2</span><span>Ce que tu fais dès demain</span></div>
+    </div>
+  </div>
+  <div class="questions">Tes<br><em>questions ?</em></div>
+  <div class="rond-trame"></div><div class="rond"></div>
+  <img class="perso" src="../compte-tiktok/renders/calques/perso-crop.png" alt="" />
+  <footer></footer>
+</section>
+
+<script>
+  // pied de page : pseudo, barre de progression et numéro (sauf couverture)
+  const slides = [...document.querySelectorAll(".slide")];
+  slides.forEach((s, i) => {
+    const f = s.querySelector("footer");
+    if (!f || i === 0) return;
+    const n = String(i + 1).padStart(2, "0"), t = String(slides.length).padStart(2, "0");
+    f.innerHTML = `<span>@claudiomarcelly</span><span class="barre"><i style="width:${((i + 1) / slides.length * 100).toFixed(1)}%"></i></span><span>${n} / ${t}</span>`;
+  });
+</script>
+</body>
+</html>

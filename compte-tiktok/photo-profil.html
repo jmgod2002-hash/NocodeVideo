@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Compte TikTok : photo de profil</title>
+<!-- Photo de profil 1080×1080 (TikTok l'affiche en rond) : le personnage des vidéos, lunettes de soleil, air calme, bras croisés,
+     sur le rond jaune de la page link in bio. Le personnage (assets/perso/personnage-v2.svg.html de la vidéo 003) est injecté
+     par compte-tiktok/rendu-photo.js, qui règle ses attributs (expression, pose, lunettes, tenue).
+       v1 : node compte-tiktok/rendu-photo.js - neutre croise          → renders/photo-profil-1080.png
+       v2 : node compte-tiktok/rendu-photo.js sourire content croise  → renders/photo-profil-1080-sourire.png -->
+<style>
+  html, body { margin:0; background:#888; }
+  #photo { position:relative; overflow:hidden; width:1080px; height:1080px; background:#F6C21C; }
+  #photo .trame { position:absolute; inset:0; background:radial-gradient(rgba(20,20,20,.16) 4px, transparent 5px) 0 0 / 30px 30px;
+    -webkit-mask-image:radial-gradient(circle at 50% 46%, transparent 330px, #000 560px); mask-image:radial-gradient(circle at 50% 46%, transparent 330px, #000 560px); }
+  #photo .p { position:absolute; left:50%; top:30px; width:1010px; transform:translateX(-53%); }
+  #photo .p svg { width:100%; height:auto; display:block; overflow:visible; }
+  #perso * { animation:none !important; transition:none !important; }
+  /* v2 « léger sourire » (expression content) : sans l'étincelle, joues plus discrètes, sourire un peu plus marqué */
+  #perso .x-etincelle { display:none !important; }
+  #perso[data-expr="content"] .joues { opacity:.5; }
+  #perso[data-expr="content"] .b-sourire { transform-box:view-box; transform-origin:331px 400px; transform:scale(1.14, 1.35); }
+</style>
+</head>
+<body>
+<div id="photo"><div class="trame"></div><div class="p" id="slot"></div></div>
+</body>
+</html>

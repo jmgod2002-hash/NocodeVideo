@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Compte TikTok : photo de couverture (niche)</title>
+<link rel="stylesheet" href="../video-003-idees-business/assets/fonts/fonts.css" />
+<!-- Photos de couverture du compte (pas liées à une vidéo), 1080×1920.
+     v1 #niche : DA « Papier » des vidéos 002 et 003 (baobabs, téléphone).
+     v2 #niche2 : charte de la page « link in bio » (papier à pois, nom sur bloc rouge, pastilles des 4 domaines, rond jaune en trame).
+     Calques copiés dans renders/calques/ (non versionnés) :
+       baobabs.png et perso-crop.png  ← video-003-idees-business/renders/miniature/
+       telephone-crop.png             ← video-002-niche/renders/miniature/
+     Rendu : node compte-tiktok/rendu.js -->
+<style>
+  :root { --encre:#141414; --rouge:#E0402A; --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; }
+  html, body { margin:0; background:#888; }
+  .mini { position:relative; overflow:hidden; font-family:"Inter", sans-serif; color:var(--encre); -webkit-font-smoothing:antialiased; margin:0 0 40px; }
+  .bg, .perso, .tel { position:absolute; display:block; }
+  .tag { font:600 34px/1 var(--mono); letter-spacing:.04em; color:#7A5A48; }
+  .titre { font-weight:800; letter-spacing:-0.05em; line-height:1.02; white-space:nowrap; }
+  .titre > span { display:block; }
+  .k { position:relative; display:inline-block; padding:0 .09em .02em; color:#fff; isolation:isolate; }
+  .k::before { content:""; position:absolute; left:0; right:0; top:.1em; bottom:.02em; z-index:-1; border-radius:.09em; background:var(--rouge); box-shadow:.05em .05em 0 var(--encre); }
+  .sous { display:inline-flex; align-items:center; gap:.4em; padding:.32em .75em; border-radius:999px; background:#fff; border:6px solid var(--encre); box-shadow:10px 10px 0 rgba(20,20,20,.2); font-weight:800; letter-spacing:-0.03em; white-space:nowrap; }
+  .sous .pt { width:.5em; height:.5em; border-radius:50%; background:var(--rouge); box-shadow:0 0 0 .12em rgba(224,64,42,.25); }
+
+  /* 1080×1920 : l'essentiel entre y 260 et 1660 (zone gardée dans la grille du profil) */
+  #niche { width:1080px; height:1920px; background:#F7CFA0; }
+  #niche .bg { left:0; top:300px; width:1080px; -webkit-mask-image:linear-gradient(transparent, #000 220px); mask-image:linear-gradient(transparent, #000 220px); }
+  #niche .voile { position:absolute; left:0; right:0; top:0; height:1150px; background:radial-gradient(ellipse 800px 600px at 50% 540px, rgba(255,250,244,.88), rgba(255,250,244,0) 72%); }
+  #niche .bloc { position:absolute; left:0; right:0; top:262px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #niche .tag { margin-bottom:30px; }
+  #niche .titre { font-size:172px; }
+  #niche .sous { margin-top:46px; font-size:42px; }
+  #niche .k::before { bottom:-.14em; }
+  #niche .tel { left:40px; top:1060px; width:330px; transform:rotate(-9deg); filter:drop-shadow(14px 14px 0 rgba(20,20,20,.18)); }
+  #niche .perso { left:400px; bottom:-34px; width:780px; }
+
+  /* ---------- v2 : charte de la page « link in bio » (papier à pois, nom sur bloc rouge, pastilles, ombres en trame) ---------- */
+  #niche2 { width:1080px; height:1920px; background-color:#F1EEE8; background-image:radial-gradient(#CFC9BE 3.6px, transparent 4.8px); background-size:55px 55px; background-position:14px 14px; }
+  #niche2 .bloc { position:absolute; left:0; right:0; top:236px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #niche2 .tag { color:#6B675F; margin-bottom:28px; }
+  #niche2 .nom { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:156px; }
+  #niche2 .nom > span { display:block; }
+  #niche2 .nom .k { margin-top:10px; padding:0 .1em .06em; }
+  #niche2 .nom .k::before { top:.04em; bottom:-.12em; border-radius:.06em; box-shadow:none; background:#E0402A; }
+  #niche2 .accroche { margin-top:46px; font-weight:800; font-size:54px; letter-spacing:-0.03em; line-height:1.08; }
+  #niche2 .accroche em { font-family:"Instrument Serif", serif; font-style:italic; font-weight:400; color:#E0402A; font-size:1.3em; letter-spacing:-0.01em; }
+  #niche2 .pastilles { margin-top:34px; display:flex; flex-wrap:wrap; justify-content:center; gap:18px 18px; width:960px; }
+  #niche2 .pastilles span { padding:.3em .75em .34em; border:5px solid #141414; border-radius:999px; font-weight:800; font-size:40px; letter-spacing:-0.02em; background:#fff; }
+  #niche2 .pastilles .j { background:#F6C21C; } #niche2 .pastilles .n { background:#141414; color:#fff; } #niche2 .pastilles .b { background:#7CC8F2; }
+  #niche2 .rond { position:absolute; left:110px; top:1310px; width:860px; height:860px; border-radius:50%; background:#F6C21C; border:8px solid #141414; box-sizing:border-box; }
+  #niche2 .trame { position:absolute; left:134px; top:1334px; width:860px; height:860px; border-radius:50%; background:radial-gradient(#141414 4px, transparent 4.8px) 0 0 / 15px 15px; }
+  #niche2 .perso { left:205px; bottom:-34px; width:690px; }
+</style>
+</head>
+<body>
+<div class="mini" id="niche">
+  <img class="bg" src="renders/calques/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// e-commerce · business en ligne</div>
+    <div class="titre"><span>Lance ton</span><span>business</span><span><span class="k">en ligne</span></span></div>
+    <div class="sous"><span class="pt"></span>Depuis Madagascar, avec ton téléphone</div>
+  </div>
+  <img class="tel" src="renders/calques/telephone-crop.png" alt="" />
+  <img class="perso" src="renders/calques/perso-crop.png" alt="" />
+</div>
+
+<div class="mini" id="niche2">
+  <div class="bloc">
+    <div class="tag">// @claudiomarcelly</div>
+    <div class="nom"><span>Claudio</span><span><span class="k">Marcelly</span></span></div>
+    <div class="accroche">Je t'aide à lancer ton<br>business <em>en ligne.</em></div>
+    <div class="pastilles"><span class="j">E-commerce</span><span class="n">Tech &amp; IA</span><span class="b">Création Vidéo</span><span>Marketing Digital</span></div>
+  </div>
+  <div class="trame"></div>
+  <div class="rond"></div>
+  <img class="perso" src="renders/calques/perso-crop.png" alt="" />
+</div>
+</body>
+</html>

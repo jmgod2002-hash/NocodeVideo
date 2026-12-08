@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Vidéo 003 : miniatures</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<!-- Miniatures TikTok (1080×1920) et YouTube (1280×720), même mise en page que la vidéo 002.
+     Calques tirés de la vidéo par scripts/capture-calque.js (dans renders/miniature/, non versionnés) :
+       node scripts/capture-calque.js 10.4 "#pw" renders/miniature/perso.png polo
+       node scripts/capture-calque.js 14 "#bgs" renders/miniature/baobabs.png
+       node scripts/capture-calque.js 1.8 "#cal" renders/miniature/calendrier.png
+     puis recadrage au contenu (-crop.png). Rendu : node scripts/miniature.js -->
+<style>
+  :root { --papier:#F1EEE8; --encre:#141414; --gris:#6B675F; --rouge:#E0402A; --jaune:#F6C21C;
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+  html, body { margin:0; background:#888; }
+  .mini { position:relative; overflow:hidden; font-family:"Inter", sans-serif; color:var(--encre); -webkit-font-smoothing:antialiased; margin:0 0 40px; }
+  .bg { position:absolute; left:0; }
+  .perso, .cal { position:absolute; display:block; }
+  .tag { font:600 34px/1 var(--mono); letter-spacing:.04em; color:#7A5A48; }
+  .titre { font-weight:800; letter-spacing:-0.05em; line-height:.98; white-space:nowrap; }
+  .titre > span { display:block; }
+  .k { position:relative; display:inline-block; padding:0 .09em .02em; color:#fff; isolation:isolate; }
+  .k::before { content:""; position:absolute; left:0; right:0; top:.1em; bottom:.02em; z-index:-1; border-radius:.09em; background:var(--rouge); box-shadow:.05em .05em 0 var(--encre); }
+  .sous { display:inline-flex; align-items:center; gap:.4em; padding:.32em .75em; border-radius:999px; background:#fff; border:6px solid var(--encre); box-shadow:10px 10px 0 rgba(20,20,20,.2); font-weight:800; letter-spacing:-0.03em; white-space:nowrap; }
+  .sous .pt { width:.5em; height:.5em; border-radius:50%; background:var(--rouge); box-shadow:0 0 0 .12em rgba(224,64,42,.25); }
+  .sous .sep { color:var(--rouge); }
+
+  /* ---------- TikTok 1080×1920 : l'essentiel entre y 260 et 1660 (zone gardée dans la grille du profil) ---------- */
+  #tk { width:1080px; height:1920px; background:#F7CFA0; }
+  #tk .bg { top:300px; width:1080px; -webkit-mask-image:linear-gradient(transparent, #000 220px); mask-image:linear-gradient(transparent, #000 220px); }
+  #tk .voile { position:absolute; left:0; right:0; top:0; height:1100px; background:radial-gradient(ellipse 780px 560px at 50% 520px, rgba(255,250,244,.85), rgba(255,250,244,0) 70%); }
+  #tk .bloc { position:absolute; left:0; right:0; top:280px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #tk .tag { margin-bottom:34px; }
+  #tk .titre { font-size:190px; }
+  #tk .sous { margin-top:46px; font-size:50px; }
+  #tk .cal { left:40px; top:1020px; width:330px; transform:rotate(-8deg); }
+  #tk .perso { left:330px; bottom:0; width:800px; }
+
+  /* ---------- YouTube 1280×720 ---------- */
+  #yt { width:1280px; height:720px; background:#F7CFA0; }
+  #yt .bg { top:-560px; left:200px; width:1100px; }
+  #yt .voile { position:absolute; inset:0; background:linear-gradient(90deg, rgba(250,240,230,.97) 0, rgba(250,240,230,.93) 46%, rgba(250,240,230,0) 66%); }
+  #yt .bloc { position:absolute; left:64px; top:126px; }
+  #yt .tag { font-size:26px; margin-bottom:26px; }
+  #yt .titre { font-size:140px; }
+  #yt .sous { margin-top:36px; font-size:31px; border-width:5px; box-shadow:7px 7px 0 rgba(20,20,20,.2); }
+  #yt .perso { right:-24px; bottom:-60px; width:550px; }
+  /* ---------- Couverture de l'événement WhatsApp 1600×900 (16:9, l'essentiel au centre car l'appli rogne un peu) ---------- */
+  #ev { width:1600px; height:900px; background:#F7CFA0; }
+  #ev .bg { top:-640px; left:260px; width:1400px; }
+  #ev .voile { position:absolute; inset:0; background:linear-gradient(90deg, rgba(250,240,230,.97) 0, rgba(250,240,230,.93) 50%, rgba(250,240,230,0) 70%); }
+  #ev .bloc { position:absolute; left:120px; top:150px; }
+  #ev .tag { font-size:32px; margin-bottom:30px; }
+  #ev .titre { font-size:170px; }
+  #ev .sous { margin-top:44px; font-size:42px; }
+  #ev .perso { right:40px; bottom:-80px; width:660px; }
+
+  /* ---------- TikTok v2 1080×1920 : accroche « gagner ta vie », ticket de la session ---------- */
+  #tk2 { width:1080px; height:1920px; background:#F7CFA0; }
+  #tk2 .bg { top:300px; width:1080px; -webkit-mask-image:linear-gradient(transparent, #000 220px); mask-image:linear-gradient(transparent, #000 220px); }
+  #tk2 .voile { position:absolute; left:0; right:0; top:0; height:1150px; background:radial-gradient(ellipse 800px 600px at 50% 540px, rgba(255,250,244,.88), rgba(255,250,244,0) 72%); }
+  #tk2 .bloc { position:absolute; left:0; right:0; top:262px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #tk2 .tag { margin-bottom:30px; }
+  #tk2 .titre { font-size:168px; line-height:1.05; }
+  #tk2 .sous { margin-top:34px; font-size:48px; }
+  #tk2 .ticket { position:absolute; left:18px; top:1010px; width:600px; transform:rotate(-6deg); filter:drop-shadow(12px 12px 0 rgba(20,20,20,.16)); }
+  #tk2 .perso { left:400px; bottom:-34px; width:780px; }
+</style>
+</head>
+<body>
+<div class="mini" id="tk">
+  <img class="bg" src="renders/miniature/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// session privée</div>
+    <div class="titre"><span>N'attends</span><span>pas <span class="k">2027</span></span></div>
+    <div class="sous"><span class="pt"></span>Lundi 19 h <span class="sep">·</span> 20 places</div>
+  </div>
+  <img class="cal" src="renders/miniature/calendrier-crop.png" alt="" />
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+
+<div class="mini" id="yt">
+  <img class="bg" src="renders/miniature/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// session privée</div>
+    <div class="titre"><span>N'attends</span><span>pas <span class="k">2027</span></span></div>
+    <div class="sous"><span class="pt"></span>Lundi 19 h <span class="sep">·</span> 20 places</div>
+  </div>
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+<div class="mini" id="ev">
+  <img class="bg" src="renders/miniature/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// en direct sur WhatsApp</div>
+    <div class="titre"><span>Session</span><span><span class="k">privée</span></span></div>
+    <div class="sous"><span class="pt"></span>Lundi 7 déc. <span class="sep">·</span> 19 h (Madagascar)</div>
+  </div>
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+</div>
+
+<div class="mini" id="tk2">
+  <img class="bg" src="renders/miniature/baobabs.png" alt="" />
+  <div class="voile"></div>
+  <div class="bloc">
+    <div class="tag">// en direct sur WhatsApp</div>
+    <div class="titre"><span>Gagner</span><span>ta vie en</span><span><span class="k">2027</span> ?</span></div>
+    <div class="sous"><span class="pt"></span>Commence maintenant</div>
+  </div>
+  <img class="perso" src="renders/miniature/perso-crop.png" alt="" />
+  <img class="ticket" src="renders/miniature/ticket-crop.png" alt="" />
+</div>
+</body>
+</html>
