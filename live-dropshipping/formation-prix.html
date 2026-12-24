@@ -717,18 +717,15 @@ const s2=title("Le client commande","sur ","ta boutique.","",1)+
 const s3=title("Tu passes commande","au ","fournisseur.","",2)+
  // entrepôt
  `<g><path fill="url(#sh)" d="M654 800 L834 700 L1030 800 V1096 H654z"/><path class="k" fill="#7CC8F2" d="M640 786 L820 686 L1000 786 V1096 H640z"/><rect class="k" x="690" y="880" width="260" height="216" fill="#141414"/><g id="lum"><rect x="694" y="884" width="252" height="212" fill="#F6C21C"/><g><rect class="k" fill="#DDA562" x="712" y="1020" width="76" height="72"/><rect class="k" fill="#DDA562" x="796" y="1020" width="76" height="72"/><rect class="k" fill="#DDA562" x="754" y="944" width="76" height="72"/></g></g><g id="porte"><rect class="k" x="690" y="880" width="260" height="216" fill="#fff"/><path class="k" d="M690 934 H950 M690 988 H950 M690 1042 H950"/></g><text class="mid" x="820" y="846" style="font-size:36px;letter-spacing:1px">FOURNISSEUR</text></g>`+
- `<g id="bon">${card(270,690,270,226)}${tx(296,744,32,"Commande")}<path d="M296 764 H514" stroke="#141414" stroke-width="4"/>${tx(296,808,29,"1 lampe","fill:#6B675F")}${tx(296,848,29,"Adresse client","fill:#6B675F")}${tx(296,894,36,"14 €","fill:#E0402A")}</g>`;
+ `<g id="bon">${card(270,690,270,186)}${tx(296,744,32,"Commande")}<path d="M296 764 H514" stroke="#141414" stroke-width="4"/>${tx(296,808,29,"1 lampe","fill:#6B675F")}${tx(296,848,29,"Adresse client","fill:#6B675F")}</g>`;
 const s4=title("Il envoie le colis","chez ","ton client.","",3)+
  `<path id="arc" fill="none" stroke="#E0402A" stroke-width="7" stroke-dasharray="4 20" stroke-linecap="round" d="M145 1040 C 260 730, 520 690, 640 1020"/>`+
  `<path fill="url(#sh)" d="M784 830 L894 734 L1032 850 V1096 H784z"/><path class="k" fill="#fff" d="M770 850 V1096 H1004 V850"/><path class="k" fill="#E0402A" d="M738 862 L887 720 L1036 862z"/><rect class="k" fill="#F6C21C" x="796" y="900" width="72" height="70"/><path class="k" d="M832 900 V970 M796 935 H868"/><rect class="k" fill="#2FA36B" x="902" y="936" width="78" height="160"/><circle cx="962" cy="1020" r="6"/>`+
  `<g id="jour">${tag("jb",225,980,210,"","#fff")}<text id="jt" class="mid" x="330" y="1030" style="font-size:38px;letter-spacing:-1px">Jour 1</text></g>`+tag("recu",606,650,230,"Reçu","#2FA36B");
-const R=[["Produit","− 14 €"],["Livraison","− 6 €"],["Publicité","− 12 €"],["Frais de paiement","− 2 €"]];
-const s5=title("Ce qu’il te reste ","","vraiment.")+
- `<path fill="url(#sh)" d="M334 674 H984 V1096 H334z"/><path class="k" fill="#fff" d="M320 660 H970 V1100 H320z"/>`+
- tx(354,722,42,"Vendu")+`<text x="936" y="722" text-anchor="end" style="font-size:42px">40 €</text>`+
- R.map((r,i)=>`<g id="r${i}"><text x="354" y="${782+i*54}" style="font-size:36px;fill:#6B675F;letter-spacing:-1px">${r[0]}</text><text x="936" y="${782+i*54}" text-anchor="end" style="font-size:36px;fill:#E0402A">${r[1]}</text></g>`).join("")+
- `<path class="k" stroke-dasharray="4 16" d="M354 972 H936"/>`+
- `<g id="tot"><rect x="340" y="990" width="610" height="80" rx="12" fill="#F6C21C"/>${tx(358,1046,44,"Il te reste")}<text x="932" y="1050" text-anchor="end" style="font-size:58px">6 €</text></g>`;
+const s5=title("Toi, tu gardes","","ta marge.")+
+ `<g id="pv">${card(330,690,660,130,"#F6C21C")}${tx(366,772,50,"Ton prix de vente")}</g>`+
+ `<g id="pf">${card(330,880,360,150,"#7CC8F2")}${tx(362,972,48,"Fournisseur")}</g>`+
+ `<g id="pm">${card(714,880,276,150,"#2FA36B")}<text class="mid" x="852" y="974" style="font-size:54px;letter-spacing:-2px;fill:#fff">Ta marge</text></g>`;
 const bub=(id,x,y,w,t,f,c)=>`<g id="${id}"><rect class="k" x="${x}" y="${y}" width="${w}" height="86" rx="30" fill="${f}"/>${tx(x+34,y+57,40,t,"fill:"+c)}</g>`;
 const s6=title("Colis en retard ?","C’est ","à toi"," qu’on écrit.")+
  bub("m0",330,668,440,"Où est mon colis ?","#fff","#141414")+bub("m1",330,772,490,"Ça fait 3 semaines…","#fff","#141414")+bub("m2",330,876,250,"Allô ???","#F6C21C","#141414")+
@@ -741,7 +738,6 @@ const X8=[["lampe",110,850],["tasse",150,672],["sac",800,672],["casque",850,850]
 const s8=title("Tu veux apprendre ?","Rejoins ","la formation.")+`<g id="prix">${card(330,668,420,150,"#F6C21C",26)}<text class="mid" x="540" y="782" style="font-size:112px;letter-spacing:-4px">150 €</text></g>`+X8.map((p,i)=>`<g id="x${i}"><g id="xb${i}">${use("p-"+p[0],p[1],p[2],1.15)}</g></g>`).join("");
 put("world",[s1(""),s2,s3,s4,s5,s6,s7,s8,s1("_")].map((s,i)=>`<g transform="translate(${i*1080} 0)">${s}</g>`).join(""));
 // mentions discrètes
-document.querySelectorAll("#world>g")[4].insertAdjacentHTML("beforeend",`<text x="64" y="712" style="font-size:32px;fill:#6B675F;letter-spacing:-.6px">Exemple,</text><text x="64" y="750" style="font-size:32px;fill:#6B675F;letter-spacing:-.6px">avant impôts</text>`);
 put("belt",Array.from({length:24},(_,i)=>`<path d="M${i*60-60} 1133 l18 -30" stroke="#141414" stroke-width="6"/>`).join(""));
 put("store",Array.from({length:9},(_,i)=>`<path d="M${i*120} 325 h120 v52 a60 46 0 0 1 -120 0z" fill="${i%2?"#F1EEE8":"#E0402A"}" stroke="#141414" stroke-width="7"/>`).join(""));
 const Q=["Tu as déjà vendu en ligne ?","Tu achètes souvent en ligne ?","Tu connais un bon fournisseur ?","Tu attendrais combien de jours ?","6 €, ça vaut le coup ?","Ça t’est déjà arrivé ?","Tu testerais quel produit ?","Écris ton idée dans le chat"];
@@ -795,7 +791,7 @@ tl.to("#porte",{y:0,duration:.35,ease:"power2.in"},20.5);HOP(20.9,60);tl.to("#po
  IN("#recu",28.8);HOP(29,40,null,.4);}
 HOP(31.1,60,70,.85);
 // 5
-R.forEach((_,i)=>IN("#r"+i,[33.25,33.9,34.8,35.6][i],{x:50,y:0,s:1}));HIT("#tot",37.95);HOP(38.2,34,null,.34);
+tl.to("#pv",{scale:1.04,transformOrigin:C,duration:.14,yoyo:true,repeat:1},34.35);IN("#pf",35.5,{y:-60});HIT("#pm",36.45);HOP(36.7,70);tl.to("#pm",{scale:1.06,transformOrigin:C,duration:.18,yoyo:true,repeat:3},37.3);
 // 6
 IN("#m0",40.55);IN("#m1",41.45);IN("#m2",42.35);HIT("#resp",43.3);
 SW("#content","#inquiet",40.7);SW("#inquiet","#content",47.5);gsap.set("#content",{opacity:1});tl.to("#goutte",{opacity:1,duration:.2},40.8);tl.to("#goutte",{opacity:0,duration:.2},47.3);

@@ -19,7 +19,7 @@ def stamp():
     s=L.thud()*.8; c=L.band_noise(.05,lambda t:1800,1.4)*L.env(.05,.001,tau=.01); s[:c.size]+=c*.7; return s
 S=dict(pop=L.pop,stamp=stamp,ding=lambda:L.ding(2),notif=L.notif,whoosh=lambda:L.whoosh(.7),tick=L.tick,card=L.card,reveal=L.reveal)
 CUES=[("whoosh",k*8+7.05,-24) for k in range(8)]+[("stamp",2.85,-13),("pop",3.95,-19),("pop",4.4,-19),("pop",4.85,-19),("tick",10.35,-12),("ding",10.45,-20),("notif",12.5,-18),
- ("card",16.5,-19),("whoosh",19.3,-20),("pop",20.5,-19),("whoosh",25.1,-20),("ding",28.8,-19)]+[("pop",t,-21) for t in (33.3,33.95,34.85,35.65)]+[("stamp",38.2,-15),("notif",40.6,-20),("notif",41.5,-20),("notif",42.4,-20),("stamp",43.55,-15),
+ ("card",16.5,-19),("whoosh",19.3,-20),("pop",20.5,-19),("whoosh",25.1,-20),("ding",28.8,-19)]+([("card",34.35,-20),("pop",35.55,-19),("stamp",36.7,-15),("ding",36.8,-19)] if PRIX else [("pop",t,-21) for t in (33.3,33.95,34.85,35.65)]+[("stamp",38.2,-15)])+[("notif",40.6,-20),("notif",41.5,-20),("notif",42.4,-20),("stamp",43.55,-15),
  ("ding",49.75,-20),("ding",51.3,-20),("ding",52.55,-20)]+[("pop",56.85+i*.16,-21) for i in range(5)]+([("stamp",58.8,-15),("ding",58.95,-19)] if PRIX else [("reveal",57.8,-22)])
 for n,t,g in CUES:
     s=np.asarray(S[n](),float); s=L.lowpass(s,6000); s=s/abs(s).max()*10**(g/20); np.add.at(fx,(int(t*SR)+np.arange(s.size))%N,s)
