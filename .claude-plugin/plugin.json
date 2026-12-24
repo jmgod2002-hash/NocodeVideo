@@ -1,9 +1,0 @@
-{
-  "name": "nocodevideo",
-  "description": "Skills vidéo de NocodeVideo : vidéo explicative en motion design (DA Nuit bleue), showreel en code.",
-  "version": "1.3.0",
-  "author": {
-    "name": "NocodeVideo"
-  },
-  "skills": "./.claude/skills/"
-}
