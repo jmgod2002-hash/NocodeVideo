@@ -2,7 +2,7 @@
 
 [knowing] Parce que l'IA fait de belles pages. Mais elle n'envoie pas le colis.
 
-[serious] Ça, c'est ton fournisseur. S'il est mauvais, c'est à toi que le client écrit. [short pause] Et c'est toi qui rembourses.
+[serious] Ça, c'est ton fournisseur. Colis en retard ? Mauvaise taille ? Produit cassé ? C'est à toi que le client écrit. [short pause] Et c'est toi qui rembourses.
 
 [calm] C'est comme au marché. Tu n'achètes pas au premier vendeur. Tu regardes, tu touches, tu compares. En ligne, tu fais pareil. Trois vérifications.
 
@@ -14,6 +14,6 @@
 
 [calm] Et l'IA, alors ? Copie-lui les avis de trois vendeurs, et demande : « Quels problèmes reviennent le plus ? » Elle trie. [short pause] Mais c'est toi qui décides.
 
-[warm] Enregistre cette vidéo, et envoie-la à quelqu'un qui veut se lancer.
+[warm] Envoie cette vidéo à quelqu'un qui veut se lancer.
 
 [knowing] La confiance d'un client, ça prend du temps. Alors que…
