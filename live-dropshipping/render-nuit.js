@@ -1,0 +1,4 @@
+// Pose bandeau-nuit.html sur la boucle déjà rendue : node render-nuit.js
+const {chromium}=require("playwright"),{spawnSync}=require("child_process");process.chdir(__dirname);
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:330}});await p.goto("file://"+__dirname+"/bandeau-nuit.html");await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:"sortie/bandeau.png"});await b.close();
+const r=spawnSync("ffmpeg",["-v","error","-y","-i","boucle-live-dropshipping.mp4","-i","sortie/bandeau.png","-filter_complex","[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[b];[0][b]overlay=0:1140","-c:v","libx264","-preset","fast","-crf","16","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-movflags","+faststart","boucle-nuit-dropshipping.mp4"],{stdio:"inherit"});console.log(r.status?"ÉCHEC":"OK")})();
