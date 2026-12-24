@@ -46,7 +46,7 @@ body{position:relative;width:1080px;height:1920px;overflow:hidden}
 <rect width="1080" height="1920" fill="#141414"/>
 <g clip-path="url(#win)">
  <rect y="325" width="1080" height="775" fill="#F1EEE8"/>
- <g id="grid"><rect x="0" y="325" width="9000" height="775" fill="url(#dots)"/></g>
+ <g id="grid"><rect x="0" y="325" width="10200" height="775" fill="url(#dots)"/></g>
  <g id="world"></g>
 </g>
 <!-- tapis roulant -->
@@ -693,7 +693,7 @@ body{position:relative;width:1080px;height:1920px;overflow:hidden}
 </svg>
 </div></div>
 <script>
-const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),D=64,ST=8,HOLD=7;
+const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),D=80,DEBUT=72,ST=8,HOLD=7;
 const put=(id,h)=>{$(id).innerHTML=h};
 const card=(x,y,w,h,f="#fff",r=22)=>`<rect x="${x+14}" y="${y+14}" width="${w}" height="${h}" rx="${r}" fill="url(#sh)"/><rect class="k" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
 const title=(a,b,it,c="",n=0)=>{const x=n?178:64;return (n?`<circle cx="108" cy="497" r="44" fill="#E0402A"/><text x="108" y="517" class="mid" style="font-size:56px;fill:#fff">${n}</text>`:"")+`<text class="t" x="${x}" y="524">${a}</text><text class="t" x="${x}" y="616">${b}<tspan class="it">${it}</tspan>${c}</text>`};
@@ -736,7 +736,18 @@ const s7=title("Avant de vendre,","","teste"," le produit.")+
  L.map((l,i)=>`<rect class="k" x="370" y="${752+i*98}" width="62" height="62" rx="12" fill="#F1EEE8"/>${check(380,784+i*98,"c"+i)}${tx(464,798+i*98,45,l)}`).join("");
 const X8=[["lampe",110,850],["tasse",150,672],["sac",800,672],["casque",850,850]];
 const s8=title("Tu veux apprendre ?","Rejoins ","la formation.")+`<g id="prix">${card(330,668,420,150,"#F6C21C",26)}<text class="mid" x="540" y="782" style="font-size:112px;letter-spacing:-4px">150 €</text></g>`+X8.map((p,i)=>`<g id="x${i}"><g id="xb${i}">${use("p-"+p[0],p[1],p[2],1.15)}</g></g>`).join("");
-put("world",[s1(""),s2,s3,s4,s5,s6,s7,s8,s1("_")].map((s,i)=>`<g transform="translate(${i*1080} 0)">${s}</g>`).join(""));
+const coeur=(x,y,k,a="")=>`<path ${a} class="k" fill="#E0402A" transform="translate(${x} ${y}) scale(${k})" d="M0 38 C-62 -2 -46 -48 -20 -46 C-8 -45 -2 -36 0 -28 C2 -36 8 -45 20 -46 C46 -48 62 -2 0 38z"/>`;
+// scène 9 : tapoter + republier ; scène 10 : intro (la vidéo commence ici)
+const s9=title("Tapote et republie :","","des places à gagner.")+
+ `<g id="b1">${card(330,674,310,216)}<g id="b1c">${coeur(485,762,1.35)}</g><text class="mid" x="485" y="868" style="font-size:44px;letter-spacing:-1.4px">Tapote</text></g>`+[0,1,2,3,4].map(i=>`<g id="h${i}">${coeur(485,760,.5)}</g>`).join("")+
+ `<g id="b2">${card(680,674,310,216)}<g id="b2c"><circle class="k" cx="835" cy="758" r="58" fill="#F6C21C"/><path class="k n" style="stroke-width:10" d="M808 762 V750 a12 12 0 0 1 12 -12 H858 M846 724 l14 14 l-14 14 M862 754 V766 a12 12 0 0 1 -12 12 H812 M824 764 l-14 14 l14 14"/></g><text class="mid" x="835" y="868" style="font-size:44px;letter-spacing:-1.4px">Republie</text></g>`+
+ `<g id="tk"><path fill="url(#sh)" d="M344 938 H1004 V1080 H344z"/><path class="k" fill="#2FA36B" d="M330 924 H990 V972 a23 23 0 0 0 0 46 V1066 H330 V1018 a23 23 0 0 0 0 -46z"/><path class="n" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" d="M536 938 V1054"/><text class="mid" x="436" y="1013" style="font-size:50px;fill:#fff;letter-spacing:-1.5px">Place</text><text class="mid" x="763" y="1010" style="font-size:42px;fill:#fff;letter-spacing:-1.4px">Prochaine session</text></g>`;
+const s10=title("Tu veux vendre en ligne","","sans stock ?")+
+ `<path fill="url(#sh)" d="M634 764 H1010 V1096 H634z"/><rect class="k" x="620" y="750" width="376" height="350" fill="#fff"/><rect class="k" x="656" y="880" width="170" height="130" fill="#7CC8F2"/>${use("p-lampe",690,886,1.02)}<rect class="k" x="862" y="880" width="98" height="220" fill="#24407A"/><circle cx="942" cy="996" r="6" fill="#F6C21C"/>`+
+ Array.from({length:6},(_,i)=>`<path class="k" fill="${i%2?"#fff":"#2FA36B"}" d="M${600+i*69.3} 740 h69.3 v68 a34.6 30 0 0 1 -69.3 0z"/>`).join("")+
+ `<rect class="k" x="676" y="668" width="264" height="76" rx="12" fill="#F6C21C"/><text class="mid" x="808" y="720" style="font-size:41px;letter-spacing:-1.4px">Ta boutique</text>`+
+ tag("i0",268,700,272,"0 stock","#fff","#141414")+tag("i1",268,800,272,"1 minute","#7CC8F2","#141414")+tag("i2",268,900,310,"Places à gagner","#2FA36B");
+put("world",[s1(""),s2,s3,s4,s5,s6,s7,s8,s9,s10,s1("_")].map((s,i)=>`<g transform="translate(${i*1080} 0)">${s}</g>`).join(""));
 // mentions discrètes
 put("belt",Array.from({length:24},(_,i)=>`<path d="M${i*60-60} 1133 l18 -30" stroke="#141414" stroke-width="6"/>`).join(""));
 put("store",Array.from({length:9},(_,i)=>`<path d="M${i*120} 325 h120 v52 a60 46 0 0 1 -120 0z" fill="${i%2?"#F1EEE8":"#E0402A"}" stroke="#141414" stroke-width="7"/>`).join(""));
@@ -750,20 +761,17 @@ const HIDE=s=>gsap.set(s,{opacity:0});
 const IN=(s,t,o={})=>{HIDE(s);tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0,scale:o.s??.86,transformOrigin:C},{opacity:1,y:0,x:0,scale:1,duration:.55,ease:"back.out(1.7)",...N},t)};
 const HIT=(s,t)=>{HIDE(s);tl.fromTo(s,{opacity:0,scale:1.9,transformOrigin:C},{opacity:1,scale:1,duration:.24,ease:"power3.in",...N},t)};
 const SW=(a,b,t)=>{HIDE(b);tl.to(a,{opacity:0,duration:.01},t);tl.to(b,{opacity:1,duration:.01},t)};
-for(let i=0;i<8;i++){ // défilement
+for(let i=0;i<10;i++){ // défilement
   const t=i*ST+HOLD;
   tl.to("#world",{x:-(i+1)*1080,duration:1,ease:"power3.inOut"},t);
   tl.to("#grid",{x:-(i+1)*1080*5/6,duration:1,ease:"power3.inOut"},t); // 900 px = 25 mailles
   tl.to("#belt",{x:-(i+1)*1080,duration:1,ease:"power3.inOut",modifiers:{x:v=>(parseFloat(v)%60)+"px"}},t);
-  const q="#q"+i,n="#q"+(i+1)%8; if(i<7)HIDE(n);
-  tl.to(q,{opacity:0,y:-24,duration:.3,ease:"power2.in"},t+.1);
-  tl.fromTo(n,{opacity:0,y:24},{opacity:1,y:0,duration:.4,ease:"power2.out",...N},t+.55);
 }
 // colis : position de base x=70, y=1096
 gsap.set("#colis",{x:70,y:1096});
 const HOP=(t,h=70,x=null,d=.6)=>{tl.to("#colis",{y:1096-h,duration:d/2,ease:"power2.out"},t);tl.to("#colis",{y:1096,duration:d/2,ease:"power2.in"},t+d/2);if(x!=null)tl.to("#colis",{x,duration:d,ease:"sine.inOut"},t);
   tl.to("#colisIn",{scaleY:.86,scaleX:1.08,svgOrigin:"75 0",duration:.09},t+d);tl.to("#colisIn",{scaleY:1,scaleX:1,svgOrigin:"75 0",duration:.3,ease:"back.out(3)"},t+d+.09)};
-[0,1,2,4,5,6].forEach(i=>HOP(i*ST+HOLD+.12,60));
+[0,1,2,4,5,6,8].forEach(i=>HOP(i*ST+HOLD+.12,60));
 // 1
 ["f0","f1","f2","v","z3","f0_","f1_","f2_","v_","z3_"].forEach(i=>HIDE("#"+i));
 gsap.set("#v",{opacity:1});HIT("#vv",2.6);HOP(2.85,34,null,.34);
@@ -805,11 +813,17 @@ X8.forEach((p,i)=>{const s="#x"+i,dx=471-p[1],dy=930-p[2];HIDE(s);
  tl.fromTo(s,{x:dx,y:dy,scale:.2,transformOrigin:C,opacity:0},{x:0,y:0,scale:1,duration:.7,ease:"back.out(1.5)",...N},56.8+i*.16);tl.to(s,{opacity:1,duration:.08},56.84+i*.16);
  tl.to(s,{x:dx,y:dy,scale:.2,duration:.4,ease:"power2.in"},61.9+i*.07);tl.to(s,{opacity:0,duration:.06},62.24+i*.07)});
 tl.to("#flaps",{opacity:0,duration:.01},62.7);tl.to("#scotch",{opacity:1,duration:.01},62.7);
-HOP(63.1,60,70,.5);
+HOP(63.12,60,70,.6);HOP(79.02,60,null,.5);
+// 9
+[0,1,2].forEach(i=>tl.to("#b1c",{scale:.8,transformOrigin:C,duration:.09,yoyo:true,repeat:1},65.35+i*.4));
+[0,1,2,3,4].forEach(i=>{HIDE("#h"+i);const t=65.4+i*.4;tl.fromTo("#h"+i,{opacity:1,x:0,y:-60,scale:.6,transformOrigin:C},{x:[-190,-120,-215,-150,-185][i],y:[-20,60,130,-70,40][i],scale:1.1,duration:.9,ease:"power2.out",...N},t);tl.to("#h"+i,{opacity:0,duration:.35},t+.75)});
+tl.to("#b2c",{rotation:360,transformOrigin:C,duration:.8,ease:"power2.inOut"},66.2);HIT("#tk",67.65);HOP(67.9,80);tl.to("#tk",{scale:1.04,transformOrigin:C,duration:.2,yoyo:true,repeat:3},69.2);
+// 10
+IN("#i0",73.35,{x:-50,y:0});IN("#i1",74.55,{x:-50,y:0});IN("#i2",76.5,{x:-50,y:0});HOP(76.8,80);
 tl.set({}, {}, D);
 // mouvements continus, tous périodiques sur D
 const TAU=Math.PI*2;
-window.D=D;window.__seek=t=>{tl.time(Math.min(Math.max(t,.001),D-.0001));
+window.D=D;window.__seek=t=>{t=(t+DEBUT)%D;tl.time(Math.min(Math.max(t,.001),D-.0001));
  gsap.set("#fondIn",{x:216*t/D});
  X8.forEach((_,i)=>gsap.set("#xb"+i,{y:8*Math.sin(TAU*(t/2+i*.2))}));
  const b=[2.2,6.1,9.4,13.3,17.6,21.9,24.4,30.2,34.7,38.6,42.3,45.8,50.6,54.1,58.9,61.3].some(x=>t>x&&t<x+.13);

@@ -1,6 +1,6 @@
-# Musique de fond 100 % synthétisée (libre de droits), boucle exacte de 64 s : 90 BPM, 24 mesures.
+# Musique de fond 100 % synthétisée (libre de droits), boucle exacte de 80 s : 96 BPM, 32 mesures.
 import numpy as np, wave, sys
-SR=48000; D=64; N=SR*D; B=60/90; rng=np.random.default_rng(4); out=np.zeros((N,2))
+SR=48000; D=80; N=SR*D; B=60/96; rng=np.random.default_rng(4); out=np.zeros((N,2))
 def add(t,x,g,pan=0.):
     i=(int(t*SR)+np.arange(x.size))%N      # ce qui dépasse la fin revient au début : boucle sans coupure
     np.add.at(out[:,0],i,x*g*(1-pan)); np.add.at(out[:,1],i,x*g*(1+pan))
@@ -17,7 +17,7 @@ t=ax(.35); kick=np.sin(2*np.pi*np.cumsum(46+90*np.exp(-t/.03))/SR)*np.exp(-t/.12
 t=ax(.2); snap=lp(rng.normal(size=t.size),3500)*np.exp(-t/.05); snap/=abs(snap).max()
 t=ax(.06); hat=rng.normal(size=t.size); hat=(hat-lp(hat,6000))*np.exp(-t/.014); hat/=abs(hat).max()
 CH=[(53,[57,60,64,67]),(52,[55,59,62,67]),(50,[53,57,60,64]),(48,[55,59,62,64])]   # Fa7+ Mi m7 Ré m7 Do7+
-for bar in range(24):
+for bar in range(32):
     b0=bar*4*B; r,c=CH[bar%4]
     for k,m in enumerate(c):
         add(b0+.012*k,keys(m,2.2*B),.10,(k-1.5)*.18); add(b0+2.5*B+.012*k,keys(m,1.2*B),.07,(k-1.5)*.18)

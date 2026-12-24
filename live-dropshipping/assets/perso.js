@@ -1,6 +1,6 @@
 // Personnage officiel (scripts/personnage.svg) : moteur repris de projets/2026-12-24_page-de-paiement/index.html
 (() => {
-  const $ = (i) => document.getElementById(i), DURATION = 64, WORDS = window.WORDS, INIT_EXPR = "parle", INIT_POSE = "pointe"; window.ENV_FPS = 30;
+  const $ = (i) => document.getElementById(i), DURATION = 80, WORDS = window.WORDS, INIT_EXPR = "parle", INIT_POSE = "pointe"; window.ENV_FPS = 30;
   const tl = gsap.timeline({ paused: true });
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
@@ -144,9 +144,10 @@
 
   [[2.5, "insiste", "pointe"], [3.7, "content", "repos"], [7.6, "parle", "pointe"], [11.2, "malin", "repos"], [12.4, "content", "salue"], [15.9, "determine", "repos"], [18.8, "parle", "pointe"],
    [23.8, "parle", "pointe"], [27.7, "malin", "croise"], [31.9, "malin", "repos"], [32.9, "parle", "pointe"], [36.55, "content", "salue"], [39.9, "inquiet", "repos"], [41.8, "refus", "pointe"], [43.4, "sceptique", "croise"],
-   [47.9, "determine", "pointe"], [51.2, "malin", "repos"], [52.5, "determine", "pointe"], [55.9, "question", "salue"], [57.7, "content", "pointe"], [59.8, "content", "salue"], [62.9, INIT_EXPR, INIT_POSE]].forEach((a) => ACT(...a));
+   [47.9, "determine", "pointe"], [51.2, "malin", "repos"], [52.5, "determine", "pointe"], [55.9, "question", "salue"], [57.7, "content", "pointe"], [59.8, "content", "salue"], [63.9, "malin", "repos"], [65.3, "insiste", "pointe"], [67.5, "wow", "salue"], [69.4, "content", "salue"], [71.6, "question", "pointe"], [74.2, "parle", "pointe"], [76.1, "content", "salue"], [78.9, INIT_EXPR, INIT_POSE]].forEach((a) => ACT(...a));
   [[0, 0, -7], [2.5, -4, -9], [4.6, 0, -3], [7.4, 0, -9], [9.6, 0, -3], [12.4, 5, -9], [13.6, 0, -4], [15.6, 0, -9], [19.3, 5, -8], [21, 0, -4], [25, -6, -8], [26.8, 2, -9], [28.4, 6, -7], [30, 0, -4], [32.3, 0, -2], [34.3, 3, -9], [35.5, -3, -8], [36.6, 5, -8], [38.3, 0, -3],
-   [40.5, -3, -9], [41.8, 0, -2], [43.3, 3, -8], [45, 0, -4], [49.6, -4, -9], [53.5, 0, -3], [56.8, 0, -9], [58.6, 0, -9], [59.8, 0, -2], [60.8, -7, -7], [62.9, 0, -7]].forEach((a) => LOOK(...a));
+   [40.5, -3, -9], [41.8, 0, -2], [43.3, 3, -8], [45, 0, -4], [49.6, -4, -9], [53.5, 0, -3], [56.8, 0, -9], [58.6, 0, -9], [59.8, 0, -2], [60.8, -7, -7], [62.9, 0, -4], [65.3, -5, -9], [66.3, 5, -9], [67.8, 0, -9], [69.4, 0, -3], [71.6, 0, -4], [73.4, 4, -9], [75, 0, -3], [76.6, 3, -9], [78.9, 0, -7]].forEach((a) => LOOK(...a));
+  for (let i = BLINK.length; i--;) if (BLINK[i] > 71.5 && BLINK[i] < 72.8) BLINK.splice(i, 1); // yeux ouverts sur la 1re image
   BLINK.sort((a, b) => a - b); tl.set({}, {}, DURATION);
   window.__perso = (t) => { t = Math.max(t, 0.001); tl.seek(t, false); life(t); };
 })();
