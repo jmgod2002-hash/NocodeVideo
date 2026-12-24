@@ -1,5 +1,5 @@
 # Notes : page de paiement
-Script lu par la voix de l'utilisateur (64,6 s, 203 mots sur 203 calés). v1 en attente de validation.
+Script lu par la voix de l'utilisateur (64,6 s, 203 mots sur 203 calés). v1 validée le 24 décembre.
 
 ## Inspiration (sujet seulement, texte réécrit)
 - @ecomcoachsofian, 5 septembre 2024, 173 s : 476 507 vues, 18 331 enregistrements, 1 647 commentaires (beaucoup de « checkout », demandé en échange d'un envoi privé). https://vt.tiktok.com/ZSGoN7HuQ/

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature · page de paiement</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* Concept (24/12/2026) : la caisse dans une ruelle sombre, sur l'écran du MacBook. Titre, visage et écran entre y 240 et 1680. */
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; color:#141414; background-color:#9BD9B0; background-image:radial-gradient(rgba(20,20,20,.12) 4px, transparent 4.8px); background-size:40px 40px; }
+  .t1 { position:absolute; left:0; right:0; top:252px; text-align:center; font-weight:800; font-size:172px; letter-spacing:-0.06em; line-height:1; white-space:nowrap; }
+  .t2 { position:absolute; left:548px; top:560px; background:#E0402A; color:#fff; border:10px solid #141414; border-radius:30px; padding:0 46px 24px 38px; font-weight:800; font-size:228px; letter-spacing:-0.06em; line-height:1.06; white-space:nowrap; transform:rotate(-4deg); box-shadow:16px 13px 0 rgba(20,20,20,.22); z-index:4; }
+  #perso { position:absolute; left:-112px; top:362px; width:860px; }
+  #lid { position:absolute; left:90px; top:1046px; width:900px; height:566px; box-sizing:border-box; background:#141414; border-radius:46px 46px 14px 14px; box-shadow:0 0 0 9px #CFC9BE, 0 0 0 19px #141414; z-index:2; }
+  #rue { position:absolute; left:26px; top:30px; width:848px; height:514px; border-radius:20px 20px 6px 6px; }
+  #base { position:absolute; left:20px; top:1616px; width:1040px; height:58px; box-sizing:border-box; background:#CFC9BE; border:10px solid #141414; border-radius:10px 10px 46px 46px; z-index:3; }
+</style>
+</head>
+<body>
+<div id="t">
+  <div class="t1">Tu paierais</div>
+  <div class="t2">ici ?</div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+  <div id="lid"><svg id="rue" viewBox="88 60 640 388" preserveAspectRatio="xMidYMid slice"><rect width="800" height="510" fill="#17151F"/><path d="M0 0 L210 60 L210 400 L0 510 Z M800 0 L590 60 L590 400 L800 510 Z" fill="#2B2738"/><path d="M0 510 L210 400 L590 400 L800 510 Z" fill="#3A3548"/><g stroke="#17151F" stroke-width="6"><path d="M0 130 L210 145 M0 260 L210 230 M0 390 L210 315 M800 130 L590 145 M800 260 L590 230 M800 390 L590 315"/></g><g id="lum"><path d="M400 96 L250 440 L550 440 Z" fill="#F6C21C" opacity=".5"/><circle cx="400" cy="92" r="20" fill="#F6C21C"/></g><path d="M400 0 L400 66 M366 92 Q400 48 434 92 Z" fill="#141414" stroke="#8B857A" stroke-width="7"/><g stroke="#141414" stroke-width="8" stroke-linejoin="round"><rect x="280" y="350" width="240" height="96" rx="8" fill="#8A5A33"/><path d="M318 350 L340 270 L460 270 L482 350 Z" fill="#CFC9BE"/><rect x="352" y="222" width="96" height="42" rx="6" fill="#9BD9B0"/><path d="M400 264 L400 272"/></g><g fill="#141414"><circle cx="364" cy="296" r="7"/><circle cx="388" cy="296" r="7"/><circle cx="412" cy="296" r="7"/><circle cx="436" cy="296" r="7"/><circle cx="358" cy="322" r="7"/><circle cx="386" cy="322" r="7"/><circle cx="414" cy="322" r="7"/><circle cx="442" cy="322" r="7"/></g><g fill="#F6C21C"><circle cx="112" cy="330" r="8"/><circle cx="142" cy="330" r="8"/><circle cx="676" cy="250" r="8"/><circle cx="706" cy="250" r="8"/></g><text x="400" y="254" text-anchor="middle" font-family="Inter" font-weight="800" font-size="31" letter-spacing="-1" fill="#141414">40 €</text></svg></div><div id="base"></div>
+</div>
+</body>
+</html>
