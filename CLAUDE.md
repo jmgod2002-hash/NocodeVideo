@@ -10,3 +10,7 @@ Pour chaque script, toujours livrer directement :
 
 Dans la réponse, afficher la version avec les balises, prête à copier.
 Longueur : 200 à 240 mots.
+
+# Règles pour les vidéos
+
+- Montrer chaque planche d'images de contrôle à l'utilisateur dès qu'elle sort, à chaque étape.
