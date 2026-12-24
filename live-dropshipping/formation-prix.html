@@ -1,0 +1,826 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Boucle live : dropshipping</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css"><script src="assets/lib/gsap.min.js"></script><script src="audio/env.js"></script><script src="audio/mots.js"></script>
+<style>
+html,body{margin:0;background:#141414}
+svg{display:block}
+text{font-family:Inter,sans-serif;font-weight:800;fill:#141414}
+.t{font-size:78px;letter-spacing:-3.4px}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:104px;letter-spacing:-2px;fill:#E0402A}
+.k{stroke:#141414;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.n{fill:none}.mid{text-anchor:middle}
+body{position:relative;width:1080px;height:1920px;overflow:hidden}
+#rondP{position:absolute;left:502px;top:1358px;width:536px;height:536px;border-radius:50%;overflow:hidden}
+#persoPop{position:absolute;left:4px;top:-62px;width:480px;height:624px;transform-origin:50% 100%}
+#perso{width:480px;height:624px}
+  #perso, #perso * { animation:none !important; transition:none !important; }
+  #perso#perso[data-talk="1"] .bouche { display:none; }
+  #perso#perso[data-talk="1"] .b-parle { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="insiste"] .b-parle, #perso#perso[data-talk="1"][data-expr="panique"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="insiste"] .b-grande, #perso#perso[data-talk="1"][data-expr="panique"] .b-grande { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="content"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="content"] .b-rire { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="wow"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="wow"] .b-rire { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="refus"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="refus"] .b-froncee { display:inline; }
+  #perso { transform-origin:50% 96%; }
+  #perso .oeil, #perso .vz, #perso .nez, #perso .coiffe, #perso .or-g, #perso .or-d, #perso .barbe-g, #perso .barbe-fonce { transform-box:view-box; }
+  #perso .oeil-g { transform-origin:276px 312px; }
+  #perso .oeil-d { transform-origin:384px 312px; }
+  #perso .bras-leve { transform-box:view-box; transform-origin:210px 610px; }
+  #perso .bras-croise { transform-box:view-box; transform-origin:330px 740px; }
+</style></head><body><svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.4" fill="#141414" opacity=".13"/></pattern>
+<pattern id="sh" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.7" fill="#141414"/></pattern>
+<clipPath id="win"><rect x="0" y="325" width="1080" height="775"/></clipPath>
+<!-- produits : boîte de 120 x 120, posés sur y=120 -->
+<g id="p-lampe"><path class="k n" d="M40 112 L40 66 L74 40"/><path class="k" fill="#F6C21C" d="M58 20 L98 48 L84 72 L48 44 Z"/><path class="k" fill="#E0402A" d="M16 118 h50 v-10 h-50z"/></g>
+<g id="p-tasse"><path class="k n" d="M84 60 h12 a14 14 0 0 1 0 34 h-12"/><path class="k" fill="#7CC8F2" d="M22 44 h64 v58 a14 14 0 0 1 -14 14 h-36 a14 14 0 0 1 -14 -14z"/></g>
+<g id="p-montre"><path class="k" fill="#2FA36B" d="M44 4 h32 v112 h-32z"/><circle class="k" fill="#fff" cx="60" cy="60" r="34"/><path class="k n" d="M60 42 V60 L73 68"/></g>
+<g id="p-sac"><path class="k n" d="M40 44 V30 a20 20 0 0 1 40 0 V44"/><path class="k" fill="#E0402A" d="M20 44 h80 l8 72 h-96z"/></g>
+<g id="p-casque"><path class="k n" d="M20 74 V60 a40 40 0 0 1 80 0 V74"/><rect class="k" fill="#F6C21C" x="10" y="68" width="26" height="46" rx="10"/><rect class="k" fill="#F6C21C" x="84" y="68" width="26" height="46" rx="10"/></g>
+<g id="ghost"><path d="M14 20 h92 v96 h-92z" fill="none" stroke="#141414" stroke-width="5" stroke-dasharray="13 12" opacity=".35" stroke-linecap="round"/></g>
+</defs>
+
+<rect width="1080" height="1920" fill="#141414"/>
+<g clip-path="url(#win)">
+ <rect y="325" width="1080" height="775" fill="#F1EEE8"/>
+ <g id="grid"><rect x="0" y="325" width="9000" height="775" fill="url(#dots)"/></g>
+ <g id="world"></g>
+</g>
+<!-- tapis roulant -->
+<rect y="1096" width="1080" height="44" fill="#6B675F"/><rect y="1096" width="1080" height="7" fill="#141414"/>
+<g id="belt"></g><rect y="1133" width="1080" height="7" fill="#141414"/>
+<!-- colis -->
+<g id="colis"><g id="rot"><g id="souffle"><g id="colisIn">
+ <g id="flaps" opacity="0"><path class="k" fill="#C98F4E" d="M4 -140 L-34 -176 L30 -168 L62 -140Z"/><path class="k" fill="#C98F4E" d="M146 -140 L184 -176 L120 -168 L88 -140Z"/></g>
+ <rect class="k" fill="#DDA562" x="4" y="-140" width="142" height="136" rx="6"/>
+ <path id="scotch" fill="#F1EEE8" stroke="#141414" stroke-width="5" d="M58 -140 h34 v38 l-8 -7 l-9 7 l-9 -7 l-8 7z"/>
+ <g id="yeux"><circle cx="50" cy="-66" r="8.5" fill="#141414"/><circle cx="100" cy="-66" r="8.5" fill="#141414"/></g>
+ <path id="content" class="k n" d="M60 -42 q15 15 30 0"/><path id="inquiet" class="k n" opacity="0" d="M60 -32 q15 -15 30 0"/>
+ <path id="goutte" opacity="0" class="k" style="stroke-width:5" fill="#7CC8F2" d="M126 -118 q14 20 0 26 q-14 -6 0 -26z"/>
+</g></g></g></g>
+<!-- façade : zone cachée par le haut de l'appli, puis titre fixe -->
+<rect width="1080" height="326" fill="#141414"/>
+<text x="540" y="298" class="mid" style="fill:#F1EEE8;font-size:54px;letter-spacing:-1.8px">Le dropshipping, <tspan style="font-family:Instrument Serif;font-style:italic;font-weight:400;font-size:70px;fill:#F6C21C">expliqué</tspan></text>
+<g id="store"></g>
+<!-- comptoir -->
+<g id="fond" opacity=".09"></g><g id="qs" display="none"></g>
+<text x="64" y="1226" style="font-size:72px;letter-spacing:-2.6px;fill:#F1EEE8">La formation : <tspan style="font-family:Instrument Serif;font-style:italic;font-weight:400;font-size:96px;fill:#F6C21C">150 €</tspan></text>
+<g id="cta"><rect x="64" y="1258" width="712" height="84" rx="18" fill="#F6C21C"/><text x="92" y="1316" style="font-size:45px;letter-spacing:-1.5px">Contacte-moi : numéro épinglé</text></g>
+<g style="font-weight:700"><text x="64" y="1404" style="font-size:32px;letter-spacing:-.8px;fill:#B9B4AA">Vidéo en boucle, voix IA.</text><text x="64" y="1446" style="font-size:32px;letter-spacing:-.8px;fill:#B9B4AA">Réponse dans la matinée.</text></g>
+<g transform="translate(770 1626)"><circle r="284" fill="#F1EEE8"/><circle r="272" fill="#F6C21C" stroke="#141414" stroke-width="7"/><circle r="269" fill="url(#dots)"/></g>
+<g id="fin"></g></svg>
+<div id="rondP"><div id="persoPop">
+<svg id="perso" class="perso" style="--sweat:#1F5F6B" viewBox="0 0 600 780" xmlns="http://www.w3.org/2000/svg"
+     data-expr="sceptique" data-pose="croise" data-parle="non" data-lunettes="non" data-tenue="polo" data-casque="non" data-pin="non" data-barbe="oui" data-moustache="oui" data-trame="oui" data-bandeau="non" data-montre="non"
+     role="img" aria-label="Personnage présentateur">
+<style>
+  #perso {
+    --peau: #B9805A;
+    --cheveux: #17110E;
+    --sweat: #2A2A2E;
+    --trait: #151515;
+    --rouge: #E0402A;
+    --jaune: #F6C21C;
+    --orange: #F7931E;
+    --bleu: #7CC8F2;
+    --joue: #D0665A;
+    --bouche: #6B1414;
+    --langue: #E5484D;
+    --casque: #9097A1;
+    --peau2: color-mix(in srgb, var(--peau) 75%, #5A2C14);
+    --sweat2: color-mix(in srgb, var(--sweat) 70%, #000);
+    --cheveux2: color-mix(in srgb, var(--cheveux) 65%, #fff);
+    overflow: visible;
+  }
+  #perso .f-peau { fill: var(--peau); }
+  #perso .f-peau2 { fill: var(--peau2); }
+  #perso .f-cheveux { fill: var(--cheveux); }
+  #perso .f-sweat { fill: var(--sweat); }
+  #perso .f-sweat2 { fill: var(--sweat2); }
+  #perso .f-blanc { fill: #fff; }
+  #perso .f-trait { fill: var(--trait); }
+  #perso .f-rouge { fill: var(--rouge); }
+  #perso .f-bouche { fill: var(--bouche); }
+  #perso .f-langue { fill: var(--langue); }
+  #perso .f-casque { fill: var(--casque); }
+  #perso .f-casque2 { fill: color-mix(in srgb, var(--casque) 55%, #000); }
+  #perso .o { stroke: var(--trait); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+  #perso .o-seul { fill: none; }
+  #perso .o-fin { fill: none; stroke: var(--trait); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  #perso .meche { fill: none; stroke: var(--cheveux2); stroke-width: 6; stroke-linecap: round; opacity: .55; }
+  #perso .joues ellipse { fill: var(--joue); opacity: .55; }
+  #perso .f-col { fill: color-mix(in srgb, var(--sweat) 82%, #fff); }
+  #perso .bouton { fill: color-mix(in srgb, var(--sweat) 60%, #fff); }
+  #perso .boucle { fill: none; stroke: var(--cheveux2); stroke-width: 4; stroke-linecap: round; opacity: .5; }
+  #perso .barbe { fill: var(--cheveux); opacity: .3; }
+  #perso .barbe-fonce { fill: var(--cheveux); opacity: .6; }
+  #perso .moustache { fill: var(--cheveux); opacity: .85; }
+  #perso .monture { fill: url(#perso-verre); stroke: var(--trait); stroke-width: 9; stroke-linejoin: round; }
+  #perso .branche { fill: none; stroke: var(--trait); stroke-width: 9; stroke-linecap: round; }
+  #perso .reflet { fill: #fff; opacity: .16; }
+  #perso .sc-c { fill: none; stroke: var(--trait); stroke-width: 25; stroke-linecap: round; }
+  #perso .sc-f { fill: none; stroke: var(--cheveux); stroke-width: 13; stroke-linecap: round; }
+  #perso .cordon-c { fill: none; stroke: var(--trait); stroke-width: 14; stroke-linecap: round; }
+  #perso .cordon-b { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+  /* avant-bras : peau avec polo, chemise et t-shirt ; tissu avec sweat et veste */
+  #perso { --bras: var(--peau); }
+  #perso[data-tenue="sweat"], #perso[data-tenue="veste"] { --bras: var(--sweat); }
+  #perso .manche-longue { display: none; }
+  #perso[data-tenue="sweat"] .manche-longue, #perso[data-tenue="veste"] .manche-longue { display: inline; }
+  #perso[data-tenue="sweat"] .manche-courte, #perso[data-tenue="veste"] .manche-courte { display: none; }
+  #perso .bras-peau { fill: var(--bras); }
+  #perso .raccord { fill: none; stroke: var(--sweat); stroke-width: 47; stroke-linecap: butt; }
+  #perso .bras-contour { fill: none; stroke: var(--trait); stroke-width: 62; stroke-linecap: round; stroke-linejoin: round; }
+  #perso .bras-tissu { fill: none; stroke: var(--bras); stroke-width: 48; stroke-linecap: round; stroke-linejoin: round; }
+  #perso .rayon-c { stroke: var(--trait); stroke-width: 21; stroke-linecap: round; }
+  #perso .rayon { stroke: var(--jaune); stroke-width: 12; stroke-linecap: round; }
+  #perso .goutte { fill: #fff; stroke: var(--trait); stroke-width: 4.5; stroke-linejoin: round; }
+  #perso .goutte.bleue { fill: var(--bleu); }
+  #perso .point-q { font: 900 120px/1 "Inter", "Arial Black", sans-serif; fill: var(--orange); stroke: var(--trait); stroke-width: 9; paint-order: stroke; stroke-linejoin: round; }
+
+  /* Pivots des pièces mobiles */
+  #perso .tete { transform-box: view-box; transform-origin: 330px 470px; animation: hoche 3.6s ease-in-out infinite; }
+  #perso .pup, #perso .ph, #perso .pb, #perso .sc { transform-box: view-box; transition: transform .16s ease-out; }
+  #perso .pup-g, #perso .ph-g, #perso .pb-g { transform-origin: 276px 312px; }
+  #perso .pup-d, #perso .ph-d, #perso .pb-d { transform-origin: 384px 312px; }
+  #perso .sc-g { transform-origin: 275px 260px; }
+  #perso .sc-d { transform-origin: 385px 260px; }
+  #perso .ph { transform: translateY(8px); animation: cligne 4.2s infinite; }
+  #perso .bouche { transform-box: view-box; transform-origin: 330px 396px; }
+  #perso .main-ouverte { transform-box: view-box; transform-origin: 112px 480px; }
+  #perso .main-pointe { transform-box: view-box; transform-origin: 112px 480px; }
+  #perso .extra { transform-box: fill-box; transform-origin: center; animation: pop .38s cubic-bezier(.3, 1.6, .5, 1) both; }
+
+  /* Tout est caché par défaut, chaque état allume ses pièces */
+  #perso .bouche, #perso .bras, #perso .main-pointe, #perso .main-ouverte, #perso .extra, #perso .joues { display: none; }
+  #perso[data-casque="non"] .casque, #perso[data-pin="non"] .pin, #perso[data-lunettes="non"] .lunettes,
+  #perso[data-tenue="polo"] .tenue-sweat, #perso[data-tenue="sweat"] .tenue-polo,
+  #perso[data-barbe="non"] .barbe, #perso[data-barbe="non"] .barbe-fonce, #perso[data-moustache="non"] .moustache { display: none; }
+  #perso[data-trame="non"] > g { filter: none; }
+  /* chemise : le col du polo, une patte boutonnée jusqu'en bas, une poche avec un stylo */
+  #perso .tenue-chemise { display: none; }
+  #perso[data-tenue="chemise"] .tenue-sweat { display: none; }
+  #perso[data-tenue="chemise"] .tenue-chemise { display: inline; }
+  /* t-shirt blanc et veste de costume (vidéo LLC) */
+  #perso .tenue-tshirt, #perso .tenue-veste { display: none; }
+  #perso[data-tenue="tshirt"] .tenue-sweat, #perso[data-tenue="tshirt"] .tenue-polo,
+  #perso[data-tenue="veste"] .tenue-sweat, #perso[data-tenue="veste"] .tenue-polo { display: none; }
+  #perso[data-tenue="tshirt"] .tenue-tshirt, #perso[data-tenue="veste"] .tenue-veste { display: inline; }
+  #perso[data-bandeau="non"] .bandeau, #perso[data-montre="non"] .montre { display: none; }
+
+  /* Lunettes de soleil : elles glissent sur le nez pour laisser voir les yeux quand l'émotion monte */
+  #perso .lunettes { transform-box: view-box; transform-origin: 330px 310px; transition: transform .2s ease-out; }
+  #perso[data-expr="sceptique"] .lunettes { transform: translateY(3px) rotate(-3deg); }
+  #perso[data-expr="insiste"] .lunettes { transform: translateY(-3px); }
+  #perso[data-expr="inquiet"] .lunettes { transform: translateY(5px) rotate(-2deg); }
+  #perso[data-expr="question"] .lunettes { transform: rotate(3deg); }
+  #perso[data-expr="surpris"] .lunettes, #perso[data-expr="panique"] .lunettes { transform: translateY(46px); }
+  #perso[data-expr="malin"] .lunettes { transform: translateY(40px); }
+  #perso[data-lunettes="oui"][data-expr="malin"] .ph { transform: translateY(16px); }
+  #perso[data-lunettes="oui"][data-expr="malin"] .pup { transform: translate(2px, -4px); }
+  #perso[data-parle="oui"] .anim { animation: parle .5s ease-in-out infinite alternate; }
+
+  /* Poses */
+  #perso[data-pose="croise"] .bras-croise,
+  #perso[data-pose="pointe"] .bras-leve, #perso[data-pose="pointe"] .main-pointe,
+  #perso[data-pose="salue"] .bras-leve, #perso[data-pose="salue"] .main-ouverte { display: inline; }
+  #perso[data-pose="pointe"] .main-pointe { animation: insiste .9s ease-in-out infinite; }
+  #perso[data-pose="salue"] .main-ouverte { animation: coucou 1.3s ease-in-out infinite; }
+
+  /* neutre */
+  #perso[data-expr="neutre"] .b-sourire { display: inline; }
+
+  /* sceptique : regard en coin, sourire en coin */
+  #perso[data-expr="sceptique"] .b-coin { display: inline; }
+  #perso[data-expr="sceptique"] .pup { transform: translate(12px, 3px); }
+  #perso[data-expr="sceptique"] .ph-g { transform: translateY(30px) rotate(-4deg); }
+  #perso[data-expr="sceptique"] .ph-d { transform: translateY(27px) rotate(5deg); }
+  #perso[data-expr="sceptique"] .sc-g { transform: translateY(-10px) rotate(-4deg); }
+  #perso[data-expr="sceptique"] .sc-d { transform: translateY(7px) rotate(-12deg); }
+
+  /* parle : explication neutre */
+  #perso[data-expr="parle"] .b-parle { display: inline; }
+  #perso[data-expr="parle"] .pup { transform: translate(0, 2px); }
+  #perso[data-expr="parle"] .ph { transform: translateY(10px); }
+  #perso[data-expr="parle"] .sc { transform: translateY(-4px); }
+
+  /* insiste : il crie un peu, sourcil froncé */
+  #perso[data-expr="insiste"] .b-grande { display: inline; }
+  #perso[data-expr="insiste"] .pup { transform: translate(10px, 2px); }
+  #perso[data-expr="insiste"] .ph-g { transform: translateY(24px) rotate(8deg); }
+  #perso[data-expr="insiste"] .ph-d { transform: translateY(20px) rotate(-6deg); }
+  #perso[data-expr="insiste"] .sc-g { transform: translateY(4px) rotate(10deg); }
+  #perso[data-expr="insiste"] .sc-d { transform: translateY(2px) rotate(-14deg); }
+
+  /* surpris : yeux ronds, traits jaunes, sueur */
+  #perso[data-expr="surpris"] .b-plate,
+  #perso[data-expr="surpris"] .x-rayons,
+  #perso[data-expr="surpris"] .x-gouttes { display: inline; }
+  #perso[data-expr="surpris"] .pup { transform: scale(.7); }
+  #perso[data-expr="surpris"] .ph { transform: translateY(0); }
+  #perso[data-expr="surpris"] .sc { transform: translateY(-16px); }
+
+  /* content : yeux mi-clos, joues roses, étincelle */
+  #perso[data-expr="content"] .b-sourire,
+  #perso[data-expr="content"] .joues,
+  #perso[data-expr="content"] .x-etincelle { display: inline; }
+  #perso[data-expr="content"] .pup { transform: translate(0, 4px); }
+  #perso[data-expr="content"] .ph { transform: translateY(20px); }
+  #perso[data-expr="content"] .pb { transform: translateY(-16px); }
+  #perso[data-expr="content"] .sc { transform: translateY(-6px); }
+
+  #perso .x-gouttes,
+  #perso .x-sueur,
+  #perso .x-larmes { display: none !important; }
+  #perso .lunettes { transform: none !important; }
+  #perso .buste-leve, #perso .devant-croise { display: none; }
+  #perso[data-pose="croise"] .devant-croise { display: inline; }
+  #perso[data-pose="croise"] .bras-bas { display: none; }
+  #perso[data-pose="pointe"] .buste-plein,
+  #perso[data-pose="salue"] .buste-plein { display: none; }
+  #perso[data-pose="pointe"] .buste-leve,
+  #perso[data-pose="salue"] .buste-leve { display: inline; }
+  #perso[data-expr="inquiet"] .b-froncee,
+  #perso[data-expr="determine"] .b-froncee { display: inline; }
+  #perso[data-expr="inquiet"] .sc-g,
+  #perso[data-expr="determine"] .sc-g { transform: translateY(6px) rotate(12deg); }
+  #perso[data-expr="inquiet"] .sc-d,
+  #perso[data-expr="determine"] .sc-d { transform: translateY(4px) rotate(-14deg); }
+
+  /* panique : bouche grande ouverte, sueur partout */
+  #perso[data-expr="panique"] .b-grande,
+  #perso[data-expr="panique"] .x-gouttes,
+  #perso[data-expr="panique"] .x-sueur { display: inline; }
+  #perso[data-expr="panique"] .pup { transform: scale(.6); }
+  #perso[data-expr="panique"] .ph { transform: translateY(0); }
+  #perso[data-expr="panique"] .sc-g { transform: translateY(-18px) rotate(-8deg); }
+  #perso[data-expr="panique"] .sc-d { transform: translateY(-18px) rotate(8deg); }
+
+  /* malin : paupières lourdes, sourire en coin */
+  #perso[data-expr="malin"] .b-coin { display: inline; }
+  #perso[data-expr="malin"] .pup { transform: translate(2px, 8px); }
+  #perso[data-expr="malin"] .ph { transform: translateY(34px); }
+  #perso[data-expr="malin"] .pb { transform: translateY(-8px); }
+  #perso[data-expr="malin"] .sc { transform: translateY(4px); }
+
+  /* question : point d'interrogation, invite à commenter */
+  #perso[data-expr="question"] .b-parle,
+  #perso[data-expr="question"] .joues,
+  #perso[data-expr="question"] .x-question { display: inline; }
+  #perso[data-expr="question"] .pup { transform: translate(-4px, 0); }
+  #perso[data-expr="question"] .ph { transform: translateY(16px); }
+  #perso[data-expr="question"] .sc-g { transform: translateY(-12px); }
+  #perso[data-expr="question"] .sc-d { transform: rotate(-6deg); }
+
+
+  /* expressions : mêmes valeurs que le tableau EX des vidéos */
+  #perso[data-expr="neutre"] .pup { transform: translate(0px, 0px) scale(1); }
+  #perso[data-expr="neutre"] .ph-g { transform: translateY(8px) rotate(0deg); }
+  #perso[data-expr="neutre"] .ph-d { transform: translateY(8px) rotate(0deg); }
+  #perso[data-expr="neutre"] .pb { transform: translateY(0px); }
+  #perso[data-expr="neutre"] .sc-g { transform: translateY(0px) rotate(0deg); }
+  #perso[data-expr="neutre"] .sc-d { transform: translateY(0px) rotate(0deg); }
+  #perso[data-expr="parle"] .pup { transform: translate(0px, 2px) scale(1); }
+  #perso[data-expr="parle"] .ph-g { transform: translateY(10px) rotate(0deg); }
+  #perso[data-expr="parle"] .ph-d { transform: translateY(10px) rotate(0deg); }
+  #perso[data-expr="parle"] .pb { transform: translateY(0px); }
+  #perso[data-expr="parle"] .sc-g { transform: translateY(-4px) rotate(0deg); }
+  #perso[data-expr="parle"] .sc-d { transform: translateY(-4px) rotate(0deg); }
+  #perso[data-expr="insiste"] .pup { transform: translate(2px, 2px) scale(1); }
+  #perso[data-expr="insiste"] .ph-g { transform: translateY(24px) rotate(8deg); }
+  #perso[data-expr="insiste"] .ph-d { transform: translateY(20px) rotate(-6deg); }
+  #perso[data-expr="insiste"] .pb { transform: translateY(0px); }
+  #perso[data-expr="insiste"] .sc-g { transform: translateY(4px) rotate(10deg); }
+  #perso[data-expr="insiste"] .sc-d { transform: translateY(2px) rotate(-14deg); }
+  #perso[data-expr="sceptique"] .pup { transform: translate(5px, 3px) scale(1); }
+  #perso[data-expr="sceptique"] .ph-g { transform: translateY(30px) rotate(-4deg); }
+  #perso[data-expr="sceptique"] .ph-d { transform: translateY(27px) rotate(5deg); }
+  #perso[data-expr="sceptique"] .pb { transform: translateY(0px); }
+  #perso[data-expr="sceptique"] .sc-g { transform: translateY(-10px) rotate(-4deg); }
+  #perso[data-expr="sceptique"] .sc-d { transform: translateY(7px) rotate(-12deg); }
+  #perso[data-expr="surpris"] .pup { transform: translate(0px, 0px) scale(0.72); }
+  #perso[data-expr="surpris"] .ph-g { transform: translateY(0px) rotate(0deg); }
+  #perso[data-expr="surpris"] .ph-d { transform: translateY(0px) rotate(0deg); }
+  #perso[data-expr="surpris"] .pb { transform: translateY(0px); }
+  #perso[data-expr="surpris"] .sc-g { transform: translateY(-17px) rotate(0deg); }
+  #perso[data-expr="surpris"] .sc-d { transform: translateY(-17px) rotate(0deg); }
+  #perso[data-expr="content"] .pup { transform: translate(0px, 4px) scale(1); }
+  #perso[data-expr="content"] .ph-g { transform: translateY(20px) rotate(0deg); }
+  #perso[data-expr="content"] .ph-d { transform: translateY(20px) rotate(0deg); }
+  #perso[data-expr="content"] .pb { transform: translateY(-16px); }
+  #perso[data-expr="content"] .sc-g { transform: translateY(-6px) rotate(0deg); }
+  #perso[data-expr="content"] .sc-d { transform: translateY(-6px) rotate(0deg); }
+  #perso[data-expr="inquiet"] .pup { transform: translate(0px, 5px) scale(1.1); }
+  #perso[data-expr="inquiet"] .ph-g { transform: translateY(14px) rotate(-12deg); }
+  #perso[data-expr="inquiet"] .ph-d { transform: translateY(14px) rotate(12deg); }
+  #perso[data-expr="inquiet"] .pb { transform: translateY(0px); }
+  #perso[data-expr="inquiet"] .sc-g { transform: translateY(-6px) rotate(-16deg); }
+  #perso[data-expr="inquiet"] .sc-d { transform: translateY(-6px) rotate(16deg); }
+  #perso[data-expr="malin"] .pup { transform: translate(2px, 6px) scale(1); }
+  #perso[data-expr="malin"] .ph-g { transform: translateY(32px) rotate(0deg); }
+  #perso[data-expr="malin"] .ph-d { transform: translateY(32px) rotate(0deg); }
+  #perso[data-expr="malin"] .pb { transform: translateY(-8px); }
+  #perso[data-expr="malin"] .sc-g { transform: translateY(4px) rotate(0deg); }
+  #perso[data-expr="malin"] .sc-d { transform: translateY(4px) rotate(0deg); }
+  #perso[data-expr="question"] .pup { transform: translate(-2px, 0px) scale(1); }
+  #perso[data-expr="question"] .ph-g { transform: translateY(16px) rotate(0deg); }
+  #perso[data-expr="question"] .ph-d { transform: translateY(16px) rotate(0deg); }
+  #perso[data-expr="question"] .pb { transform: translateY(0px); }
+  #perso[data-expr="question"] .sc-g { transform: translateY(-13px) rotate(0deg); }
+  #perso[data-expr="question"] .sc-d { transform: translateY(0px) rotate(-6deg); }
+  #perso[data-expr="determine"] .pup { transform: translate(2px, 2px) scale(1); }
+  #perso[data-expr="determine"] .ph-g { transform: translateY(22px) rotate(8deg); }
+  #perso[data-expr="determine"] .ph-d { transform: translateY(20px) rotate(-6deg); }
+  #perso[data-expr="determine"] .pb { transform: translateY(0px); }
+  #perso[data-expr="determine"] .sc-g { transform: translateY(6px) rotate(12deg); }
+  #perso[data-expr="determine"] .sc-d { transform: translateY(4px) rotate(-14deg); }
+  #perso[data-expr="refus"] .pup { transform: translate(0px, 4px) scale(1); }
+  #perso[data-expr="refus"] .ph-g { transform: translateY(24px) rotate(10deg); }
+  #perso[data-expr="refus"] .ph-d { transform: translateY(22px) rotate(-8deg); }
+  #perso[data-expr="refus"] .pb { transform: translateY(-4px); }
+  #perso[data-expr="refus"] .sc-g { transform: translateY(9px) rotate(16deg); }
+  #perso[data-expr="refus"] .sc-d { transform: translateY(7px) rotate(-18deg); }
+  #perso[data-expr="wow"] .pup { transform: translate(0px, -1px) scale(0.82); }
+  #perso[data-expr="wow"] .ph-g { transform: translateY(-6px) rotate(0deg); }
+  #perso[data-expr="wow"] .ph-d { transform: translateY(-6px) rotate(0deg); }
+  #perso[data-expr="wow"] .pb { transform: translateY(6px); }
+  #perso[data-expr="wow"] .sc-g { transform: translateY(-20px) rotate(-4deg); }
+  #perso[data-expr="wow"] .sc-d { transform: translateY(-20px) rotate(4deg); }
+  #perso[data-expr="refus"] .b-froncee, #perso[data-expr="wow"] .b-sourire { display: inline; }
+  #perso[data-parle="oui"][data-expr="wow"] .b-sourire { display: none; }
+  #perso[data-parle="oui"][data-expr="wow"] .b-rire { display: inline; }
+
+  @keyframes cligne { 0%, 93%, 100% { translate: 0 0; } 96% { translate: 0 72px; } }
+  @keyframes parle { 0% { scale: 1 .35; } 30% { scale: 1 1; } 55% { scale: 1 .6; } 80% { scale: 1 .95; } 100% { scale: 1 .45; } }
+  @keyframes hoche { 0%, 100% { rotate: 0deg; translate: 0 0; } 50% { rotate: .8deg; translate: 0 2px; } }
+  @keyframes pop { from { scale: .3; opacity: 0; } to { scale: 1; opacity: 1; } }
+  @keyframes coucou { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+  @keyframes insiste { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  @media (prefers-reduced-motion: reduce) {
+    #perso * { animation: none !important; transition: none !important; }
+  }
+</style>
+<defs>
+  <!-- Ombre en trame de points décalée (effet Ben-Day), calculée entièrement dans le filtre :
+       une tuile 10×10 avec un carré, répétée, arrondie (flou + seuil), découpée par la silhouette décalée -->
+  <filter id="perso-trame" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1000" height="1200" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feFlood flood-opacity="0" x="0" y="0" width="10" height="10" result="fond"/>
+    <feFlood flood-color="#161616" x="2.5" y="2.5" width="5" height="5" result="carre"/>
+    <feMerge x="0" y="0" width="10" height="10" result="tuile"><feMergeNode in="fond"/><feMergeNode in="carre"/></feMerge>
+    <feTile in="tuile" result="grille"/>
+    <feGaussianBlur in="grille" stdDeviation="1.1" result="flou"/>
+    <feComponentTransfer in="flou" result="points"><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>
+    <feOffset id="perso-decalage" in="SourceAlpha" dx="18" dy="10" result="decale"/>
+    <feComposite in="points" in2="decale" operator="in" result="ombre"/>
+    <feMerge><feMergeNode in="ombre"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="perso-clip-tete">
+    <path d="M 210 270 C 208 200 260 165 330 165 C 400 165 452 200 450 270 L 451 336 C 452 420 404 464 330 466 C 256 464 208 420 209 336 Z"/>
+  </clipPath>
+  <clipPath id="perso-clip-croise"><path d="M 60 686 L 186 710 L 186 600 L 474 600 L 474 710 L 600 686 L 600 900 L 60 900 Z"/></clipPath>
+  <clipPath id="perso-clip-oeil-g"><circle cx="276" cy="312" r="33"/></clipPath>
+  <clipPath id="perso-clip-oeil-d"><circle cx="384" cy="312" r="33"/></clipPath>
+  <clipPath id="perso-clip-bouche"><path d="M 300 398 Q 330 392 362 396 Q 360 434 330 438 Q 302 434 300 398 Z"/></clipPath>
+  <clipPath id="perso-clip-cri"><path d="M 296 394 Q 330 386 366 394 Q 366 452 330 456 Q 296 452 296 394 Z"/></clipPath>
+  <linearGradient id="perso-verre" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#34343A"/>
+    <stop offset="1" stop-color="#0B0B0D"/>
+  </linearGradient>
+  <path id="perso-goutte" d="M 0 0 C 10 14 14 22 14 30 C 14 40 7 46 0 46 C -7 46 -14 40 -14 30 C -14 22 -10 14 0 0 Z"/>
+</defs>
+
+<g filter="url(#perso-trame)">
+
+  <!-- Buste (sans les bras) -->
+  <g class="buste-plein">
+    <path class="f-sweat" d="M 170 800 L 180 664 L 200 600 L 236 566 L 296 548 L 364 548 L 424 566 L 460 600 L 480 664 L 490 800 Z"/>
+    <path class="o o-seul" d="M 236 566 L 296 548 L 364 548 L 424 566"/>
+    <!-- bras gauche de l'image, le long du corps -->
+    <path class="bras-peau o bras-bas" d="M 176 690 L 126 690 C 121 724 119 760 119 806 L 178 806 C 180 770 179 730 176 690 Z"/>
+    <path class="f-sweat" d="M 236 566 C 166 592 132 642 123 698 L 186 710 C 187 694 184 678 180 664 Z"/>
+    <path class="o o-seul" d="M 236 566 C 166 592 132 642 123 698 M 186 710 C 187 694 184 678 180 664"/>
+    <g class="manche-courte"><path class="o o-seul" d="M 123 698 L 186 710"/><path class="o-fin" d="M 126 684 L 184 695"/></g>
+    <path class="raccord manche-longue bras-bas" d="M 154 690 L 152 726"/>
+  </g>
+  <!-- Buste quand le bras est levé -->
+  <g class="buste-leve">
+    <path class="f-sweat" d="M 204 800 C 208 740 208 690 203 640 L 212 590 L 236 566 L 296 548 L 364 548 L 424 566 L 460 600 L 480 664 L 490 800 Z"/>
+    <path class="o o-seul" d="M 204 800 C 208 740 208 690 203 640 M 236 566 L 296 548 L 364 548 L 424 566"/>
+    <!-- arrondi de l'épaule : caché par la manche au repos, il évite un trou pendant que le bras se lève -->
+    <path class="f-sweat" d="M 240 565 C 197 563 180 585 180 607 C 180 630 194 644 205 648 L 250 640 Z"/>
+    <path class="o o-seul" d="M 238 565 C 197 563 180 585 180 607 C 180 630 194 644 205 648"/>
+  </g>
+  <!-- bras droit de l'image, le long du corps -->
+  <path class="bras-peau o bras-bas" d="M 484 690 L 534 690 C 539 724 541 760 541 806 L 482 806 C 480 770 481 730 484 690 Z"/>
+  <path class="f-sweat" d="M 424 566 C 494 592 528 642 537 698 L 474 710 C 473 694 476 678 480 664 Z"/>
+  <path class="o o-seul" d="M 424 566 C 494 592 528 642 537 698 M 474 710 C 473 694 476 678 480 664"/>
+  <g class="manche-courte"><path class="o o-seul" d="M 537 698 L 474 710"/><path class="o-fin" d="M 534 684 L 476 695"/></g>
+  <path class="raccord manche-longue bras-bas" d="M 506 690 L 508 726"/>
+
+  <!-- Bras levé anatomique : avant-bras coude plié continu + manche droite orientée vers le bras levé -->
+  <g class="bras bras-leve">
+    <path class="bras-contour" d="M 206 613 L 148 638 Q 112 652 112 610 L 112 484"/>
+    <path class="bras-tissu" d="M 206 613 L 148 638 Q 112 652 112 610 L 112 484"/>
+    <path class="o-fin manche-longue" d="M 86 504 L 138 504"/>
+    <path class="f-sweat" d="M 238 563 C 209 560 184 567 160 582 L 190 647 L 207 650 L 240 650 Z"/>
+    <path class="o o-seul" d="M 238 563 C 209 560 184 567 160 582 L 190 647 L 204 640"/>
+    <path class="o-fin manche-courte" d="M 171 577 L 200 640"/>
+    <path class="raccord manche-longue" d="M 208 612 L 158 634"/>
+    <!-- montre (option data-montre) -->
+    <g class="montre" transform="translate(12 10)"><rect x="68" y="476" width="64" height="26" rx="8" fill="#141414"/><circle cx="100" cy="489" r="18" fill="#fff" stroke="#141414" stroke-width="5"/><path d="M100 489 L100 478 M100 489 L108 493" stroke="#E0402A" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="main-pointe">
+      <g transform="translate(12 -34) translate(100 470) scale(1.15) rotate(-14) translate(-100 -470)">
+        <rect class="f-peau o" x="88" y="390" width="23" height="74" rx="11.5"/>
+        <path class="f-peau o" d="M 72 458 C 70 436 84 428 104 430 C 126 432 134 446 132 464 C 130 486 116 498 100 498 C 82 498 74 482 72 458 Z"/>
+        <path class="o-fin" d="M 80 458 L 100 456 M 82 475 L 104 473"/>
+        <path class="f-peau o" d="M 118 450 C 132 446 141 456 135 466 C 129 473 118 471 114 464 Z"/>
+      </g>
+    </g>
+    <g class="main-ouverte"><g transform="translate(12 -34) translate(100 470) scale(1.15) translate(-100 -470)">
+      <rect class="f-peau o" x="90" y="388" width="20" height="68" rx="10" transform="rotate(-34 100 470)"/>
+      <rect class="f-peau o" x="90" y="382" width="20" height="74" rx="10" transform="rotate(-12 100 470)"/>
+      <rect class="f-peau o" x="90" y="384" width="20" height="72" rx="10" transform="rotate(10 100 470)"/>
+      <rect class="f-peau o" x="90" y="394" width="20" height="62" rx="10" transform="rotate(32 100 470)"/>
+      <rect class="f-peau o" x="90" y="414" width="21" height="50" rx="10.5" transform="rotate(80 100 470)"/>
+      <ellipse class="f-peau o" cx="100" cy="474" rx="33" ry="36"/>
+      <path class="o-fin" d="M 86 484 Q 100 492 114 482"/>
+    </g></g>
+  </g>
+
+  <!-- Cou -->
+  <path class="f-peau o" d="M 298 420 L 298 562 L 362 562 L 362 420 Z"/>
+  <path class="f-peau2" d="M 302 480 L 358 480 L 358 520 C 340 532 320 532 302 520 Z"/>
+
+  <!-- Tenue sweat : t-shirt, col de capuche, cordons -->
+  <g class="tenue-sweat">
+    <path class="f-blanc o" d="M 262 546 L 398 546 L 330 612 Z"/>
+    <path class="f-sweat2 o" d="M 226 546 C 244 612 292 642 330 644 C 368 642 416 612 434 546 L 402 542 C 392 586 360 612 330 614 C 300 612 268 586 258 542 Z"/>
+    <path class="cordon-c" d="M 306 634 C 304 672 300 702 300 730"/>
+    <path class="cordon-b" d="M 306 634 C 304 672 300 702 300 730"/>
+    <path class="cordon-c" d="M 354 634 C 356 672 360 702 360 730"/>
+    <path class="cordon-b" d="M 354 634 C 356 672 360 702 360 730"/>
+  </g>
+
+  <!-- Tenue polo : col ouvert, patte boutonnée -->
+  <g class="tenue-polo">
+    <path class="f-peau o" d="M 284 546 L 376 546 L 330 616 Z"/>
+    <rect class="f-sweat o" style="stroke-width: 4" x="318" y="604" width="24" height="92" rx="3"/>
+    <circle class="bouton" cx="330" cy="630" r="4.5"/>
+    <circle class="bouton" cx="330" cy="666" r="4.5"/>
+    <path class="f-col o" d="M 292 538 L 240 552 C 244 580 256 602 268 622 L 326 606 Z"/>
+    <path class="f-col o" d="M 368 538 L 420 552 C 416 580 404 602 392 622 L 334 606 Z"/>
+  </g>
+
+  <!-- Tenue chemise (par-dessus le polo) -->
+  <g class="tenue-chemise">
+    <path class="o-fin" d="M 324 696 L 324 792 M 336 696 L 336 792"/>
+    <circle class="bouton" cx="330" cy="712" r="4.5"/>
+    <circle class="bouton" cx="330" cy="750" r="4.5"/>
+    <rect class="f-rouge o" style="stroke-width: 4" x="402" y="618" width="13" height="46" rx="6"/>
+    <path class="f-sweat2 o" style="stroke-width: 5" d="M 384 646 L 448 646 L 448 708 Q 416 720 384 708 Z"/>
+  </g>
+
+  <!-- Tenue t-shirt : col rond -->
+  <g class="tenue-tshirt">
+    <path class="o" style="stroke-width: 5; fill: color-mix(in srgb, var(--sweat) 84%, #000)" d="M 272 546 C 290 598 370 598 388 546 L 372 542 C 358 580 302 580 288 542 Z"/>
+  </g>
+  <!-- Tenue veste de costume sur t-shirt blanc -->
+  <g class="tenue-veste">
+    <path class="o" style="fill: #F4F1EA" d="M 276 550 L 384 550 L 356 792 L 304 792 Z"/>
+    <path class="o-fin" d="M 292 552 C 304 582 356 582 368 552"/>
+    <path class="f-sweat2 o" style="stroke-width: 6" d="M 262 548 L 296 552 L 318 706 L 300 698 L 248 604 Z"/>
+    <path class="f-sweat2 o" style="stroke-width: 6" d="M 398 548 L 364 552 L 342 706 L 360 698 L 412 604 Z"/>
+    <path class="f-rouge o" style="stroke-width: 4" d="M 404 640 L 436 636 L 432 652 L 408 654 Z"/>
+    <path class="o-fin" d="M 400 658 L 448 654"/>
+  </g>
+
+  <!-- Casque autour du cou (option) -->
+  <g class="casque">
+    <path d="M 252 548 C 270 606 390 606 408 548" fill="none" stroke="var(--trait)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 252 548 C 270 606 390 606 408 548" fill="none" stroke="color-mix(in srgb, var(--casque) 55%, #000)" stroke-width="11" stroke-linecap="round"/>
+    <ellipse class="f-casque o" cx="248" cy="566" rx="30" ry="38" transform="rotate(-18 248 566)"/>
+    <ellipse class="f-casque2" cx="248" cy="566" rx="15" ry="22" transform="rotate(-18 248 566)"/>
+    <ellipse class="f-casque o" cx="412" cy="566" rx="30" ry="38" transform="rotate(18 412 566)"/>
+    <ellipse class="f-casque2" cx="412" cy="566" rx="15" ry="22" transform="rotate(18 412 566)"/>
+  </g>
+
+  <!-- Pin (option) -->
+  <g class="pin">
+    <circle class="f-rouge o" cx="424" cy="664" r="16" style="stroke-width: 5"/>
+    <path class="f-blanc pin-signe" d="M 419 655 L 432 664 L 419 673 Z"/>
+  </g>
+
+  <!-- Tête (agrandie et descendue vers le col) -->
+  <g transform="translate(330 498) scale(1.07) translate(-330 -460)">
+  <g class="tete">
+    <g class="or-g"><ellipse class="f-peau o" cx="208" cy="332" rx="22" ry="30"/>
+    <path class="o-fin" d="M 214 318 C 202 326 204 342 214 346"/></g>
+    <g class="or-d"><ellipse class="f-peau o" cx="452" cy="332" rx="22" ry="30"/>
+    <path class="o-fin" d="M 446 318 C 458 326 456 342 446 346"/></g>
+
+    <path class="f-peau" d="M 210 270 C 208 200 260 165 330 165 C 400 165 452 200 450 270 L 451 336 C 452 420 404 464 330 466 C 256 464 208 420 209 336 Z"/>
+    <path class="f-peau2" clip-path="url(#perso-clip-tete)" d="M 420 170 C 472 250 468 400 352 470 L 480 480 L 480 160 Z"/>
+    <path class="o o-seul" d="M 210 270 C 208 200 260 165 330 165 C 400 165 452 200 450 270 L 451 336 C 452 420 404 464 330 466 C 256 464 208 420 209 336 Z"/>
+
+    <g class="vz">
+    <g class="joues"><ellipse cx="246" cy="380" rx="22" ry="11"/><ellipse cx="414" cy="380" rx="22" ry="11"/></g>
+    <g class="nez"><path class="o-fin" d="M 334 322 C 322 346 316 362 332 372 C 338 375 346 372 348 365"/></g>
+
+    <!-- Œil gauche -->
+    <g class="oeil oeil-g">
+    <circle class="f-blanc" cx="276" cy="312" r="33"/>
+    <g clip-path="url(#perso-clip-oeil-g)">
+      <g class="pup pup-g"><circle class="f-trait" cx="276" cy="314" r="10.5"/><circle class="f-blanc" cx="279.5" cy="310" r="3"/></g>
+      <g class="ph ph-g"><rect class="f-peau" x="236" y="139" width="80" height="140"/><path class="o" d="M 236 279 L 316 279"/></g>
+      <g class="pb pb-g"><rect class="f-peau" x="236" y="345" width="80" height="140"/><path class="o" d="M 236 345 L 316 345"/></g>
+    </g>
+    <circle class="o o-seul" cx="276" cy="312" r="33"/>
+    </g>
+
+    <!-- Œil droit -->
+    <g class="oeil oeil-d">
+    <circle class="f-blanc" cx="384" cy="312" r="33"/>
+    <g clip-path="url(#perso-clip-oeil-d)">
+      <g class="pup pup-d"><circle class="f-trait" cx="384" cy="314" r="10.5"/><circle class="f-blanc" cx="387.5" cy="310" r="3"/></g>
+      <g class="ph ph-d"><rect class="f-peau" x="344" y="139" width="80" height="140"/><path class="o" d="M 344 279 L 424 279"/></g>
+      <g class="pb pb-d"><rect class="f-peau" x="344" y="345" width="80" height="140"/><path class="o" d="M 344 345 L 424 345"/></g>
+    </g>
+    <circle class="o o-seul" cx="384" cy="312" r="33"/>
+    </g>
+    </g>
+
+    <g class="coiffe">
+    <!-- Cheveux : courts et bouclés, contour en boucles serrées -->
+    <path class="f-cheveux o" d="M 206 300 C 200 250 204 200 232 172 C 262 144 300 136 334 136 C 372 136 414 146 438 174 C 462 202 460 252 454 300 L 444 300 C 440 270 432 252 420 242 C 400 232 380 226 364 226 C 352 220 340 218 330 220 C 318 218 300 222 290 228 C 270 228 250 236 240 248 C 228 262 222 280 220 300 Z"/>
+    <g class="f-cheveux o" style="stroke-width: 5">
+      <circle cx="210" cy="219" r="12"/><circle cx="216" cy="200" r="12"/><circle cx="227" cy="183" r="12"/>
+      <circle cx="241" cy="168" r="12"/><circle cx="258" cy="155" r="12"/><circle cx="278" cy="145" r="12"/>
+      <circle cx="300" cy="139" r="12"/><circle cx="324" cy="136" r="12"/><circle cx="347" cy="137" r="12"/>
+      <circle cx="370" cy="141" r="12"/><circle cx="391" cy="149" r="12"/><circle cx="410" cy="160" r="12"/>
+      <circle cx="426" cy="174" r="12"/><circle cx="439" cy="191" r="12"/><circle cx="447" cy="208" r="12"/>
+      <circle cx="452" cy="227" r="12"/>
+    </g>
+    <g class="boucle">
+      <path d="M 252 196 a 7 7 0 1 1 10 6"/><path d="M 290 176 a 7 7 0 1 1 10 6"/><path d="M 332 168 a 7 7 0 1 1 10 6"/>
+      <path d="M 374 176 a 7 7 0 1 1 10 6"/><path d="M 408 198 a 7 7 0 1 1 10 6"/><path d="M 270 212 a 6 6 0 1 1 9 5"/>
+      <path d="M 312 198 a 6 6 0 1 1 9 5"/><path d="M 354 200 a 6 6 0 1 1 9 5"/><path d="M 236 228 a 6 6 0 1 1 9 5"/>
+      <path d="M 424 228 a 6 6 0 1 1 9 5"/>
+    </g>
+
+
+    <!-- Bandeau de sport (option data-bandeau) -->
+    <g class="bandeau">
+      <path d="M 212 264 C 222 214 280 196 330 196 C 380 196 438 214 448 264" fill="none" stroke="#141414" stroke-width="40" stroke-linecap="round"/>
+      <path d="M 212 264 C 222 214 280 196 330 196 C 380 196 438 214 448 264" fill="none" stroke="#E0402A" stroke-width="27" stroke-linecap="round"/>
+      <path d="M 224 250 C 236 214 284 203 330 203 C 376 203 424 214 436 250" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    </g>
+
+    </g>
+    <g class="vz">
+    <!-- Lunettes de soleil rectangulaires -->
+    <g class="lunettes">
+      <path class="branche" d="M 232 292 L 212 300"/>
+      <path class="branche" d="M 428 292 L 448 300"/>
+      <path class="branche" d="M 318 298 Q 330 289 342 298" style="stroke-width: 10"/>
+      <rect class="monture" x="230" y="276" width="90" height="68" rx="14"/>
+      <rect class="monture" x="340" y="276" width="90" height="68" rx="14"/>
+      <path class="reflet" d="M 248 336 L 272 284 L 288 284 L 264 336 Z"/>
+      <path class="reflet" d="M 358 336 L 382 284 L 390 284 L 366 336 Z"/>
+    </g>
+
+    <!-- Sourcils -->
+    <g class="sc sc-g"><path class="sc-c" d="M 248 268 Q 272 250 302 260"/><path class="sc-f" d="M 248 268 Q 272 250 302 260"/></g>
+    <g class="sc sc-d"><path class="sc-c" d="M 358 260 Q 388 250 412 268"/><path class="sc-f" d="M 358 260 Q 388 250 412 268"/></g>
+
+    </g>
+    <g class="barbe-g">
+    <!-- Barbe de quelques jours -->
+    <path class="barbe" d="M 226 392 C 236 440 280 466 330 466 C 380 466 424 440 434 392 C 420 424 384 444 352 446 C 344 440 316 440 308 446 C 276 444 240 424 226 392 Z"/>
+    <path class="barbe-fonce" d="M 316 448 Q 330 455 344 448 L 340 462 Q 330 466 320 462 Z"/>
+
+    </g>
+    <g class="vz">
+    <!-- Bouches -->
+    <g class="bouche b-coin"><path class="o o-seul" d="M 302 404 Q 332 416 362 398"/><path class="o-fin" d="M 358 392 Q 367 398 363 407"/></g>
+    <g class="bouche b-plate"><path class="o o-seul" d="M 310 408 L 352 408"/></g>
+    <g class="bouche b-sourire"><path class="o o-seul" d="M 302 398 Q 330 426 360 398"/></g>
+    <g class="bouche b-froncee"><path class="o o-seul" d="M 306 418 Q 330 394 356 418"/></g>
+    <g class="bouche b-parle anim">
+      <path class="f-bouche" d="M 300 398 Q 330 392 362 396 Q 360 434 330 438 Q 302 434 300 398 Z"/>
+      <g clip-path="url(#perso-clip-bouche)">
+        <path class="f-blanc" d="M 296 396 L 366 396 L 366 405 Q 330 402 296 407 Z"/>
+        <ellipse class="f-langue" cx="333" cy="434" rx="20" ry="10"/>
+      </g>
+      <path class="o o-seul" d="M 300 398 Q 330 392 362 396 Q 360 434 330 438 Q 302 434 300 398 Z"/>
+    </g>
+    <g class="bouche b-grande anim">
+      <path class="f-bouche" d="M 296 394 Q 330 386 366 394 Q 366 452 330 456 Q 296 452 296 394 Z"/>
+      <g clip-path="url(#perso-clip-cri)">
+        <path class="f-blanc" d="M 292 392 L 370 392 L 370 402 Q 330 398 292 404 Z"/>
+        <ellipse class="f-langue" cx="333" cy="450" rx="24" ry="13"/>
+      </g>
+      <path class="o o-seul" d="M 296 394 Q 330 386 366 394 Q 366 452 330 456 Q 296 452 296 394 Z"/>
+    </g>
+
+    <g class="bouche b-rire">
+      <path class="f-bouche" d="M 292 392 Q 330 388 368 392 Q 364 446 330 450 Q 296 446 292 392 Z"/>
+      <path class="f-blanc" d="M 296 393 Q 330 389 364 393 L 362 404 Q 330 400 298 404 Z"/>
+      <ellipse class="f-langue" cx="331" cy="438" rx="20" ry="9"/>
+      <path class="o o-seul" d="M 292 392 Q 330 388 368 392 Q 364 446 330 450 Q 296 446 292 392 Z"/>
+      <path class="o-fin" d="M 284 386 Q 288 380 295 383 M 376 386 Q 372 380 365 383"/>
+    </g>
+
+    <!-- Moustache légère, par-dessus la bouche -->
+    <path class="moustache" d="M 300 391 C 312 378 324 380 330 385 C 336 380 348 378 360 391 C 348 388 340 389 330 392 C 320 389 312 388 300 391 Z"/>
+    </g>
+  </g>
+  </g>
+
+  <!-- Bras croisés -->
+  <g class="bras bras-croise">
+    <g clip-path="url(#perso-clip-croise)">
+      <!-- bras droit de l'image : sa main se pose sur l'autre bras -->
+      <path class="bras-contour" d="M 506 680 L 510 742 Q 510 770 480 760 L 236 690"/>
+      <path class="bras-tissu" d="M 506 680 L 510 742 Q 510 770 480 760 L 236 690"/>
+      <!-- bras gauche de l'image : par-dessus, sa main est glissée sous l'autre bras -->
+      <path class="bras-contour" d="M 154 680 L 150 744 Q 150 778 186 774 L 470 748"/>
+      <path class="bras-tissu" d="M 154 680 L 150 744 Q 150 778 186 774 L 470 748"/>
+      <path class="bras-peau" d="M 479 690 L 530 690 L 534 770 L 520 790 L 479 790 Z"/>
+      <path class="o o-seul" d="M 479 700 L 479 784"/>
+    </g>
+  </g>
+  <!-- ourlets et main au premier plan des bras croisés -->
+  <g class="devant-croise">
+    <g class="manche-courte"><path class="o o-seul" d="M 123 698 L 186 710 M 537 698 L 474 710"/></g>
+    <path class="raccord manche-longue" d="M 154 688 L 153 724 M 505 688 L 507 724"/>
+    <path class="f-peau o" d="M 178 676 C 178 652 196 640 218 642 C 242 644 254 660 253 682 C 252 706 236 720 216 719 C 192 718 178 702 178 676 Z"/>
+    <path class="o-fin" d="M 186 668 L 210 669 M 184 684 L 209 685 M 190 700 L 211 700"/>
+  </g>
+
+  <!-- Accessoires d'expression (même repère que la tête) -->
+  <g transform="translate(330 498) scale(1.07) translate(-330 -460)">
+  <g class="extra x-rayons">
+    <path class="rayon-c" d="M 232 150 L 200 110"/><path class="rayon" d="M 232 150 L 200 110"/>
+    <path class="rayon-c" d="M 330 64 L 330 22"/><path class="rayon" d="M 330 64 L 330 22"/>
+    <path class="rayon-c" d="M 430 140 L 462 100"/><path class="rayon" d="M 430 140 L 462 100"/>
+  </g>
+  <g class="extra x-gouttes">
+    <use href="#perso-goutte" class="goutte" transform="translate(176 236) rotate(-25)"/>
+    <use href="#perso-goutte" class="goutte" transform="translate(186 300) rotate(-10) scale(.7)"/>
+    <use href="#perso-goutte" class="goutte" transform="translate(486 212) rotate(25)"/>
+    <path class="o-fin" d="M 492 280 L 522 262 M 496 304 L 530 302"/>
+  </g>
+  <g class="extra x-sueur">
+    <use href="#perso-goutte" class="goutte bleue" transform="translate(470 252) rotate(12) scale(.8)"/>
+  </g>
+  <g class="extra x-larmes">
+    <use href="#perso-goutte" class="goutte" transform="translate(252 348) scale(.62)"/>
+    <use href="#perso-goutte" class="goutte" transform="translate(408 348) scale(.62)"/>
+  </g>
+  <g class="extra x-etincelle">
+    <path class="f-rouge o" style="stroke-width: 5" transform="translate(150 206)"
+          d="M 0 -30 C 5 -7 7 -5 30 0 C 7 5 5 7 0 30 C -5 7 -7 5 -30 0 C -7 -5 -5 -7 0 -30 Z"/>
+  </g>
+  <g class="extra x-question">
+    <text class="point-q" x="138" y="262" transform="rotate(-12 170 220)">?</text>
+  </g>
+  </g>
+
+</g>
+</svg>
+</div></div>
+<script>
+const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),D=64,ST=8,HOLD=7;
+const put=(id,h)=>{$(id).innerHTML=h};
+const card=(x,y,w,h,f="#fff",r=22)=>`<rect x="${x+14}" y="${y+14}" width="${w}" height="${h}" rx="${r}" fill="url(#sh)"/><rect class="k" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const title=(a,b,it,c="",n=0)=>{const x=n?178:64;return (n?`<circle cx="108" cy="497" r="44" fill="#E0402A"/><text x="108" y="517" class="mid" style="font-size:56px;fill:#fff">${n}</text>`:"")+`<text class="t" x="${x}" y="524">${a}</text><text class="t" x="${x}" y="616">${b}<tspan class="it">${it}</tspan>${c}</text>`};
+const use=(id,x,y,s=1,g="")=>`<g ${g}><use href="#${id}" transform="translate(${x} ${y}) scale(${s})"/></g>`;
+const tx=(x,y,s,t,o="")=>`<text x="${x}" y="${y}" style="font-size:${s}px;letter-spacing:${-s*.03}px;${o}">${t}</text>`;
+const tag=(id,x,y,w,t,f,c="#fff")=>`<g id="${id}"><rect class="k" x="${x}" y="${y}" width="${w}" height="74" rx="37" fill="${f}"/><text class="mid" x="${x+w/2}" y="${y+50}" style="font-size:38px;letter-spacing:-1px;fill:${c}">${t}</text></g>`;
+const stamp=(id,x,y,w,t,col)=>`<g id="${id}"><rect x="${x}" y="${y}" width="${w}" height="112" rx="14" fill="#F1EEE8" stroke="${col}" stroke-width="10"/><text class="mid" x="${x+w/2}" y="${y+82}" style="font-size:76px;letter-spacing:1px;fill:${col}">${t}</text></g>`;
+const check=(x,y,id)=>`<path id="${id}" class="n" stroke="#2FA36B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M${x} ${y} l15 17 l30 -38" pathLength="1" stroke-dasharray="1.2"/>`;
+const PR=["lampe","tasse","montre"];
+// u : suffixe (le 1er décor est copié à la fin pour fermer la boucle)
+const s1=u=>title("Tu vends d’abord.","Tu achètes ","ensuite.")+
+ card(330,676,660,388)+`<path class="k" d="M330 1000 H990"/>`+
+ PR.map((p,i)=>use("ghost",374+i*200,828,1.4,`id="g${i}${u}"`)+use("p-"+p,374+i*200,828,1.4,`id="f${i}${u}"`)).join("")+
+ `<g id="z${u}">${tx(372,762,46,"Stock :")}${tx(545,762,46,"0","fill:#E0402A")}</g><g id="z3${u}">${tx(372,762,43,"Acheté au fournisseur","fill:#2FA36B")}</g>`+
+ `<g id="v${u}" transform="rotate(-9 660 890)">${stamp("vv"+u,480,834,360,"VENDU","#E0402A")}</g>`;
+const s2=title("Le client commande","sur ","ta boutique.","",1)+
+ card(480,660,330,432,"#141414",40)+`<rect x="498" y="680" width="294" height="420" rx="24" fill="#fff"/><rect x="516" y="698" width="258" height="178" rx="14" fill="#7CC8F2"/>`+use("p-lampe",575,712,1.25)+
+ tx(518,922,32,"Lampe de bureau")+tx(518,976,46,"40 €")+
+ `<g id="btn"><rect x="516" y="1000" width="258" height="70" rx="35" fill="#E0402A"/><text class="mid" x="645" y="1047" style="font-size:33px;fill:#fff">Commander</text></g><g id="btn2"><rect x="516" y="1000" width="258" height="70" rx="35" fill="#2FA36B"/><text class="mid" x="645" y="1047" style="font-size:33px;fill:#fff">Commandé</text></g>`+
+ `<circle id="tap" cx="720" cy="1036" r="42" fill="#141414" opacity=".5"/>`+tag("plus",785,740,220,"+ 40 €","#2FA36B");
+const s3=title("Tu passes commande","au ","fournisseur.","",2)+
+ // entrepôt
+ `<g><path fill="url(#sh)" d="M654 800 L834 700 L1030 800 V1096 H654z"/><path class="k" fill="#7CC8F2" d="M640 786 L820 686 L1000 786 V1096 H640z"/><rect class="k" x="690" y="880" width="260" height="216" fill="#141414"/><g id="lum"><rect x="694" y="884" width="252" height="212" fill="#F6C21C"/><g><rect class="k" fill="#DDA562" x="712" y="1020" width="76" height="72"/><rect class="k" fill="#DDA562" x="796" y="1020" width="76" height="72"/><rect class="k" fill="#DDA562" x="754" y="944" width="76" height="72"/></g></g><g id="porte"><rect class="k" x="690" y="880" width="260" height="216" fill="#fff"/><path class="k" d="M690 934 H950 M690 988 H950 M690 1042 H950"/></g><text class="mid" x="820" y="846" style="font-size:36px;letter-spacing:1px">FOURNISSEUR</text></g>`+
+ `<g id="bon">${card(270,690,270,226)}${tx(296,744,32,"Commande")}<path d="M296 764 H514" stroke="#141414" stroke-width="4"/>${tx(296,808,29,"1 lampe","fill:#6B675F")}${tx(296,848,29,"Adresse client","fill:#6B675F")}${tx(296,894,36,"14 €","fill:#E0402A")}</g>`;
+const s4=title("Il envoie le colis","chez ","ton client.","",3)+
+ `<path id="arc" fill="none" stroke="#E0402A" stroke-width="7" stroke-dasharray="4 20" stroke-linecap="round" d="M145 1040 C 260 730, 520 690, 640 1020"/>`+
+ `<path fill="url(#sh)" d="M784 830 L894 734 L1032 850 V1096 H784z"/><path class="k" fill="#fff" d="M770 850 V1096 H1004 V850"/><path class="k" fill="#E0402A" d="M738 862 L887 720 L1036 862z"/><rect class="k" fill="#F6C21C" x="796" y="900" width="72" height="70"/><path class="k" d="M832 900 V970 M796 935 H868"/><rect class="k" fill="#2FA36B" x="902" y="936" width="78" height="160"/><circle cx="962" cy="1020" r="6"/>`+
+ `<g id="jour">${tag("jb",225,980,210,"","#fff")}<text id="jt" class="mid" x="330" y="1030" style="font-size:38px;letter-spacing:-1px">Jour 1</text></g>`+tag("recu",606,650,230,"Reçu","#2FA36B");
+const R=[["Produit","− 14 €"],["Livraison","− 6 €"],["Publicité","− 12 €"],["Frais de paiement","− 2 €"]];
+const s5=title("Ce qu’il te reste ","","vraiment.")+
+ `<path fill="url(#sh)" d="M334 674 H984 V1096 H334z"/><path class="k" fill="#fff" d="M320 660 H970 V1100 H320z"/>`+
+ tx(354,722,42,"Vendu")+`<text x="936" y="722" text-anchor="end" style="font-size:42px">40 €</text>`+
+ R.map((r,i)=>`<g id="r${i}"><text x="354" y="${782+i*54}" style="font-size:36px;fill:#6B675F;letter-spacing:-1px">${r[0]}</text><text x="936" y="${782+i*54}" text-anchor="end" style="font-size:36px;fill:#E0402A">${r[1]}</text></g>`).join("")+
+ `<path class="k" stroke-dasharray="4 16" d="M354 972 H936"/>`+
+ `<g id="tot"><rect x="340" y="990" width="610" height="80" rx="12" fill="#F6C21C"/>${tx(358,1046,44,"Il te reste")}<text x="932" y="1050" text-anchor="end" style="font-size:58px">6 €</text></g>`;
+const bub=(id,x,y,w,t,f,c)=>`<g id="${id}"><rect class="k" x="${x}" y="${y}" width="${w}" height="86" rx="30" fill="${f}"/>${tx(x+34,y+57,40,t,"fill:"+c)}</g>`;
+const s6=title("Colis en retard ?","C’est ","à toi"," qu’on écrit.")+
+ bub("m0",330,668,440,"Où est mon colis ?","#fff","#141414")+bub("m1",330,772,490,"Ça fait 3 semaines…","#fff","#141414")+bub("m2",330,876,250,"Allô ???","#F6C21C","#141414")+
+ `<g id="resp"><rect x="330" y="992" width="670" height="84" rx="14" fill="#E0402A"/><text class="mid" x="665" y="1048" style="font-size:37px;fill:#fff;letter-spacing:-1.2px">Pas de stock, mais responsable</text></g>`;
+const L=["Commande-le pour toi","Regarde la qualité","Compte les jours"];
+const s7=title("Avant de vendre,","","teste"," le produit.")+
+ card(330,690,660,376)+`<rect class="k" x="560" y="664" width="200" height="50" rx="14" fill="#7CC8F2"/>`+
+ L.map((l,i)=>`<rect class="k" x="370" y="${752+i*98}" width="62" height="62" rx="12" fill="#F1EEE8"/>${check(380,784+i*98,"c"+i)}${tx(464,798+i*98,45,l)}`).join("");
+const X8=[["lampe",110,850],["tasse",150,672],["sac",800,672],["casque",850,850]];
+const s8=title("Tu veux apprendre ?","Rejoins ","la formation.")+`<g id="prix">${card(330,668,420,150,"#F6C21C",26)}<text class="mid" x="540" y="782" style="font-size:112px;letter-spacing:-4px">150 €</text></g>`+X8.map((p,i)=>`<g id="x${i}"><g id="xb${i}">${use("p-"+p[0],p[1],p[2],1.15)}</g></g>`).join("");
+put("world",[s1(""),s2,s3,s4,s5,s6,s7,s8,s1("_")].map((s,i)=>`<g transform="translate(${i*1080} 0)">${s}</g>`).join(""));
+// mentions discrètes
+document.querySelectorAll("#world>g")[4].insertAdjacentHTML("beforeend",`<text x="64" y="712" style="font-size:32px;fill:#6B675F;letter-spacing:-.6px">Exemple,</text><text x="64" y="750" style="font-size:32px;fill:#6B675F;letter-spacing:-.6px">avant impôts</text>`);
+put("belt",Array.from({length:24},(_,i)=>`<path d="M${i*60-60} 1133 l18 -30" stroke="#141414" stroke-width="6"/>`).join(""));
+put("store",Array.from({length:9},(_,i)=>`<path d="M${i*120} 325 h120 v52 a60 46 0 0 1 -120 0z" fill="${i%2?"#F1EEE8":"#E0402A"}" stroke="#141414" stroke-width="7"/>`).join(""));
+const Q=["Tu as déjà vendu en ligne ?","Tu achètes souvent en ligne ?","Tu connais un bon fournisseur ?","Tu attendrais combien de jours ?","6 €, ça vaut le coup ?","Ça t’est déjà arrivé ?","Tu testerais quel produit ?","Écris ton idée dans le chat"];
+put("qs",Q.map((q,i)=>`<g id="q${i}"><path fill="#F6C21C" d="M72 1172 h52 a10 10 0 0 1 10 10 v32 a10 10 0 0 1 -10 10 h-30 l-16 16 v-16 h-6 a10 10 0 0 1 -10 -10 v-32 a10 10 0 0 1 10 -10z"/><text x="160" y="1218" style="font-size:50px;letter-spacing:-1.7px;fill:#F1EEE8">${q}</text></g>`).join(""));
+let f="";for(let r=0;r<4;r++)for(let c=-1;c<7;c++)f+=`<g transform="translate(${c*216+(r%2)*108} ${1330+r*160})"><path d="M0 0h84v80h-84z M30 0v24h24v-24" fill="none" stroke="#F1EEE8" stroke-width="6" stroke-linejoin="round"/></g>`;put("fond",`<g id="fondIn">${f}</g>`);
+
+// ---------- animation ----------
+const tl=gsap.timeline({paused:true}),C="50% 50%",N={immediateRender:false};
+const HIDE=s=>gsap.set(s,{opacity:0});
+const IN=(s,t,o={})=>{HIDE(s);tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0,scale:o.s??.86,transformOrigin:C},{opacity:1,y:0,x:0,scale:1,duration:.55,ease:"back.out(1.7)",...N},t)};
+const HIT=(s,t)=>{HIDE(s);tl.fromTo(s,{opacity:0,scale:1.9,transformOrigin:C},{opacity:1,scale:1,duration:.24,ease:"power3.in",...N},t)};
+const SW=(a,b,t)=>{HIDE(b);tl.to(a,{opacity:0,duration:.01},t);tl.to(b,{opacity:1,duration:.01},t)};
+for(let i=0;i<8;i++){ // défilement
+  const t=i*ST+HOLD;
+  tl.to("#world",{x:-(i+1)*1080,duration:1,ease:"power3.inOut"},t);
+  tl.to("#grid",{x:-(i+1)*1080*5/6,duration:1,ease:"power3.inOut"},t); // 900 px = 25 mailles
+  tl.to("#belt",{x:-(i+1)*1080,duration:1,ease:"power3.inOut",modifiers:{x:v=>(parseFloat(v)%60)+"px"}},t);
+  const q="#q"+i,n="#q"+(i+1)%8; if(i<7)HIDE(n);
+  tl.to(q,{opacity:0,y:-24,duration:.3,ease:"power2.in"},t+.1);
+  tl.fromTo(n,{opacity:0,y:24},{opacity:1,y:0,duration:.4,ease:"power2.out",...N},t+.55);
+}
+// colis : position de base x=70, y=1096
+gsap.set("#colis",{x:70,y:1096});
+const HOP=(t,h=70,x=null,d=.6)=>{tl.to("#colis",{y:1096-h,duration:d/2,ease:"power2.out"},t);tl.to("#colis",{y:1096,duration:d/2,ease:"power2.in"},t+d/2);if(x!=null)tl.to("#colis",{x,duration:d,ease:"sine.inOut"},t);
+  tl.to("#colisIn",{scaleY:.86,scaleX:1.08,svgOrigin:"75 0",duration:.09},t+d);tl.to("#colisIn",{scaleY:1,scaleX:1,svgOrigin:"75 0",duration:.3,ease:"back.out(3)"},t+d+.09)};
+[0,1,2,4,5,6].forEach(i=>HOP(i*ST+HOLD+.12,60));
+// 1
+["f0","f1","f2","v","z3","f0_","f1_","f2_","v_","z3_"].forEach(i=>HIDE("#"+i));
+gsap.set("#v",{opacity:1});HIT("#vv",2.6);HOP(2.85,34,null,.34);
+tl.to("#vv",{opacity:0,scale:.8,transformOrigin:C,duration:.25},3.6);
+[0,1,2].forEach(i=>{IN("#f"+i,3.8+i*.45,{y:-60});tl.to("#g"+i,{opacity:0,duration:.2},3.8+i*.45)});SW("#z","#z3",3.8);
+// 2
+HIDE("#btn2");HIDE("#tap");
+tl.fromTo("#tap",{opacity:0,scale:1.8,transformOrigin:C},{opacity:.5,scale:1,duration:.45,ease:"power2.out",...N},9.8);
+tl.to("#btn",{scale:.93,transformOrigin:C,duration:.1},10.25);SW("#btn","#btn2",10.4);
+tl.fromTo("#btn2",{scale:.93,transformOrigin:C},{scale:1,duration:.4,ease:"back.out(3)",...N},10.41);tl.to("#tap",{opacity:0,scale:1.5,duration:.35},10.45);
+IN("#plus",12.45);HOP(12.6,80);
+// 3
+IN("#bon",16.5,{x:-60,y:0});
+tl.to("#porte",{y:-216,duration:.6,ease:"power2.inOut"},18.7);gsap.set("#porte",{attr:{"clip-path":"url(#cp)"}});
+document.querySelector("defs").insertAdjacentHTML("beforeend",'<clipPath id="cp2" clipPathUnits="userSpaceOnUse"><rect x="684" y="877" width="272" height="222"/></clipPath>');
+{const p=$("porte"),g=document.createElementNS(NS,"g");g.setAttribute("clip-path","url(#cp2)");p.parentNode.insertBefore(g,p);g.appendChild(p);p.removeAttribute("clip-path")}
+tl.to("#bon",{x:420,y:170,scale:.3,rotation:12,transformOrigin:C,duration:.9,ease:"power2.in"},19.3);tl.to("#bon",{opacity:0,duration:.1},20.12);
+tl.to("#porte",{y:0,duration:.35,ease:"power2.in"},20.5);HOP(20.9,60);tl.to("#porte",{y:-216,duration:.5,ease:"power2.out"},21.4);
+// 4 : vol du colis, compteur de jours
+{const o={p:0},b=(p,a,c,d,e)=>(1-p)**3*a+3*(1-p)**2*p*c+3*(1-p)*p*p*d+p**3*e;
+ IN("#jour",24.5);HIDE("#recu");
+ HOP(2*ST+HOLD+.12+0,0);
+ tl.to(o,{p:1,duration:3.6,ease:"sine.inOut",onUpdate(){const p=o.p;gsap.set("#colis",{x:b(p,70,190,430,580),y:b(p,1096,775,735,1096)});gsap.set("#rot",{rotation:18*Math.sin(p*Math.PI*2),svgOrigin:"75 -70"})}},25);
+ const j={d:1};tl.to(j,{d:12,duration:3.6,ease:"none",onUpdate(){$("jt").textContent="Jour "+Math.round(j.d)}},25);
+ IN("#recu",28.8);HOP(29,40,null,.4);}
+HOP(31.1,60,70,.85);
+// 5
+R.forEach((_,i)=>IN("#r"+i,[33.25,33.9,34.8,35.6][i],{x:50,y:0,s:1}));HIT("#tot",37.95);HOP(38.2,34,null,.34);
+// 6
+IN("#m0",40.55);IN("#m1",41.45);IN("#m2",42.35);HIT("#resp",43.3);
+SW("#content","#inquiet",40.7);SW("#inquiet","#content",47.5);gsap.set("#content",{opacity:1});tl.to("#goutte",{opacity:1,duration:.2},40.8);tl.to("#goutte",{opacity:0,duration:.2},47.3);
+[40.7,41.6,42.5].forEach(t=>tl.to("#colisIn",{keyframes:{rotation:[0,-5,5,-3,0]},svgOrigin:"75 0",duration:.4},t));
+// 7
+[0,1,2].forEach(i=>{gsap.set("#c"+i,{strokeDashoffset:1.2,opacity:0});tl.set("#c"+i,{opacity:1},[49.7,51.25,52.5][i]);tl.to("#c"+i,{strokeDashoffset:0,duration:.35,ease:"power2.out"},[49.7,51.25,52.5][i])});HOP(53.1,80);
+// 8 : le colis s'ouvre
+HOP(55.12,60,465,.8);HIDE('#prix');HIT('#prix',58.55);HOP(58.8,34,null,.34);tl.to('#prix',{opacity:0,scale:.3,y:170,transformOrigin:C,duration:.35,ease:'power2.in'},62.1);HIDE("#flaps");
+tl.to("#flaps",{opacity:1,duration:.01},56.7);tl.to("#scotch",{opacity:0,duration:.01},56.7);
+X8.forEach((p,i)=>{const s="#x"+i,dx=471-p[1],dy=930-p[2];HIDE(s);
+ tl.fromTo(s,{x:dx,y:dy,scale:.2,transformOrigin:C,opacity:0},{x:0,y:0,scale:1,duration:.7,ease:"back.out(1.5)",...N},56.8+i*.16);tl.to(s,{opacity:1,duration:.08},56.84+i*.16);
+ tl.to(s,{x:dx,y:dy,scale:.2,duration:.4,ease:"power2.in"},61.9+i*.07);tl.to(s,{opacity:0,duration:.06},62.24+i*.07)});
+tl.to("#flaps",{opacity:0,duration:.01},62.7);tl.to("#scotch",{opacity:1,duration:.01},62.7);
+HOP(63.1,60,70,.5);
+tl.set({}, {}, D);
+// mouvements continus, tous périodiques sur D
+const TAU=Math.PI*2;
+window.D=D;window.__seek=t=>{tl.time(Math.min(Math.max(t,.001),D-.0001));
+ gsap.set("#fondIn",{x:216*t/D});
+ X8.forEach((_,i)=>gsap.set("#xb"+i,{y:8*Math.sin(TAU*(t/2+i*.2))}));
+ const b=[2.2,6.1,9.4,13.3,17.6,21.9,24.4,30.2,34.7,38.6,42.3,45.8,50.6,54.1,58.9,61.3].some(x=>t>x&&t<x+.13);
+ gsap.set("#yeux",{scaleY:b?.12:1,transformOrigin:C});
+ window.__perso(t);
+ gsap.set("#cta",{scale:1+.022*Math.max(0,Math.sin(TAU*t/2)),transformOrigin:C});
+ const br=1+.012*Math.sin(TAU*t/2);gsap.set("#souffle",{scaleY:br,svgOrigin:"75 0"});
+ gsap.set("#store path",{y:i=>5*Math.sin(TAU*(t/4+i/9))-4});};
+const go=()=>document.fonts.ready.then(()=>{__seek(+(location.hash.slice(1)||0));window.READY=1;if(location.hash=="#play"){const a=performance.now();(function l(){__seek((performance.now()-a)/1000%D);requestAnimationFrame(l)})()}});
+</script><script src="assets/perso.js"></script><script>go()</script></body></html>
