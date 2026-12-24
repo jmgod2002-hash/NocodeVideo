@@ -1,5 +1,5 @@
 # Notes : bilan 2026 et cap sur 2027
-Script à valider. À publier entre le 27 décembre et le 5 janvier : après, le sujet est périmé.
+Script en réserve (sujet écrit après un malentendu). À publier entre le 27 décembre et le 5 janvier : après, le sujet est périmé.
 
 ## Sources des chiffres (lues dans des résumés de recherche, pages non ouvertes)
 - Shein -42 %, Temu -36 % de fréquentation en France sur un an, T3 2026 (baromètre Fevad x Médiamétrie) : https://www.ecommercemag.fr/retail-1220/le-commerce-francais-change-de-visage-temu-shein-et-aliexpress-decrochent-au-troisieme-trimestre-60777
