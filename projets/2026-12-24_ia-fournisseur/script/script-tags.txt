@@ -6,7 +6,7 @@
 
 [calm] C'est comme au marché. Tu n'achètes pas au premier vendeur. Tu regardes, tu touches, tu compares. En ligne, tu fais pareil. Trois vérifications.
 
-[confident] Un : les preuves. Sur AliExpress, regarde le nombre de ventes. Et surtout, les photos des acheteurs. [short pause] Pas celles du vendeur.
+[confident] Un : les preuves. Sur AliExpress, regarde le nombre de ventes. Et surtout, les photos des acheteurs. [short pause] Pas celles du vendeur. S'il n'y en a aucune, passe au suivant.
 
 [knowing] Deux : les réponses. Écris-lui : « Combien de jours pour livrer à Lyon ? Et si le colis se perd ? » S'il répond mal aujourd'hui, imagine avec un client fâché.
 

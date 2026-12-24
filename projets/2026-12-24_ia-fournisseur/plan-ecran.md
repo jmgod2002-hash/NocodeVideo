@@ -9,7 +9,7 @@
 | Vérification 2 | Conversation avec le fournisseur | 2. Les réponses |
 | Vérification 3 | Colis Chine vers Lyon, avec un compteur de jours | 3. La commande test |
 | IA | Trois piles d'avis triées en une liste | L'IA trie. Tu décides. |
-| Appel | Les trois vérifications cochées sur une seule fiche, 3 secondes minimum | Enregistre |
+| Appel | Les trois vérifications cochées sur une seule fiche, 3 secondes minimum | Envoie-la |
 | Boucle | Le colis se vide, la boutique se démonte, retour exact à la première image | Aucun |
 
 ## Légende TikTok
