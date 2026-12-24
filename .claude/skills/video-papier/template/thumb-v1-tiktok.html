@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature TikTok · vendre des sites</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* La grille du profil TikTok ne montre que y 240 à 1680 environ : titre, sujet et visage tiennent dedans. */
+  /* Concept (11/11/2026) : affiche « AVIS DE RECHERCHE » — recherché : un site internet */
+  :root { --encre:#141414; --gris:#6B675F; --rouge:#E0402A; --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; -webkit-font-smoothing:antialiased; color:var(--encre);
+    background-color:#DFF1E6; background-image:linear-gradient(#BFDCC9 3px, transparent 3px), linear-gradient(90deg, #BFDCC9 3px, transparent 3px); background-size:64px 64px; }
+  .it { font-family:"Instrument Serif", serif; font-style:italic; font-weight:400; color:var(--rouge); }
+  .tag { position:absolute; left:60px; right:120px; top:270px; text-align:center; font:600 38px/1 var(--mono); letter-spacing:.06em; color:var(--gris); }
+  .t1 { position:absolute; left:60px; right:120px; top:325px; text-align:center; font-weight:800; font-size:112px; letter-spacing:-0.055em; line-height:1; }
+  .t2 { position:absolute; left:60px; right:120px; top:440px; text-align:center; font-size:118px; line-height:1; }
+  #poster { position:absolute; left:90px; top:585px; width:680px; height:625px; transform:rotate(-3deg); background:#F6E7C1; border:8px solid var(--encre); border-radius:10px; box-shadow:22px 16px 0 rgba(20,20,20,.2);
+    background-image:radial-gradient(rgba(140,100,40,.18) 2px, transparent 2.6px); background-size:22px 22px; text-align:center; }
+  #poster .pin { position:absolute; top:-26px; width:44px; height:44px; border-radius:50%; background:var(--rouge); border:6px solid var(--encre); }
+  #poster h4 { margin:36px 0 0; font:800 86px/1 "Inter"; letter-spacing:.02em; }
+  #poster .sub { margin-top:10px; font:800 34px/1 var(--mono); letter-spacing:.2em; color:#7A5A2A; }
+  #poster .frame { margin:22px auto 0; width:400px; height:290px; border:7px solid var(--encre); background:#fff; display:flex; align-items:center; justify-content:center; }
+  #poster .frame img { width:290px; }
+  #poster .want { margin-top:18px; font:800 48px/1.05 "Inter"; letter-spacing:-0.03em; }
+  #poster .want span { color:var(--rouge); }
+  #reward { position:absolute; left:60px; top:1300px; transform:rotate(-10deg); border:10px solid var(--rouge); border-radius:18px; padding:12px 26px; background:#fff; color:var(--rouge); font:800 52px/1 "Inter"; letter-spacing:.03em; }
+  #perso { position:absolute; left:400px; top:950px; width:930px; transform:rotate(-7deg); transform-origin:50% 100%; }
+</style>
+</head>
+<body>
+<div id="t">
+  <div class="tag">// vendre des sites</div>
+  <div class="t1">Le business que</div>
+  <div class="t2 it">personne ne voit.</div>
+  <div id="poster"><div class="pin" style="left:40px"></div><div class="pin" style="right:40px"></div>
+    <h4>RECHERCHÉ</h4><div class="sub">· AVIS DE RECHERCHE ·</div>
+    <div class="frame"><img src="B%20Roll/restaurant.png" alt="" /></div>
+    <div class="want">un <span>site internet</span><br>pour ce restaurant</div>
+  </div>
+  <div id="reward">TON 1er CLIENT</div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+</div>
+</body>
+</html>
