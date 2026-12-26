@@ -1,5 +1,5 @@
 # Notes : rétrofacturation sur Shopify
-Script validé le 24 décembre. v1 validée le 24 décembre. Miniature et légende à faire, publication en attente.
+Script validé le 24 décembre. v1 validée le 24 décembre. Miniature et légende faites, vidéo envoyée en brouillon TikTok le 26 décembre.
 
 ## Sources (aide officielle de Shopify, lue dans des résumés de recherche, pages non ouvertes)
 - Somme et frais retirés dès l'ouverture, réponse sous 7 à 21 jours, remboursement impossible une fois le litige ouvert, somme et frais rendus si le litige est gagné : https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process
