@@ -17,3 +17,4 @@ Script lu par la voix de l'utilisateur (64,6 s, 203 mots sur 203 calés). v1 val
 - Décors : papier (accroche, fin) ; sombre (ruelle, fausse promesse : danger) ; vert (les quatre réglages : méthode) ; bureau (test du soir).
 - Page fictive, sans logo Shopify. Chiffres inventés marqués « exemple » : 40 €, 5 € et 12 € de livraison, 18 jours, 312 visites.
 - Miniature retenue par l'utilisateur le 26 décembre : la violette, `miniature-v2-tiktok.png`.
+- Vidéo transférée en brouillon TikTok le 27 décembre (heure UTC).
