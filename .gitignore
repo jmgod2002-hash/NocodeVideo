@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+projets/*/sortie/
+# dépôt public : ne pas publier la voix ni la vidéo de ce projet (à retirer si le dépôt passe en privé)
+projets/2026-12-24_ia-fournisseur/Audio/voix-final.mp3
+SORTIES/2026-12-24_ia-fournisseur/*.mp4
+projets/2026-12-24_retrofacturation/Audio/voix-final.mp3
+SORTIES/2026-12-24_retrofacturation/*.mp4
+projets/2026-12-24_page-de-paiement/Audio/voix-final.mp3
+SORTIES/2026-12-24_page-de-paiement/*.mp4

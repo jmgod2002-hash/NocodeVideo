@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature v3 · zéro vente</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; font-weight:800; letter-spacing:-0.055em; color:#141414; background-color:#F29C6B; background-image:radial-gradient(rgba(20,20,20,.12) 4px, transparent 4.8px); background-size:40px 40px; }
+  #t > * { position:absolute; }
+  .lid { box-sizing:border-box; background:#141414; border-radius:46px 46px 14px 14px; box-shadow:0 0 0 9px #CFC9BE, 0 0 0 19px #141414; }
+  .ecr { position:absolute; inset:28px 26px 16px; border-radius:20px 20px 6px 6px; background:#fff; overflow:hidden; }
+  .base { height:58px; box-sizing:border-box; background:#CFC9BE; border:10px solid #141414; border-radius:10px 10px 46px 46px; }
+  /* Concept v3 : des visites, aucune vente. */
+  .t1 { left:0; right:0; top:276px; text-align:center; font-size:148px; line-height:1; white-space:nowrap; }
+  .z { position:absolute; left:0; right:0; top:18px; text-align:center; font-size:400px; line-height:1; color:#E0402A; letter-spacing:-0.07em; white-space:nowrap; } .z span { font-size:210px; color:#141414; margin-left:34px; letter-spacing:-0.06em; }
+  #perso { left:40px; top:880px; width:1010px; z-index:3; }
+</style>
+</head>
+<body>
+<div id="t"><svg width="0" height="0" style="position:absolute"><defs><symbol id="i-shoe" viewBox="0 0 120 120"><path d="M10 88 L10 50 Q28 54 42 40 L56 56 Q82 62 104 68 Q112 72 112 82 L112 92 L10 92 Z" fill="#E0402A" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M10 80 L112 80" stroke="currentColor" stroke-width="6"/><path d="M50 54 L44 62 M60 60 L54 68" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol></defs></svg>
+  <div class="t1">Des visites…</div>
+  <div class="lid" style="left:60px;top:482px;width:960px;height:500px"><div class="ecr"><div class="z">0<span>vente</span></div></div></div>
+  <div class="base" style="left:10px;top:986px;width:1060px"></div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+</div>
+</body>
+</html>
