@@ -1,5 +1,5 @@
 # Notes : le prix appât (portion moyenne)
-Script validé le 27 décembre. Deux prises de voix générées avec ElevenLabs (Claudio Voice, eleven_v4) : 67,9 s et 70,0 s. Prise 2 choisie par l'utilisateur (215 mots sur 215 calés). v1 en attente de validation.
+Script validé le 27 décembre. Deux prises de voix générées avec ElevenLabs (Claudio Voice, eleven_v4) : 67,9 s et 70,0 s. Prise 2 choisie par l'utilisateur (215 mots sur 215 calés). v1 validée le 27 décembre.
 
 ## Origine
 - Transcription d'une vidéo d'un autre créateur (environ 4 min, pop-corn au cinéma), envoyée par l'utilisateur. Idée reprise, texte et exemples réécrits.
