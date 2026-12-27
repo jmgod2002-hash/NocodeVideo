@@ -10,3 +10,4 @@
 - Tenues : sweat moutarde (#D59A2E), puis veste bleu canard (#1F6F78) à partir de la niche 3, retour au sweat pour la fin.
 - Décors : papier (armoire, accroche, fin), sombre (pièges), bureau (tapis, chaise, assis-debout), vert (méthode et chiffres).
 - À l'écran, les chiffres d'affaires portent la mention « estimation ».
+- v1 validée le 27 décembre.
