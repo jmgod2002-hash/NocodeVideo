@@ -14,3 +14,7 @@
 - Partir du projet `projets/2026-12-27_cinq-niches-2027` (branche `claude/optimistic-cray-vicasr`).
 - Historique des vidéos : `projets/historique.md`, même branche.
 - Logos d'origine dans `Rush/`.
+
+## Personnage
+- Studio v6 demandé par l'utilisateur. Le dessin du dépôt (`scripts/personnage.svg`) est identique à celui du studio v6 du dépôt ; la copie du disque D: de l'utilisateur n'a pas pu être comparée.
+- Tenue proposée : chemise corail (#E2725B), casque au cou, barbe et moustache, sans lunettes. À confirmer.
