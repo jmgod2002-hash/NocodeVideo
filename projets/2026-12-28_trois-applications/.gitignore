@@ -1,0 +1,4 @@
+sortie/
+Audio/*.mp3
+node_modules/
+__pycache__/

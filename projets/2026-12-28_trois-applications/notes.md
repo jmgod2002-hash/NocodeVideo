@@ -19,3 +19,11 @@
 - `scripts/personnage.svg` vient du fichier `personnage-v6.html` envoyé par l'utilisateur le 28 décembre (« Personnage papier v6 ») : lunettes de vue en bois, ombrages, corps entier. Il remplace l'ancien dessin des vidéos, qui est différent.
 - Testé dans le moteur de `cinq-niches-2027` : bouche, regard, bras et tenues fonctionnent. Dans la page vidéo, mettre `viewBox="0 0 600 780"` pour garder le même cadrage ; le corps entier demande `0 45 600 1365`.
 - Tenue proposée : chemise corail (#E2725B), lunettes de vue. À confirmer. Pas de casque au cou : bras levé, la manche le coupe.
+
+## v1 (28/12/2026)
+- Voix : ElevenLabs v4, voix clonée habituelle, une seule prise, 72,6 s. Réécoute automatique : tous les mots du script y sont. « Higgsfield » écrit `/ˈhiɡsfild/` pour la voix ; il sonne « igsfild ».
+- Temps des mots : transcription ElevenLabs, puis `align.py` (223 mots sur 223).
+- Tenue : chemise corail du début à la fin.
+- Décors : papier (accroche, Higgsfield, fin), vert (Trendtrack, étapes), bureau (Claude), sombre (prix).
+- Scène signature : un logiciel de montage qui travaille seul, avec une case « Monteur » vide (« ? »). Le logo Claude s'y pose sur « c'est lui ». La case est de nouveau vide pour la boucle.
+- Prix affichés « environ », ticket daté décembre 2026. Trendtrack et Higgsfield : à vérifier sur leurs sites avant de publier.
