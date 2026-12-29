@@ -22,3 +22,19 @@ Demande : une vidéo comme « Dropshipping et formation », sur la façon de tro
 ## Script, à valider
 - Pub au milieu. Boucle : « toute ta boutique, c'est… » s'enchaîne sur « Un seul produit, un seul fournisseur. »
 - La gourde pour chien est un exemple : à marquer « exemple ».
+
+## Version 2 du script (demandée : AutoDS, DSers ou autres au lieu d'AliExpress, avec conseil selon l'efficacité et le prix), à valider
+Prix relevés le 29/12/2026 dans des comparatifs, pas sur les sites officiels : à revérifier juste avant de publier, et afficher « prix : décembre 2026 ».
+
+| Outil | Prix de départ | Type | Pour qui |
+|---|---|---|---|
+| CJ Dropshipping | 0 $ (5 recherches de produit par jour) | fournisseur, entrepôts en Chine et en Europe | débuter |
+| DSers | 0 $ (3 boutiques, 3 000 produits) ; puis 19,90 $ | appli qui passe les commandes chez des vendeurs AliExpress | comparer des vendeurs |
+| AutoDS | 26,90 $, ou 19,90 $ si payé à l'année ; commande automatique : 9,90 $ en plus | appli de suivi et d'automatisation | après les premières ventes |
+| Spocket | 39,99 $ | catalogue de vendeurs Europe et États-Unis | livraison rapide, plus cher |
+| BigBuy | environ 89 € et des frais d'entrée (une seule source) | grossiste européen | pas pour débuter |
+
+- DSers et AutoDS ne fabriquent et n'envoient rien : ce sont des applis. Ne pas les appeler « fournisseurs » à l'image.
+- « C'est mon choix » engage l'utilisateur : il doit avoir testé CJ, ou changer la phrase.
+- Prononciation à surveiller à la voix : CJ, DSers, AutoDS.
+- L'ancienne version est dans `script/version-1-aliexpress/`.
