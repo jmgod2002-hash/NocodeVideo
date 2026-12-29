@@ -55,3 +55,5 @@ Sujet 1 choisi. Chiffres publics relevés le 29 décembre 2026.
 - « exemple » affiché à 5 €, 25 €, sur le calcul des 20 € et sur la barre des frais. La barre finit sur « ? » : on ne promet pas de gain.
 - Source « Fevad 2025, voyages compris » affichée avec le chiffre des commandes.
 - La page se reconstruit avec `scripts/construire-page.py` (dessins dans `scripts/dess7.py` et `scripts/dess.py`).
+
+- v1 validée par l'utilisateur, miniature et légende faites.
