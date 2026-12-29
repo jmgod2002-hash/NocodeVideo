@@ -1,5 +1,5 @@
 # Notes : dropshipping avec pub de la formation au milieu
-Sujet à choisir par l'utilisateur. Chiffres publics relevés le 29 décembre 2026.
+Sujet 1 choisi. Chiffres publics relevés le 29 décembre 2026.
 
 ## Vidéos qui marchent
 | Vidéo | Vues | Enregistrements |
@@ -26,3 +26,9 @@ Sujet à choisir par l'utilisateur. Chiffres publics relevés le 29 décembre 20
 2. Le ticket de caisse 2027, avec les vrais frais.
 3. Même produit, même budget, deux résultats.
 4. Vendre sans stock (script déjà écrit), avec la pub ajoutée.
+
+## Script écrit (sujet 1), à valider
+- Pub à peu près au milieu, juste avant l'étape trois (le prix).
+- 7 €, 25 € et 18 € sont inventés : à marquer « exemple » à l'image.
+- Formation : 27 modules et 4 appels, d'après la page de la boutique.
+- Boucle : « montre-lui… » s'enchaîne sur « Le dropshipping, version débutant. »
