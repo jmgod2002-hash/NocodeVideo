@@ -23,3 +23,7 @@ Demande : une vidéo qui souhaite la bonne année 2027 et annonce les nouveaux p
 
 ## Boucle
 « Alors, à lui, et à toi… » s'enchaîne sur « Bonne année deux mille vingt-sept ! »
+
+## Voix (Claudio Voice, eleven_v4)
+- Prise 1 : 63,0 s. Prise 2 : 60,7 s. Les 202 mots se calent sur les deux. À choisir par l'utilisateur (`Audio/`, non versionné).
+- L'utilisateur s'est engagé sur la boutique en public (réponse « Oui, fais la voix »).
