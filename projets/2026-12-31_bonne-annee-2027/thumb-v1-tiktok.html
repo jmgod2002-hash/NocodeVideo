@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature · bonne année 2027</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* Concept (29/12/2026) : le projet annoncé, et les trois compteurs à zéro de la vidéo. Fond rouge, personnage au centre, bras croisés. Titre et visage entre y 240 et 1680. */
+  html, body { margin:0; background:#E0402A; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; font-weight:800; letter-spacing:-0.055em; color:#fff; background-color:#E0402A; background-image:radial-gradient(#C93520 4px, transparent 4.8px); background-size:40px 40px; }
+  #t > * { position:absolute; }
+  .t1 { left:0; right:0; text-align:center; top:264px; font-size:126px; line-height:1; white-space:nowrap; }
+  .t2 { left:50%; top:412px; background:#fff; color:#E0402A; border:10px solid #141414; border-radius:32px; padding:0 48px 26px 40px; font-size:200px; line-height:1.1; white-space:nowrap; transform:translateX(-50%) rotate(-2deg); z-index:5; }
+  .c { top:712px; width:290px; height:350px; box-sizing:border-box; background:#fff; border:10px solid #141414; border-radius:34px; color:#141414; text-align:center; box-shadow:12px 12px 0 rgba(20,20,20,.28); z-index:1; }
+  .c b { display:block; font-size:250px; line-height:236px; } .c span { position:absolute; left:0; right:0; bottom:0; height:92px; line-height:78px; font-size:68px; border-top:10px solid #141414; border-radius:0 0 22px 22px; }
+  #perso { left:-25px; top:795px; width:1130px; z-index:2; filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 -9px 0 #fff); }
+</style>
+</head>
+<body>
+<div id="t">
+  <div class="t1">En 2027, je pars</div><div class="t2">de zéro</div>
+  <div class="c" style="left:70px;transform:rotate(-4deg)"><b>0</b><span style="background:#9BD9B0">produit</span></div>
+  <div class="c" style="left:395px"><b>0</b><span style="background:#7CC8F2">client</span></div>
+  <div class="c" style="left:720px;transform:rotate(4deg)"><b>0</b><span style="background:#F6C21C">vente</span></div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+</div>
+</body>
+</html>
