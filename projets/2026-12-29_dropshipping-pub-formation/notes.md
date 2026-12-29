@@ -32,3 +32,12 @@ Sujet 1 choisi. Chiffres publics relevés le 29 décembre 2026.
 - 7 €, 25 € et 18 € sont inventés : à marquer « exemple » à l'image.
 - Formation : 27 modules et 4 appels, d'après la page de la boutique.
 - Boucle : « montre-lui… » s'enchaîne sur « Le dropshipping, version débutant. »
+
+## Version 2 du script (demandée : « fait du genre » de la vidéo de @thenathannazareth), à valider
+- Modèle : https://www.tiktok.com/@thenathannazareth/video/7724477673229061384 ; 71 800 vues en un jour, 6,3 % d'enregistrements, 85 s.
+- On garde sa construction (promesse avec les amis, « ce n'est pas du trading », gros chiffre, l'intermédiaire, une histoire), pas ses phrases ni son exemple.
+- Images du modèle non vues : le réseau bloque les fichiers TikTok.
+- « Plus de cent commandes par seconde » : 3,2 milliards de transactions en 2025 (Fevad), soit environ 101 par seconde. Ce sont des transactions en ligne, voyages et services compris : ne pas dessiner que des colis.
+- 5 €, 25 € et 20 € sont inventés : à marquer « exemple ». Julie est inventée.
+- Boucle : « dis-lui… » s'enchaîne sur « Voilà comment toi et tes amis… ».
+- L'ancienne version (cinq étapes) est dans `script/version-1-etapes/`.
