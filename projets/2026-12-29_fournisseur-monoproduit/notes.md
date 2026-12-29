@@ -38,3 +38,8 @@ Prix relevés le 29/12/2026 dans des comparatifs, pas sur les sites officiels : 
 - « C'est mon choix » engage l'utilisateur : il doit avoir testé CJ, ou changer la phrase.
 - Prononciation à surveiller à la voix : CJ, DSers, AutoDS.
 - L'ancienne version est dans `script/version-1-aliexpress/`.
+
+## Voix (script version 2 validé le 29/12/2026)
+- Claudio Voice, eleven_v4, deux prises : 67,8 s et 67,0 s (1 450 crédits en tout). Fichiers locaux, hors du dépôt.
+- Noms écrits pour la voix : « C.J. Dropshipping », « Di-Seurs », « Auto D.S. ». À l'écran : CJ Dropshipping, DSers, AutoDS.
+- Aucun mot sauté d'après le calage. Prononciation des noms à valider à l'oreille.
