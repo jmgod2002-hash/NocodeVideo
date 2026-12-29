@@ -47,4 +47,11 @@ Sujet 1 choisi. Chiffres publics relevés le 29 décembre 2026.
 - Ouverture demandée : les quatre photos de l'utilisateur (sac, avion, voiture, billets) sur « Voilà comment toi et tes amis… ». Texte à l'image : « Ton 1er argent en ligne en 2027 ».
 - La voiture et les billets reviennent en noir et blanc, tamponnés « PAS EN 1 SEMAINE », sur « tu ne seras pas riche en une semaine » : l'image ne promet pas de richesse.
 - Photos d'auteurs inconnus, marques visibles : gardées hors du dépôt public (`photos/` dans .gitignore).
-- `index.html` ne contient que les dix premières secondes et la fin en boucle ; le reste se construit après le choix de la prise.
+
+
+## Vidéo v1
+- Prise 1 utilisée : l'utilisateur a demandé la version complète sans nommer de prise, et l'essai était calé sur la 1.
+- Pub de 31,7 à 41 s : décor bureau et tenue différente, pour qu'on la reconnaisse. Profil avec « lien dans ma bio », 27 modules, 4 appels, guide gratuit.
+- « exemple » affiché à 5 €, 25 €, sur le calcul des 20 € et sur la barre des frais. La barre finit sur « ? » : on ne promet pas de gain.
+- Source « Fevad 2025, voyages compris » affichée avec le chiffre des commandes.
+- La page se reconstruit avec `scripts/construire-page.py` (dessins dans `scripts/dess7.py` et `scripts/dess.py`).
