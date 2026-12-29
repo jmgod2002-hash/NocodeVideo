@@ -43,3 +43,11 @@ Prix relevés le 29/12/2026 dans des comparatifs, pas sur les sites officiels : 
 - Claudio Voice, eleven_v4, deux prises : 67,8 s et 67,0 s (1 450 crédits en tout). Fichiers locaux, hors du dépôt.
 - Noms écrits pour la voix : « C.J. Dropshipping », « Di-Seurs », « Auto D.S. ». À l'écran : CJ Dropshipping, DSers, AutoDS.
 - Aucun mot sauté d'après le calage. Prononciation des noms à valider à l'oreille.
+
+## Vidéo v1
+- Prise 2 gardée par l'utilisateur.
+- Ouverture : la photo du sac et des cartons, avec la gourde. La Porsche, l'avion et les billets ne sont pas repris : sans rapport avec le sujet.
+- Scène signature : trois étiquettes de prix en escalier (0 €, 0 €, 27 $).
+- « exemple » affiché sur la gourde et sur les prix des trois vendeurs ; « prix de décembre 2026 » sur chaque prix d'outil ; « source : economie.gouv.fr, hors TVA » sur les taxes.
+- Pub de 35,5 à 41,4 s : décor bureau et tenue différente.
+- La page se reconstruit avec `scripts/construire-page.py` (dessins dans `scripts/dess8.py`), à partir de la page du projet « dropshipping-pub-formation ».
