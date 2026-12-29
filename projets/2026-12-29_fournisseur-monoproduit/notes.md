@@ -51,3 +51,4 @@ Prix relevés le 29/12/2026 dans des comparatifs, pas sur les sites officiels : 
 - « exemple » affiché sur la gourde et sur les prix des trois vendeurs ; « prix de décembre 2026 » sur chaque prix d'outil ; « source : economie.gouv.fr, hors TVA » sur les taxes.
 - Pub de 35,5 à 41,4 s : décor bureau et tenue différente.
 - La page se reconstruit avec `scripts/construire-page.py` (dessins dans `scripts/dess8.py`), à partir de la page du projet « dropshipping-pub-formation ».
+- v1 validée par l’utilisateur, miniature et légende faites.

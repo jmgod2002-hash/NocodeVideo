@@ -26,7 +26,7 @@ const EXPR = process.argv[2] || "surpris", POSE = process.argv[3] || "pointe", V
     if ($("scene")) Object.assign($("scene").style, { filter: "none", clipPath: "none", visibility: "visible", opacity: "1" });
     $("cam").style.transform = "none"; Object.assign($("persoW").style, { transform: "none", filter: "none" });
     ["whip", "persoFlip", "persoPop"].forEach((id) => $(id) && ($(id).style.transform = "none"));
-    const p = $("perso"); if (tt !== 0.5) { expr = p.getAttribute("data-expr"); pose = p.getAttribute("data-pose"); } p.setAttribute("data-expr", expr); p.setAttribute("data-pose", pose); p.setAttribute("data-talk", "0"); p.setAttribute("data-parle", "oui");
+    const p = $("perso"); if (tt !== 0.5) { expr = p.getAttribute("data-expr"); pose = p.getAttribute("data-pose"); } p.setAttribute("data-expr", expr); p.setAttribute("data-pose", pose); p.setAttribute("data-talk", "0"); p.setAttribute("data-parle", "oui"); p.setAttribute("data-trame", "non"); // fond noir : sans l'ombre à points, qui salit le contour blanc
     // le jeu d'acteur a posé ses réglages sur chaque pièce : on les enlève, sinon les yeux gardent l'expression de la vidéo
     p.querySelectorAll(".tete, .vz, .nez, .coiffe, .or-g, .or-d, .barbe-g, .barbe-fonce, .oeil, .pup, .ph, .pb, .sc, .bouche").forEach((e) => ["transform", "translate", "rotate", "scale"].forEach((k) => (e.style[k] = "")));
     p.querySelectorAll(".extra").forEach((e) => (e.style.opacity = "1"));

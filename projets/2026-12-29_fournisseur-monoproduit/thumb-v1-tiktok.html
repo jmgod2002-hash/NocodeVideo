@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature · fournisseur et monoproduit</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* Concept (29/12/2026) : la question du public, et une étiquette « 0 € par mois » pendue devant lui. Fond noir, personnage découpé comme un autocollant. Titre et visage entre y 240 et 1680. */
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; font-weight:800; letter-spacing:-0.055em; color:#fff; background-color:#1B1A18; background-image:radial-gradient(#34312D 4px, transparent 4.8px); background-size:40px 40px; }
+  #t > * { position:absolute; }
+  .t1 { left:62px; top:262px; font-size:136px; line-height:1; white-space:nowrap; }
+  .t2 { left:56px; top:428px; background:#E0402A; color:#fff; border:10px solid #fff; border-radius:32px; padding:0 36px 24px 30px; font-size:156px; line-height:1.16; white-space:nowrap; transform:rotate(-2deg); z-index:5; }
+  #perso { left:-262px; top:800px; width:1150px; z-index:2; filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 -9px 0 #fff); }
+  #et { left:600px; top:690px; width:430px; height:620px; z-index:3; transform:rotate(7deg); transform-origin:50% 0; }
+  #et svg { position:absolute; left:0; top:0; overflow:visible; }
+  #et div { position:absolute; left:0; right:0; text-align:center; color:#141414; line-height:1; }
+</style>
+</head>
+<body>
+<div id="t">
+  <div class="t1">Où trouver ton</div><div class="t2">fournisseur</div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+  <div id="et"><svg width="430" height="620" viewBox="0 0 430 620"><path d="M215 -110 V110" stroke="#fff" stroke-width="12"/><path d="M130 24 H300 L418 158 V576 Q418 608 386 608 H44 Q12 608 12 576 V158 Z" fill="#F6C21C" stroke="#141414" stroke-width="12" stroke-linejoin="round"/><circle cx="215" cy="108" r="28" fill="#1B1A18" stroke="#141414" stroke-width="10"/><path d="M215 -110 V108" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>
+    <div style="top:212px;font-size:214px">0 €</div><div style="top:460px;font-size:86px">par mois</div></div>
+</div>
+</body>
+</html>
