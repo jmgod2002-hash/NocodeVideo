@@ -12,3 +12,7 @@ projets/2026-12-27_prix-appat/Audio/*.mp3
 SORTIES/2026-12-27_prix-appat/*.mp4
 projets/2026-12-27_cinq-niches-2027/Audio/*.mp3
 SORTIES/2026-12-27_cinq-niches-2027/*.mp4
+projets/2026-12-29_dropshipping-pub-formation/Audio/*.mp3
+SORTIES/2026-12-29_dropshipping-pub-formation/*.mp4
+# photos envoyées par l'utilisateur, auteurs inconnus : ne pas les publier dans le dépôt public
+projets/2026-12-29_dropshipping-pub-formation/photos/

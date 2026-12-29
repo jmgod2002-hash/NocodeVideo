@@ -41,3 +41,10 @@ Sujet 1 choisi. Chiffres publics relevés le 29 décembre 2026.
 - 5 €, 25 € et 20 € sont inventés : à marquer « exemple ». Julie est inventée.
 - Boucle : « dis-lui… » s'enchaîne sur « Voilà comment toi et tes amis… ».
 - L'ancienne version (cinq étapes) est dans `script/version-1-etapes/`.
+
+## Script v2 validé, voix générée
+- Voix « Claudio Voice », eleven_v4, deux prises (63,9 s et 63,3 s). Choix de la prise en attente ; l'essai utilise la prise 1.
+- Ouverture demandée : les quatre photos de l'utilisateur (sac, avion, voiture, billets) sur « Voilà comment toi et tes amis… ». Texte à l'image : « Ton 1er argent en ligne en 2027 ».
+- La voiture et les billets reviennent en noir et blanc, tamponnés « PAS EN 1 SEMAINE », sur « tu ne seras pas riche en une semaine » : l'image ne promet pas de richesse.
+- Photos d'auteurs inconnus, marques visibles : gardées hors du dépôt public (`photos/` dans .gitignore).
+- `index.html` ne contient que les dix premières secondes et la fin en boucle ; le reste se construit après le choix de la prise.
