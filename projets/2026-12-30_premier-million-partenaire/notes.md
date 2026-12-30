@@ -31,3 +31,9 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 - Demande : ne plus parler d'ariary, seulement d'euros.
 - « Reste jusqu'à la fin » annonce maintenant un premier objectif : deux cents euros de ventes. Un million d'euros ne peut pas être présenté comme un but réaliste pour un débutant.
 - Les notes plus haut sur l'ariary ne concernent que les versions 1 et 2.
+
+## Version 4 (partenariat sur le projet)
+- Demande : ne plus parler d'affiliation ni de Chariow. Partenaire = développer ensemble le projet e-commerce de la personne, avec des critères et un tri des demandes.
+- Réponse par commentaire « partenaire » ou par le lien « partenaires » en bio (lien à créer).
+- La formation gratuite n'est plus dans le script. La phrase « toutes les conditions avant de commencer » doit être tenue dans le premier message.
+- Les notes plus haut sur l'affiliation ne concernent que les versions 1 à 3.
