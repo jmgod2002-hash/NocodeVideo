@@ -33,3 +33,7 @@ Script, voix (prise 1) et vidéo v1 validés. Miniature v1 et légende envoyées
 - La dernière image est la même que la première, sans texte.
 - Contrôles : 1080 × 1920, 60 images par seconde, −14,5 LUFS, crête −1,4 dB, aucune image figée, première et dernière images identiques à l’œil (écart 0,4 sur 255).
 - Miniature : `node scripts/miniature.js v1 wow repos` (détoure le personnage, photographie l'étagère 3D vide, puis `thumb-v1-tiktok.html`).
+
+## Vidéo v2 et miniature v2 (30 décembre) : à publier, à la place des v1
+- Défaut de la v1 : les sourcils du personnage étaient invisibles. Cause : les scènes et les sourcils avaient le même nom de classe (`.sc`). Corrigé dans `page/film.css` (`.sc[data-s]`).
+- Contrôles v2 : 66,4 s, 60 images par seconde, −14,5 LUFS, crête −1,4 dB, aucune image figée, boucle bonne.
