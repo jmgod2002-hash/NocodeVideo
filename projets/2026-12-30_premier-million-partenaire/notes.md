@@ -43,3 +43,6 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 - L'étude citée change : décider où, quand et comment agir (Gollwitzer et Sheeran, 2006), à la place de l'étude sur la baisse d'énergie.
 - Les trois freins deviennent trois clés. « Rien n'est garanti » devient « tes résultats dépendent de ton travail, de ton budget et de ton marché ».
 - Boucle : « quand une vidéo te dira… » s'enchaîne sur « Tu seras millionnaire en deux mille vingt-sept. »
+
+## Voix (Claudio Voice, eleven_v4)
+- Script version 5 validé. Prise 1 : 97,6 s. Prise 2 : 97,2 s. Les 300 mots se calent sur les deux. À choisir par l'utilisateur (`Audio/`, non versionné).
