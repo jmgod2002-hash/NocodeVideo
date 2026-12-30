@@ -29,8 +29,8 @@
 html, body { margin:0; background:#000; }
 #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--creme); color:var(--encre); font-family:"Inter", sans-serif; -webkit-font-smoothing:antialiased; }
 #cam { position:absolute; inset:0; }
-.sc { position:absolute; inset:0; visibility:hidden; transform-origin:540px 960px; }
-.sc > * { position:absolute; }
+.sc[data-s] { position:absolute; inset:0; visibility:hidden; transform-origin:540px 960px; }
+.sc[data-s] > * { position:absolute; }
 .fd { inset:0; }
 .t { left:0; right:0; font-size:108px; line-height:1; font-weight:300; letter-spacing:-.05em; white-space:nowrap; display:flex; justify-content:center; }
 .t span { display:inline-block; margin:0 .125em; } .g { font-weight:800; } .r { color:var(--rouge); } .f-rouge .r { color:#fff; } .f-noir .r, .f-nuit .r { color:#FF362F; }
