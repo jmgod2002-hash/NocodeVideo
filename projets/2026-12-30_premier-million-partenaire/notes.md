@@ -54,3 +54,4 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 - « On investit ensemble » : l'image montre une idée (toi) et du temps (moi), sans argent, tant que l'apport réel n'est pas confirmé.
 - Les « 200 € de ventes » portent la mention « exemple ».
 - À faire avant la publication : lien « partenaires » dans la bio.
+- Défaut corrigé avant livraison : huit objets commençaient à sortir avant la fin de leur entrée, et deux restaient à l'écran. Les planches image par image ne le montrent pas : il faut un aperçu joué dans l'ordre (`render.js --mute --fps 5`).
