@@ -31,3 +31,4 @@ Script et voix (prise 1) validés. Vidéo v1 à valider.
 - 66,4 secondes, 30 scènes, une image nouvelle toutes les 2 secondes environ. Le personnage est là au début, au parcours, au « secret », au service client, à « une pour toi » et à la fin.
 - « exemple » affiché avec les 8 €, 25 € et 17 €. Les messages de Marc (« Où est mon colis ? », « Il arrive jeudi ! ») sont inventés pour l'histoire.
 - La dernière image est la même que la première, sans texte.
+- Contrôles : 1080 × 1920, 60 images par seconde, −14,5 LUFS, crête −1,4 dB, aucune image figée, première et dernière images identiques à l’œil (écart 0,4 sur 255).
