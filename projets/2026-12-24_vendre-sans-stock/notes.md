@@ -1,5 +1,5 @@
 # Notes : vendre sans stock
-Script et voix (prise 1) validés. Vidéo v1 à valider.
+Script, voix (prise 1) et vidéo v1 validés. Miniature v1 et légende envoyées le 30 décembre.
 
 ## Pourquoi ce sujet
 - « Vendre un produit sans l'avoir chez toi » (28 octobre) : 104 903 vues, 5,7 % d'enregistrements, meilleure vidéo du compte.
@@ -32,3 +32,4 @@ Script et voix (prise 1) validés. Vidéo v1 à valider.
 - « exemple » affiché avec les 8 €, 25 € et 17 €. Les messages de Marc (« Où est mon colis ? », « Il arrive jeudi ! ») sont inventés pour l'histoire.
 - La dernière image est la même que la première, sans texte.
 - Contrôles : 1080 × 1920, 60 images par seconde, −14,5 LUFS, crête −1,4 dB, aucune image figée, première et dernière images identiques à l’œil (écart 0,4 sur 255).
+- Miniature : `node scripts/miniature.js v1 wow repos` (détoure le personnage, photographie l'étagère 3D vide, puis `thumb-v1-tiktok.html`).
