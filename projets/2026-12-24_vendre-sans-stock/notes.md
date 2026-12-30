@@ -1,5 +1,5 @@
 # Notes : vendre sans stock
-Script à valider.
+Script et voix (prise 1) validés. Vidéo v1 à valider.
 
 ## Pourquoi ce sujet
 - « Vendre un produit sans l'avoir chez toi » (28 octobre) : 104 903 vues, 5,7 % d'enregistrements, meilleure vidéo du compte.
@@ -19,8 +19,15 @@ Script à valider.
 - Voix : « Claudio Voice », modèle v4, deux prises (66,1 s et 65,6 s), 30 décembre. **Prise 1 gardée.**
 
 ## Moteur « rouge, noir et blanc » (nouveau, réutilisable)
-- `page/film.html` (fonds et textes, un mot = un repère `data-m`), `page/film.css`, `page/film.js` (passages, objets, sons), `page/scene3d.js` (objets 3D : corde à sauter, téléphone, pièces, étagère et cartons), `page/perso.*` (personnage repris du style papier, en noir et blanc).
-- Assembler : `python3 scripts/construire-page.py` ; après un changement d'objet 3D : `python3 scripts/construire-page.py --3d DOSSIER` (DOSSIER contient `node_modules` : `npm i three@0.188.0 esbuild`).
-- Passages : `glisse` (vers la gauche), `monte` (vers le haut), `rond` (tout est aspiré, puis un rond rouge s'ouvre). Flou de vitesse pendant le passage.
-- Filmer un morceau : `node scripts/render.js --from 0 --to 6.72 --out essai.mp4`. Environ 6 à 7 images par seconde, donc 10 minutes pour la vidéo entière.
-- Essai des premières secondes (0 à 6,7 s, jusqu'à « vendre sans stock ») envoyé le 30 décembre, à valider avant la suite.
+- `scripts/construire-page.py` : la liste des scènes, les passages et tous les textes (un mot = un mot de la voix, calé tout seul). `page/film.css`, `page/film.js` (mouvements, écrans, sons, jeu du personnage), `page/scene3d.js` (24 objets 3D), `page/perso.*` (personnage repris du style papier, en noir et blanc).
+- Assembler : `python3 scripts/construire-page.py` ; après un changement d'objet 3D : `python3 scripts/construire-page.py --3d DOSSIER` (DOSSIER contient `node_modules` : `npm i three@0.188.0 esbuild topojson-client d3-geo world-atlas`).
+- `page/chiffres.json` : contours des chiffres 1, 2, 3 de la police Inter 800 (licence OFL), pour les chiffres en 3D.
+- Passages : `glisse` (vers la gauche), `monte` (vers le haut), `zoom` (vers les chiffres 1, 2, 3), `rond` (tout est aspiré, puis un rond rouge s'ouvre). Flou de vitesse pendant le passage.
+- Planches rapides : `node scripts/planches.js nom=t1,t2,t3` → `sortie/planches/nom.jpg` (12 images en 10 secondes environ, plusieurs planches en même temps).
+- Film entier : `node scripts/render.js --out vendre-sans-stock-v1.mp4` (10 minutes environ).
+- Un objet qui attend son entrée doit avoir une taille de 0, sinon il dépasse en bas de l'image ou apparaît dans la scène d'avant pendant un passage.
+
+## Vidéo v1 (30 décembre)
+- 66,4 secondes, 30 scènes, une image nouvelle toutes les 2 secondes environ. Le personnage est là au début, au parcours, au « secret », au service client, à « une pour toi » et à la fin.
+- « exemple » affiché avec les 8 €, 25 € et 17 €. Les messages de Marc (« Où est mon colis ? », « Il arrive jeudi ! ») sont inventés pour l'histoire.
+- La dernière image est la même que la première, sans texte.
