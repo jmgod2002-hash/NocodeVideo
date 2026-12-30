@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature · rétrofacturation</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* Concept (26/12/2026) : le billet déjà gagné repart vers la banque, tiré par un élastique. Titre et visage entre y 240 et 1680. */
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; font-weight:800; letter-spacing:-0.055em; color:#141414; background-color:#F7B3C2; background-image:radial-gradient(rgba(20,20,20,.12) 4px, transparent 4.8px); background-size:40px 40px; }
+  #t > * { position:absolute; }
+  .t1 { left:0; right:0; top:246px; text-align:center; font-size:158px; line-height:1; white-space:nowrap; }
+  .t2 { left:0; right:0; top:450px; text-align:center; font-size:166px; line-height:1; white-space:nowrap; }
+  .t2 span { display:inline-block; background:#E0402A; color:#fff; border:10px solid #141414; border-radius:30px; padding:0 44px 20px 34px; transform:rotate(-2deg); }
+  #bq { left:36px; top:716px; width:350px; height:350px; z-index:3; }
+  #el { left:0; top:0; z-index:2; }
+  #bil { left:590px; top:770px; width:420px; height:224px; box-sizing:border-box; background:#9BD9B0; border:11px solid #141414; border-radius:26px; transform:rotate(9deg); font-size:138px; line-height:192px; text-align:center; z-index:4; box-shadow:16px 13px 0 rgba(20,20,20,.2); }
+  #perso { left:-10px; top:905px; width:1100px; z-index:5; }
+</style>
+</head>
+<body>
+<div id="t">
+  <div class="t1">Déjà payé…</div>
+  <div class="t2"><span>et repris</span></div>
+  <svg id="el" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M340 900 L400 866 L440 930 L480 850 L520 916 L560 838 L612 872" stroke="#141414" stroke-width="34"/><path d="M340 900 L400 866 L440 930 L480 850 L520 916 L560 838 L612 872" stroke="#E0402A" stroke-width="15"/></svg>
+  <svg id="bq" viewBox="0 0 120 120"><path d="M8 44 L60 10 L112 44 Z" fill="#7CC8F2" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><rect x="14" y="44" width="92" height="12" fill="#fff" stroke="#141414" stroke-width="5"/><g fill="#CDEBFB" stroke="#141414" stroke-width="4.5"><rect x="20" y="56" width="14" height="42"/><rect x="86" y="56" width="14" height="42"/></g><rect x="42" y="60" width="36" height="38" rx="4" fill="#141414"/><rect x="8" y="98" width="104" height="13" fill="#fff" stroke="#141414" stroke-width="5"/><circle cx="60" cy="31" r="7" fill="#F6C21C" stroke="#141414" stroke-width="4"/></svg>
+  <div id="bil">40 €</div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+</div>
+</body>
+</html>

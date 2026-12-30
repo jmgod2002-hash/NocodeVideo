@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature · IA et fournisseur</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* Concept (24/12/2026) : le message que tout vendeur redoute. Titre et visage entre y 240 et 1680. */
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; color:#141414; background-color:#7CC8F2; background-image:radial-gradient(rgba(20,20,20,.12) 4px, transparent 4.8px); background-size:40px 40px; }
+  #b { position:absolute; left:70px; top:300px; width:880px; height:470px; box-sizing:border-box; border:11px solid #141414; border-radius:70px 70px 70px 14px; background:#fff; box-shadow:20px 16px 0 rgba(20,20,20,.22); padding:52px 0 0 60px; font-weight:800; font-size:160px; line-height:1.08; letter-spacing:-0.06em; white-space:nowrap; transform:rotate(-2deg); }
+  #b span { color:#E0402A; }
+  #n { position:absolute; left:868px; top:238px; width:150px; height:150px; box-sizing:border-box; border-radius:50%; background:#E0402A; border:11px solid #141414; color:#fff; font-weight:800; font-size:88px; display:flex; align-items:center; justify-content:center; }
+  #c { position:absolute; left:50px; top:880px; width:470px; transform:rotate(-7deg); }
+  #q { position:absolute; left:205px; top:745px; font-weight:800; font-size:250px; line-height:1; color:#E0402A; -webkit-text-stroke:30px #fff; paint-order:stroke fill; transform:rotate(-7deg); }
+  #perso { position:absolute; left:140px; top:850px; width:1180px; }
+</style>
+</head>
+<body>
+<div id="t">
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+  <svg id="c" viewBox="0 0 380 330"><path d="M20 90 L190 30 L360 90 L360 260 L190 322 L20 260 Z" fill="rgba(255,255,255,.45)" stroke="#141414" stroke-width="10" stroke-linejoin="round" stroke-dasharray="26 18"/><path d="M20 90 L190 150 L360 90 M190 150 L190 322" fill="none" stroke="#141414" stroke-width="10" stroke-linejoin="round" stroke-dasharray="26 18"/></svg>
+  <div id="b">Où est<br>mon <span>colis ?</span></div>
+  <div id="n">3</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Miniature · prix appât</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<style>
+  /* Concept (27/12/2026) : la portion moyenne pend au bout d'un hameçon. Titre et visage entre y 240 et 1680. */
+  html, body { margin:0; background:#000; }
+  #t { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter", sans-serif; font-weight:800; letter-spacing:-0.055em; color:#141414; background-color:#9BD9B0; background-image:radial-gradient(rgba(20,20,20,.12) 4px, transparent 4.8px); background-size:40px 40px; }
+  #t > * { position:absolute; }
+  .t1 { left:80px; top:246px; font-size:178px; line-height:1; white-space:nowrap; }
+  .t2 { left:330px; top:432px; background:#E0402A; color:#fff; border:10px solid #141414; border-radius:32px; padding:0 48px 26px 38px; font-size:216px; line-height:1.06; white-space:nowrap; transform:rotate(-3deg); box-shadow:16px 13px 0 rgba(20,20,20,.22); z-index:5; }
+  #cone { left:590px; top:930px; width:430px; height:620px; transform:rotate(6deg); z-index:3; } #cone svg { position:absolute; left:0; top:0; }
+  #px { position:absolute; left:92px; bottom:78px; background:#fff; border:11px solid #141414; border-radius:28px; font-size:140px; line-height:1; padding:12px 26px 22px; white-space:nowrap; }
+  #hk { left:0; top:0; z-index:4; }
+  #perso { left:-250px; top:800px; width:1100px; z-index:2; }
+</style>
+</head>
+<body>
+<div id="t">
+  <div class="t1">C'est un</div><div class="t2">piège</div>
+  <img id="perso" src="assets/thumb-perso.png" alt="" />
+  <div id="cone"><svg viewBox="0 0 240 346" width="430" height="620"><rect x="41" y="49" width="30" height="172" rx="5" fill="#FFD95A" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(-10.1 56 221)"/><rect x="75" y="39" width="30" height="183" rx="5" fill="#F6C21C" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(-0.3 90 221)"/><rect x="110" y="42" width="30" height="179" rx="5" fill="#FFD95A" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(0.6 125 221)"/><rect x="145" y="38" width="30" height="183" rx="5" fill="#F6C21C" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(1.4 160 221)"/><rect x="180" y="81" width="30" height="140" rx="5" fill="#FFD95A" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(11.3 195 221)"/><rect x="23" y="112" width="30" height="109" rx="5" fill="#F6C21C" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(-9.0 38 221)"/><rect x="58" y="60" width="30" height="162" rx="5" fill="#FFD95A" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(-8.2 73 221)"/><rect x="93" y="54" width="30" height="168" rx="5" fill="#F6C21C" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(1.7 108 221)"/><rect x="128" y="74" width="30" height="147" rx="5" fill="#FFD95A" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(2.5 143 221)"/><rect x="162" y="76" width="30" height="146" rx="5" fill="#F6C21C" stroke="#141414" stroke-width="7" stroke-linejoin="round" transform="rotate(3.3 177 221)"/><path d="M12 152 Q120 211 228 152 L204 342 L36 342 Z" fill="#E0402A" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></svg><div id="px">6 €</div></div>
+  <svg id="hk" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M806 640 L806 790" stroke="#141414" stroke-width="10"/><g transform="translate(518 -570) scale(1.6)"><path d="M180 850 L180 1010 Q180 1064 226 1064 Q268 1064 268 1016 L250 1034" stroke="#141414" stroke-width="32"/><path d="M180 850 L180 1010 Q180 1064 226 1064 Q268 1064 268 1016 L250 1034" stroke="#F1EEE8" stroke-width="16"/><circle cx="180" cy="840" r="17" stroke="#141414" stroke-width="22"/><circle cx="180" cy="840" r="17" stroke="#F1EEE8" stroke-width="9"/></g></svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+const { chromium } = require("playwright"), fs = require("fs");
+(async () => { const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); const p = await b.newPage(); p.on("pageerror", (e) => console.log("ERR", e.message)); p.on("console", (m) => m.type() === "error" && console.log(m.text()));
+  await p.setContent("<body></body>"); await p.addScriptTag({ path: "scene.min.js" }); fs.mkdirSync("png", { recursive: true });
+  for (const n of ["globe", "pieces", "colis", "tel", "cle", "chrono"]) { const t = Date.now(); const u = await p.evaluate((n) => window.rendre(n), n); fs.writeFileSync(`png/${n}.png`, Buffer.from(u.split(",")[1], "base64")); console.log(n, Date.now() - t, "ms"); } await b.close(); })();
