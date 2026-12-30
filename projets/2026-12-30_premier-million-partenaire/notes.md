@@ -37,3 +37,9 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 - Réponse par commentaire « partenaire » ou par le lien « partenaires » en bio (lien à créer).
 - La formation gratuite n'est plus dans le script. La phrase « toutes les conditions avant de commencer » doit être tenue dans le premier message.
 - Les notes plus haut sur l'affiliation ne concernent que les versions 1 à 3.
+
+## Version 5 (ton positif)
+- Demande : plus aucune phrase négative dans les vidéos (règle ajoutée à CLAUDE.md). Tout le script est réécrit.
+- L'étude citée change : décider où, quand et comment agir (Gollwitzer et Sheeran, 2006), à la place de l'étude sur la baisse d'énergie.
+- Les trois freins deviennent trois clés. « Rien n'est garanti » devient « tes résultats dépendent de ton travail, de ton budget et de ton marché ».
+- Boucle : « quand une vidéo te dira… » s'enchaîne sur « Tu seras millionnaire en deux mille vingt-sept. »
