@@ -16,3 +16,4 @@ Script à valider.
 - Exemple inventé : 8 €, 25 € et 17 €, à marquer « exemple » à l'image. Les taxes sont citées (oubli relevé dans la vidéo « dropshipping et formation »).
 - Boucle : « réponds-lui… » s'enchaîne sur « Tu peux vendre un produit avant de l'acheter. »
 - Étapes : script validé, voix, 5 premières secondes animées à montrer, puis la vidéo entière.
+- Voix : « Claudio Voice », modèle v4, deux prises (66,1 s et 65,6 s), 30 décembre. Prise à choisir par Claudio.
