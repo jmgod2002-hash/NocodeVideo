@@ -26,3 +26,8 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 - Demande : la vidéo doit durer plus d'une minute trente. La version courte est dans `script/version-1-courte/`.
 - Ajouts : trois freins, deuxième petit pas, exemple de cinq ventes à quarante euros (5 x 40 = 200 €), sélection des partenaires.
 - « La plupart des gens pensent surtout à leur propre vie » et les trois freins sont des avis, pas des chiffres.
+
+## Version 3 (en euros)
+- Demande : ne plus parler d'ariary, seulement d'euros.
+- « Reste jusqu'à la fin » annonce maintenant un premier objectif : deux cents euros de ventes. Un million d'euros ne peut pas être présenté comme un but réaliste pour un débutant.
+- Les notes plus haut sur l'ariary ne concernent que les versions 1 et 2.
