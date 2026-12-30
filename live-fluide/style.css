@@ -1,0 +1,7 @@
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#01241D}
+#gl{position:absolute;inset:0}
+.x{position:absolute;left:0;width:1080px;text-align:center;font-family:Inter;font-weight:800;color:#01241D;letter-spacing:-.035em;white-space:nowrap;line-height:1}
+.s{letter-spacing:-.045em}
+#c{color:#fff;font-size:150px;text-shadow:0 4px 18px rgba(1,36,29,.35)}
+svg.i{position:absolute;overflow:visible}
+#pt{display:inline-block;width:28px;height:28px;border-radius:50%;background:#E0201C;margin-right:20px;vertical-align:4px}
