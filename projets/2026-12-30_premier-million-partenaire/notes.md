@@ -21,3 +21,8 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 
 ## Boucle
 « Même si elle te dit… » s'enchaîne sur « Tu seras millionnaire en deux mille vingt-sept. »
+
+## Version 2 (longue)
+- Demande : la vidéo doit durer plus d'une minute trente. La version courte est dans `script/version-1-courte/`.
+- Ajouts : trois freins, deuxième petit pas, exemple de cinq ventes à quarante euros (5 x 40 = 200 €), sélection des partenaires.
+- « La plupart des gens pensent surtout à leur propre vie » et les trois freins sont des avis, pas des chiffres.
