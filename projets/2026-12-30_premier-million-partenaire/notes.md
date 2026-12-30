@@ -46,3 +46,11 @@ Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à l
 
 ## Voix (Claudio Voice, eleven_v4)
 - Script version 5 validé. Prise 1 : 97,6 s. Prise 2 : 97,2 s. Les 300 mots se calent sur les deux. À choisir par l'utilisateur (`Audio/`, non versionné).
+- Prise 1 retenue.
+
+## Vidéo v1
+- Scène signature : trois clés pour ouvrir la boutique. Dessins propres à la vidéo : `scripts/dess10.py`. Page construite par `scripts/construire-page.py`.
+- Le titre à l'écran est une question (« Millionnaire en 2027 ? »), pour ne pas ressembler à une promesse de gain.
+- « On investit ensemble » : l'image montre une idée (toi) et du temps (moi), sans argent, tant que l'apport réel n'est pas confirmé.
+- Les « 200 € de ventes » portent la mention « exemple ».
+- À faire avant la publication : lien « partenaires » dans la bio.
