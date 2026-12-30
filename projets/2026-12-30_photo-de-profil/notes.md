@@ -12,3 +12,7 @@
 - `node faire-couverture.js` → 1920 × 1080, fond vert foncé, « Ta boutique en ligne, étape par étape », sac « C », colis, pièce. Pas de logo Shopify.
 - TikTok ne publie pas de taille officielle, d'après les guides trouvés, et l'option n'existe que sur certains comptes. Tout l'important est donc dans la bande du milieu (y 319 à 761).
 - La simulation du profil est approximative : la place de la photo change selon le téléphone.
+
+## Version « logo Shopify flou et abstrait » (demandée le 30 décembre)
+- `node faire-abstrait.js` (après `faire-photo-shopify.js`) → couverture 1920 × 1080 et photo 1080 × 1080. Vraie forme du logo (tracé de Simple Icons), floutée, avec traînée, lumière et grain.
+- Shopify est une marque déposée : risque signalé à l'utilisateur. Les versions sans logo (sac « C ») restent disponibles.
