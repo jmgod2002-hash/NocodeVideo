@@ -1,0 +1,23 @@
+# Premier million et partenaires
+
+Demande : « la personne qui regarde sera millionnaire en 2027, reste jusqu'à la fin », affiliation Chariow, motivation pour se lancer en dropshipping, 20 000 € de chiffre d'affaires en 2026, mot-clé « partenaire », formation gratuite, critères en message privé.
+
+## Choix
+- La promesse « tu seras millionnaire » est gardée comme accroche, puis démontée tout de suite : c'est faux de le promettre à un inconnu.
+- La promesse « reste jusqu'à la fin » est tenue : le million visé est en ariary.
+- Les 20 000 € ne sont pas dans le script : à ajouter seulement avec une preuve et l'origine des ventes. À accorder aussi avec « je pars de zéro » (vidéo bonne année 2027).
+- Le présentateur cite des chercheurs, il ne se présente pas comme psychologue.
+
+## Sources
+- Imaginer seulement la réussite baisse l'énergie : Kappes et Oettingen, 2011 (résumés lus, étude non ouverte) : https://researchonline.lse.ac.uk/id/eprint/46284
+- Décider quand, où et comment aide à agir : méta-analyse Gollwitzer et Sheeran, 2006, lue dans des sources secondaires : https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions
+- 1 € = environ 4 970 ariary fin décembre 2026, donc 1 000 000 d'ariary = environ 200 € : https://freecurrencyrates.com/en/convert-EUR-MGA
+- « La peur de rater devant les autres » est un avis, dit avec « peut-être ».
+- Affiliation Chariow (commission par vente, partenariats) : centre d'aide Chariow.
+
+## À faire par l'utilisateur avant publication
+- Ajouter les produits à l'affiliation Chariow et choisir la commission.
+- Écrire les critères et un message privé type.
+
+## Boucle
+« Même si elle te dit… » s'enchaîne sur « Tu seras millionnaire en deux mille vingt-sept. »
