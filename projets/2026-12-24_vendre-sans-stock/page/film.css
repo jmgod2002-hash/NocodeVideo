@@ -1,0 +1,18 @@
+:root { --creme:#F1ECE3; --encre:#141414; --rouge:#E0201C; --noir:#0f0c0b; }
+html, body { margin:0; background:#000; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--creme); color:var(--encre); font-family:"Inter", sans-serif; -webkit-font-smoothing:antialiased; }
+#cam { position:absolute; inset:0; }
+.sc { position:absolute; inset:0; visibility:hidden; }
+.sc > * { position:absolute; }
+.fd { inset:0; }
+.t { left:0; right:0; text-align:center; font-size:108px; line-height:1; font-weight:300; letter-spacing:-.05em; white-space:nowrap; z-index:9; }
+.t span { display:inline-block; margin:0 .125em; } .t b { font-weight:800; } .t .r { color:var(--rouge); } .t.gd { font-size:150px; } .t.tg { font-size:196px; }
+.gh { left:-200px; right:-200px; text-align:center; font-weight:800; font-size:430px; letter-spacing:-.07em; line-height:.8; white-space:nowrap; }
+.rond { border-radius:50%; background:var(--rouge); }
+.rs { background:linear-gradient(180deg, rgba(255,240,215,.36), rgba(255,240,215,0) 88%); filter:blur(18px); clip-path:polygon(40% 0,60% 0,100% 100%,0 100%); transform-origin:50% 0; }
+#gl { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:5; }
+#devant { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:8; filter:blur(11px); }
+#textes { position:absolute; inset:0; z-index:9; }
+#persoW { left:110px; top:802px; width:860px; height:1118px; transform-origin:50% 100%; filter:grayscale(1) contrast(1.12); }
+#persoPop, #persoFlip { position:absolute; inset:0; transform-origin:50% 100%; }
+#perso { position:absolute; left:0; top:0; width:860px; height:1118px; overflow:visible; }

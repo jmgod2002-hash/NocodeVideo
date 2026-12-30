@@ -28,6 +28,7 @@ fs.mkdirSync(out, { recursive: true });
 async function openPage(browser) {
   const page = await browser.newPage();
   await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
+  page.on("console", (m) => m.type() === "error" && console.error("[page]", m.text()));
   page.on("pageerror", (e) => console.error("[page]", e.message));
   await page.goto(url, { waitUntil: "load", timeout: 180000 }); // 4 navigateurs qui démarrent ensemble peuvent dépasser 30 s
   await page.evaluate(() => window.__ready);
@@ -40,7 +41,7 @@ async function frameAt(page, t, type = "jpeg") {
 
 const launch = () => puppeteer.launch({
     executablePath: CHROME, headless: true, protocolTimeout: 600000,
-    args: [...(process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []), "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1", "--disable-gpu-vsync", "--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"],
+    args: [...(process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []), "--allow-file-access-from-files", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--hide-scrollbars", "--force-device-scale-factor=1", "--disable-gpu-vsync", "--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"],
   });
 
 (async () => {

@@ -1,0 +1,22 @@
+  #persoPop { position:absolute; inset:0; transform-origin:50% 100%; }
+  #perso { position:absolute; left:0; top:0; width:860px; height:1118px; overflow:visible; }
+  #perso, #perso * { animation:none !important; transition:none !important; }
+  #perso#perso[data-talk="1"] .bouche { display:none; }
+  #perso#perso[data-talk="1"] .b-parle { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="insiste"] .b-parle, #perso#perso[data-talk="1"][data-expr="panique"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="insiste"] .b-grande, #perso#perso[data-talk="1"][data-expr="panique"] .b-grande { display:inline; }
+  #perso { transform-origin:50% 96%; }
+  #perso .oeil, #perso .vz, #perso .nez, #perso .coiffe, #perso .or-g, #perso .or-d, #perso .barbe-g, #perso .barbe-fonce { transform-box:view-box; }
+  #perso .oeil-g { transform-origin:276px 312px; }
+  #perso .oeil-d { transform-origin:384px 312px; }
+  #persoFlip { position:absolute; inset:0; transform-origin:50% 60%; }
+  #perso .bras-leve { transform-box:view-box; transform-origin:210px 610px; }
+  #perso .bras-croise { transform-box:view-box; transform-origin:330px 740px; }
+  #perso#perso[data-talk="1"][data-expr="content"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="content"] .b-rire { display:inline; }
+  #perso[data-expr="refus"] .b-froncee { display:inline; }
+  #perso[data-expr="wow"] .b-sourire { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="wow"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="wow"] .b-rire { display:inline; }
+  #perso#perso[data-talk="1"][data-expr="refus"] .b-parle { display:none; }
+  #perso#perso[data-talk="1"][data-expr="refus"] .b-froncee { display:inline; }

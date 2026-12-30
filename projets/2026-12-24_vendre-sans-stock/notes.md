@@ -16,4 +16,11 @@ Script à valider.
 - Exemple inventé : 8 €, 25 € et 17 €, à marquer « exemple » à l'image. Les taxes sont citées (oubli relevé dans la vidéo « dropshipping et formation »).
 - Boucle : « réponds-lui… » s'enchaîne sur « Tu peux vendre un produit avant de l'acheter. »
 - Étapes : script validé, voix, 5 premières secondes animées à montrer, puis la vidéo entière.
-- Voix : « Claudio Voice », modèle v4, deux prises (66,1 s et 65,6 s), 30 décembre. Prise à choisir par Claudio.
+- Voix : « Claudio Voice », modèle v4, deux prises (66,1 s et 65,6 s), 30 décembre. **Prise 1 gardée.**
+
+## Moteur « rouge, noir et blanc » (nouveau, réutilisable)
+- `page/film.html` (fonds et textes, un mot = un repère `data-m`), `page/film.css`, `page/film.js` (passages, objets, sons), `page/scene3d.js` (objets 3D : corde à sauter, téléphone, pièces, étagère et cartons), `page/perso.*` (personnage repris du style papier, en noir et blanc).
+- Assembler : `python3 scripts/construire-page.py` ; après un changement d'objet 3D : `python3 scripts/construire-page.py --3d DOSSIER` (DOSSIER contient `node_modules` : `npm i three@0.188.0 esbuild`).
+- Passages : `glisse` (vers la gauche), `monte` (vers le haut), `rond` (tout est aspiré, puis un rond rouge s'ouvre). Flou de vitesse pendant le passage.
+- Filmer un morceau : `node scripts/render.js --from 0 --to 6.72 --out essai.mp4`. Environ 6 à 7 images par seconde, donc 10 minutes pour la vidéo entière.
+- Essai des premières secondes (0 à 6,7 s, jusqu'à « vendre sans stock ») envoyé le 30 décembre, à valider avant la suite.
