@@ -55,6 +55,8 @@ function dessine(t,verres,o={}){fond(t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl
  const b=new Float32Array(NB*4),r=new Float32Array(NB);verres.forEach((v,i)=>{b.set(v.slice(0,4),i*4);r[i]=v[4]});
  gl.uniform4fv(U("B"),b);gl.uniform1fv(U("R"),r);gl.uniform1i(U("N"),verres.length);
  gl.uniform3fv(U("sac"),o.sac||[0,0,1]);gl.uniform4fv(U("cache"),o.cache||[0,0,0,0]);delete o.sac;delete o.cache;for(const[k,v]of Object.entries({flou:0,frost:26,teinte:.5,colle:50,seuil:9e3,teinte2:.5,mor:-1,...o}))gl.uniform1f(U(k),v);gl.drawArrays(gl.TRIANGLES,0,3)}
+const ACC=[...document.querySelectorAll(".acc")],dou=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function accroches(t){const n=ACC.length,p=D/n,k=((t+p/2)%D+D)%D;ACC.forEach((e,i)=>{const u=k-i*p,i1=dou(u/.4),o1=dou((p-u)/.3),on=u>=0&&u<p;e.style.opacity=on?i1*o1:0;e.style.transform=`translateY(${on?(1-i1)*26-(1-o1)*22:0}px)`})}
 window.D=D;
 const pret=()=>document.fonts.ready.then(async()=>{await Promise.all(['800 50px Inter','italic 50px "Instrument Serif"'].map(f=>document.fonts.load(f)));__seek(0);window.READY=1;
  if(location.hash=="#play"){const a=performance.now();(function l(){__seek((performance.now()-a)/1000%D);requestAnimationFrame(l)})()}});

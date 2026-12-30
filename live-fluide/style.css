@@ -5,3 +5,4 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#01241D
 #c{color:#fff;font-size:150px;text-shadow:0 4px 18px rgba(1,36,29,.35)}
 svg.i{position:absolute;overflow:visible}
 #pt{display:inline-block;width:28px;height:28px;border-radius:50%;background:#E0201C;margin-right:20px;vertical-align:4px}
+.acc{position:absolute;text-align:center;font-family:Inter;font-weight:700;color:#0B4A3C;letter-spacing:-.035em;white-space:nowrap}.acc b{font-weight:800;color:#01241D}

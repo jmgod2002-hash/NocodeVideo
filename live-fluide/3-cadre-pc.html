@@ -251,7 +251,10 @@
     #perso * { animation: none !important; transition: none !important; }</style></head><body><canvas id="gl"></canvas>
 <div class="x" id="tt" style="top:320px;font-size:56px"><span id="pt"></span>En direct : <span class="s" style="font-size:56px">mon écran</span></div>
 <div id="ecran"><div class="x" style="top:190px;width:992px;font-size:74px">Mon écran</div><div class="x s" style="top:262px;width:992px;font-size:120px">arrive</div></div>
-<div class="x" style="top:1196px;left:42px;width:412px;font-size:50px">Une question ?</div><div class="x s" style="top:1256px;left:42px;width:412px;font-size:74px">Écris-la.</div>
+<div class="acc" style="left:42px;top:1202px;width:412px;font-size:49px;line-height:66px">Une question ?<br><b>Écris-la.</b></div>
+<div class="acc" style="left:42px;top:1202px;width:412px;font-size:49px;line-height:66px">Apprends à<br><b>gagner en ligne</b></div>
+<div class="acc" style="left:42px;top:1202px;width:412px;font-size:49px;line-height:66px">Vends en ligne<br><b>sans stock</b></div>
+<div class="acc" style="left:42px;top:1202px;width:412px;font-size:49px;line-height:66px">Ta boutique<br><b>en 2027</b></div>
 <div id="cadre"><div id="dedans"><div id="persoPop">
 <svg id="perso" class="perso" style="--sweat:#1F5F6B" viewBox="0 0 600 780" xmlns="http://www.w3.org/2000/svg"
      data-expr="sceptique" data-pose="croise" data-parle="non" data-lunettes="non" data-tenue="polo" data-casque="non" data-pin="non" data-barbe="oui" data-moustache="oui" data-trame="oui" data-bandeau="non" data-montre="non"
@@ -877,5 +880,5 @@ window.WORDS=[];window.ENV=[];window.ACTS=[[2.5,"parle","pointe"],[6,"malin","cr
 window.LOOKS=[[0,0,-3],[2.5,-3,-9],[6,0,-3],[8,-2,-9],[10,0,-3],[13,-4,-9],[16.5,0,-3],[19.4,0,-3]];
 const TROU=new URLSearchParams(location.search).has("trou");
 window.__seek=t=>{const a=TAU*t/D;dessine(t,[[540,741,524,307,54],[540,348,350,60,60],[248,1268,206,120,60],[760,1430,266,330,84]],{colle:1,teinte:.55,cache:[540,741,480,263]});
- pt.style.opacity=.45+.55*Math.max(0,Math.sin(TAU*t/2));window.__perso(t)}
+ pt.style.opacity=.45+.55*Math.max(0,Math.sin(TAU*t/2));accroches(t);window.__perso(t)}
 </script><script src="perso.js"></script><script>if(TROU)document.getElementById('ecran').style.display='none';pret();</script></body></html>

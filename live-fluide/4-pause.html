@@ -1,9 +1,13 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>4-pause.html</title><link rel="stylesheet" href="../live-dropshipping/assets/fonts/fonts.css"><link rel="stylesheet" href="style.css"></head><body><canvas id="gl"></canvas>
 <div class="x" id="c" style="top:578px;font-size:200px">C</div>
 <div class="x s" style="top:1082px;font-size:142px">Petite pause</div><div class="x" style="top:1262px;font-size:54px">Je reviens dans un instant</div>
+<div class="acc" style="left:100px;top:1466px;width:880px;font-size:72px;line-height:80px">Apprends à gagner<br><b>de l’argent en ligne</b></div>
+<div class="acc" style="left:100px;top:1466px;width:880px;font-size:72px;line-height:80px">Vends en ligne<br><b>sans stock</b></div>
+<div class="acc" style="left:100px;top:1466px;width:880px;font-size:72px;line-height:80px">Ouvre ta boutique<br><b>en 2027</b></div>
+<div class="acc" style="left:100px;top:1466px;width:880px;font-size:72px;line-height:80px">Prépare<br><b>tes questions</b></div>
 <script src="fluide.js"></script><script>
 const lis=x=>x*x*(3-2*x);
 window.__seek=t=>{const a=TAU*t/D,u=(t%10)/10,m=lis(Math.min(1,Math.max(0,u<.75?(u-.5)/.14:(1-u)/.14))),y=640+14*Math.sin(2*a);
- dessine(t,[[540-112,y,60,190,60],[540+112,y,60,190,60],[540+345*Math.cos(a),y+300*Math.sin(a),46,46,46],[540-345*Math.cos(a+.5),y-300*Math.sin(a+.5),30,30,30],[540,1190,462,166,90]],{flou:64,frost:20,teinte:.2,colle:80,seuil:980,teinte2:.58,mor:m,sac:[540,y+44,1.32]});
- c.style.transform=`translateY(${y-640}px)`;c.style.opacity=Math.max(0,m*4-3)}
+ dessine(t,[[540-112,y,60,190,60],[540+112,y,60,190,60],[540+345*Math.cos(a),y+300*Math.sin(a),46,46,46],[540-345*Math.cos(a+.5),y-300*Math.sin(a+.5),30,30,30],[540,1190,462,166,90],[540,1546,430,112,76]],{flou:64,frost:20,teinte:.2,colle:80,seuil:980,teinte2:.58,mor:m,sac:[540,y+44,1.32]});
+ c.style.transform=`translateY(${y-640}px)`;accroches(t);c.style.opacity=Math.max(0,m*4-3)}
 pret();</script></body></html>
